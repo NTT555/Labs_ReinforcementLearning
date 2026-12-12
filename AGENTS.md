@@ -17,6 +17,8 @@
 - All experiments and explanations must be in Jupyter Notebooks (`labs/labXX/labXX.ipynb`).
 - General utilities (seeding, logging, plotting) belong in `src/utils.py` and `src/plotting.py`. Reuse them instead of duplicating them in notebooks. Lab-specific algorithms and helpers stay in that lab's notebook; similar code in separate assignments does not require a shared abstraction.
 - Reuse an existing shared utility when it fits the task; importing or using every shared utility is not required.
+- Write concise comments or docstrings only when they add verified information that the code does not make clear, such as purpose, assumptions, or reasons for a choice. Do not claim correctness, performance, convergence, or successful validation without evidence. Put teaching explanations in notebook Markdown cells.
+- When changing code, update or remove comments that no longer match it. Verify existing comments against the implementation and the active lab's instructions before relying on them.
 - Always call `set_seed()` from `src/utils.py` in the first code cell of every notebook for reproducibility.
 - `set_seed()` does not seed Gymnasium environments. After creating each environment, use `env.reset(seed=seed)` with the experiment seed; also call `env.action_space.seed(seed)` when sampling actions with `env.action_space.sample()`.
 - Seed each environment once at initialization. For subsequent episodes, use `env.reset()` without a seed unless the experiment explicitly requires repeating the same initial state.
@@ -42,3 +44,9 @@
 - This root `AGENTS.md` is the single source of project rules. IDE-specific instruction files should point here instead of duplicating rules or adding requirements to all labs.
 - Open the workspace root in the IDE so its instruction files are discoverable, and name the active lab in the prompt. If only a lab folder is open or the tool does not load project instructions, explicitly attach/read `../../AGENTS.md` before working.
 - When updating the root `AI_USAGE.md`, change only the active lab's entry and preserve other members' entries.
+
+## 6. Branches & Review
+- Before editing, create or switch to a task branch, such as `lab02/q-learning` or `docs/update-rules`. Do not commit or push directly to `main`.
+- Push changes only to the task branch and open a Pull Request targeting `main`. Include the change's purpose, validation performed, and any remaining limitations.
+- Another project member must review and approve the Pull Request before it is merged. Agents must not approve their own changes or merge the Pull Request without an explicit instruction from the maintainer after review.
+- Do not force-push to `main` or bypass branch protection. These file-based rules guide contributors and agents; enforcement against direct pushes also requires GitHub branch protection or an active ruleset.
