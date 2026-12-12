@@ -8,8 +8,7 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 
-# Course textbooks & heavy slides
-docs/*.pdf
+# Course slides
 docs/*.pptx
 
 # Heavy outputs & OS files
