@@ -50,3 +50,10 @@
 - Push changes only to the task branch and open a Pull Request targeting `main`. Include the change's purpose, validation performed, and any remaining limitations.
 - Another project member must review and approve the Pull Request before it is merged. Agents must not approve their own changes or merge the Pull Request without an explicit instruction from the maintainer after review.
 - Do not force-push to `main` or bypass branch protection. These file-based rules guide contributors and agents; enforcement against direct pushes also requires GitHub branch protection or an active ruleset.
+
+## 7. Commit Standards
+- Use `<type>: <short description>` for commit messages. Use `feat`, `fix`, `docs`, `refactor`, `test`, or `chore`; name the affected lab when relevant, for example `feat: implement Q-learning for lab02` or `docs: update AI usage log`.
+- Keep each commit focused on one independent change, including the related code, callers, and checks needed to make it complete. Exclude unrelated files and other members' work.
+- Before committing code, run and check the affected behavior within the active lab. For documentation-only changes, review the content and diff; notebook execution is not required. If execution is blocked by missing dependencies or resources, record what remains unverified and why in the commit body; do not claim checks passed or the lab is complete.
+- Review the staged file list and diff before committing, including notebook outputs. Do not commit `.env`, tokens, passwords, private keys, or other secrets. Use `.gitignore` for local environment files, caches, and unnecessary large outputs. Create `.env.example` only when environment variables are actually used, and include placeholders only.
+- Keep required course materials and lab assignment PDFs tracked even if they are large. Do not ignore all large files indiscriminately. Adding an already tracked file to `.gitignore` does not stop Git tracking it; review tracked files separately.
