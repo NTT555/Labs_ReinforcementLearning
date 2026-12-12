@@ -1,0 +1,7 @@
+numpy
+matplotlib
+gymnasium
+jupyter
+ipykernel
+# Bỏ dấu # ở dòng dưới nếu bài lab dùng Deep RL
+# torch

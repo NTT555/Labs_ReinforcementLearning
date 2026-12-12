@@ -1,0 +1,21 @@
+# Environment & Secrets
+.env
+*.key
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+
+# Course textbooks & heavy slides
+docs/*.pdf
+docs/*.pptx
+
+# Heavy outputs & OS files
+labs/*/outputs/*.mp4
+labs/*/outputs/*.pt
+labs/*/outputs/*.pth
+.DS_Store
+Thumbs.db
+desktop.ini
