@@ -38,6 +38,13 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: đã chạy toàn bộ 3 cell code của phần bài 1-2 trong kernel `rl_labs` mới, tương đương Restart Kernel → Run All. Import thành công NumPy 2.2.6, Matplotlib 3.10.9, Gymnasium 1.4.0. Assertion đạt cho observation/action, reward bước mẫu và giới hạn episode: CartPole 4 chiều/2 action/+1/500 bước; MountainCar 2 chiều/3 action/-1/200 bước.
 - Còn tồn tại: chỉ khảo sát một bước mỗi môi trường, chưa chạy kiểm tra mọi trường hợp kết thúc. Chưa thực hiện bài 3-5, chưa có kết quả Random Agent 100 episode hoặc DP.
 
+### Ngày: 2026-12-14 — Thành viên: [người phụ trách bổ sung tên]
+- Công cụ/model: Codex desktop; model không ghi nhận trong bản log này.
+- AI hỗ trợ: thêm ví dụ lấy mẫu 10 hành động liên tiếp trên từng môi trường CartPole-v1/MountainCar-v0 và Markdown giải thích seed, hành động lặp lại và sự khác biệt giữa `sample()` với `step()`.
+- Thành viên thực hiện: người dùng yêu cầu bổ sung ví dụ sau khi tìm hiểu ý nghĩa hành động 0; các chỉnh sửa thủ công chưa được xác nhận.
+- Kiểm chứng: đã chạy lại toàn bộ 4 cell code trong kernel `rl_labs` mới. Mỗi môi trường trả đủ 10 hành động và tất cả thuộc action space; output đã lưu trong notebook.
+- Còn tồn tại: ví dụ chỉ lấy mẫu hành động, không thực hiện thêm bước môi trường hoặc huấn luyện agent.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
