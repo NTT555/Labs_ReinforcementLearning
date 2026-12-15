@@ -1,0 +1,30 @@
+{
+  "config": {
+    "bins": [
+      10,
+      10,
+      10,
+      10
+    ],
+    "bounds": [
+      2.4,
+      3.0,
+      0.20943951023931956,
+      3.5
+    ],
+    "seed": 42,
+    "samples": 100000,
+    "gamma": 0.99,
+    "theta": 1e-06,
+    "eval_episodes": 500,
+    "eval_seed": 10000
+  },
+  "model": {
+    "pair_coverage": 0.0429,
+    "edges": 3291,
+    "sparse_bytes": 238984,
+    "dense_bytes": 1600160000
+  },
+  "policy_agreement": 0.9991,
+  "max_value_gap": 9.863425376011037e-05
+}
