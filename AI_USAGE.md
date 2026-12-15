@@ -46,6 +46,13 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - **Kiểm chứng:** Đã chạy các cell của phần Policy Iteration thành công. Thuật toán hội tụ sau 8 vòng cải thiện chính sách và 7.021 lượt quét đánh giá. Reward trung bình đạt 176,80 điểm trên 500 episodes.
 - **Còn tồn tại:** Độ bao phủ của mô hình MDP còn thấp. Cần đối chiếu cấu hình thực nghiệm với các thành viên phụ trách Value Iteration và phần so sánh tổng hợp.
 
+### Ngày: 2026-12-15 — Thành viên: TV6 [bổ sung tên]
+- Công cụ/model: Claude Code (desktop), model Claude Opus 5.5.
+- AI hỗ trợ: đọc đề Lab 1, bảng phân công Lab01 và nhánh của TV1–TV4; viết mục "5. Bài 5 · Phân tích bản chất thuật toán (TV6)" trong `labs/lab01/lab01.ipynb`: bảng số liệu nguồn, cell tính kích thước bảng P và độ phủ tối đa, cell đo một lượt quét VI trên mô hình thưa giả lập khoảng 100.000 trạng thái, biểu đồ `labs/lab01/outputs/analysis_dp_scaling.png` và trả lời 5 câu hỏi.
+- Thành viên thực hiện: giao phạm vi Bài 5 theo bảng phân công và yêu cầu làm đúng lưu ý chung của nhóm; cần đọc lại và xác nhận nội dung phân tích.
+- Kiểm chứng: đã Restart Kernel → Run All bằng nbconvert với kernel `rl_labs` (venv Python 3.13, NumPy 2.5.5, Matplotlib 3.11.2, Gymnasium 1.4.0 do Conda trên máy bị lỗi), không có lỗi; số liệu Bài 3 tái lập đúng (21.59 và -200.00). Chỉ giữ output mới của các cell Bài 5, output của các phần khác giữ nguyên như trên nhánh gốc. Thời gian một lượt quét dao động 8–24 ms giữa các lần chạy.
+- Còn tồn tại: số liệu TV1–TV5 được chép tay từ output trên nhánh của họ (TV2 `44d7897`, TV5 `504333f`), chưa chạy lại. So sánh VI, PI, Random dùng thí nghiệm chung của TV5; số liệu riêng của TV3, TV4 khác cấu hình nên chỉ dùng cho độ phủ và tỷ lệ bước rơi vào ô chưa có mẫu. Kết quả TV5 dựa trên một seed lấy mẫu.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
