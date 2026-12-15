@@ -46,7 +46,7 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - **Kiểm chứng:** Đã chạy các cell của phần Policy Iteration thành công. Thuật toán hội tụ sau 8 vòng cải thiện chính sách và 7.021 lượt quét đánh giá. Reward trung bình đạt 176,80 điểm trên 500 episodes.
 - **Còn tồn tại:** Độ bao phủ của mô hình MDP còn thấp. Cần đối chiếu cấu hình thực nghiệm với các thành viên phụ trách Value Iteration và phần so sánh tổng hợp.
 
-### Ngày: 2026-12-15 — Thành viên: Nguyễn Ngọc Lan Tường (TV6)
+### Ngày: 2026-12-15 — Thành viên: Nguyễn Ngọc Lan Tường
 - Công cụ/model: Claude Code (desktop), model Claude Opus 5.5.
 - AI hỗ trợ: đọc đề Lab 1, bảng phân công Lab01 và nhánh của TV1–TV5; viết mục "5. Bài 5 · Phân tích bản chất thuật toán (TV6)" trong `labs/lab01/lab01.ipynb`: bảng số liệu nguồn, cell tính kích thước bảng P và độ phủ tối đa, cell đo một lượt quét VI trên mô hình thưa giả lập khoảng 100.000 trạng thái, biểu đồ `labs/lab01/outputs/analysis_dp_scaling.png` và trả lời 5 câu hỏi.
 - Thành viên thực hiện: giao phạm vi Bài 5 theo bảng phân công và yêu cầu làm đúng lưu ý chung của nhóm; cần đọc lại và xác nhận nội dung phân tích.
