@@ -20,7 +20,7 @@
   "eval_first_seed": 10000,
   "algorithm": "VI",
   "sweeps": 1376,
-  "seconds": 0.17053639999357983,
+  "seconds": 0.17727119999472052,
   "peak_bytes": 306948,
   "bellman_residual": 9.863425560752148e-07,
   "reward_mean": 170.564,
