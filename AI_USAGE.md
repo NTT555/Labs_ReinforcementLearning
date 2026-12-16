@@ -31,7 +31,39 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 
 ## Lab 01
 
-Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
+### Ngày: 2026-12-14 — Thành viên: Trung
+- Công cụ/model: Codex desktop; model không ghi nhận trong bản log này.
+- AI hỗ trợ: kiểm tra notebook đã lưu; triển khai riêng bài 1-2 trong `labs/lab01/lab01.ipynb`: Setup & Seed, kiểm tra thư viện, khảo sát một bước trên CartPole-v1/MountainCar-v0 và bảng trả lời câu hỏi. Tạo environment Conda `rl_labs` Python 3.10, cài từ `requirements.txt` và đăng ký lại kernel cùng tên trỏ đúng environment.
+- Thành viên thực hiện: người dùng xác định phạm vi bài 1-2 và yêu cầu thực hiện sau phần hướng dẫn; các chỉnh sửa thủ công cần người thực hiện xác nhận, bổ sung.
+- Kiểm chứng: đã chạy toàn bộ 3 cell code của phần bài 1-2 trong kernel `rl_labs` mới, tương đương Restart Kernel → Run All. Import thành công NumPy 2.2.6, Matplotlib 3.10.9, Gymnasium 1.4.0. Assertion đạt cho observation/action, reward bước mẫu và giới hạn episode: CartPole 4 chiều/2 action/+1/500 bước; MountainCar 2 chiều/3 action/-1/200 bước.
+- Còn tồn tại: chỉ khảo sát một bước mỗi môi trường, chưa chạy kiểm tra mọi trường hợp kết thúc. Chưa thực hiện bài 3-5, chưa có kết quả Random Agent 100 episode hoặc DP.
+
+### Ngày: 2026-12-15 — Thành viên: Nguyễn Phước Thuận
+
+- **Công cụ/model:** ChatGPT (GPT-6.2).
+- **AI hỗ trợ:** Phân tích đề bài, hướng dẫn thiết lập môi trường Conda và Git, xây dựng mô hình MDP từ samples, triển khai Policy Evaluation và Policy Improvement, đánh giá chính sách trên CartPole-v1, trực quan hóa và kiểm tra Notebook.
+- **Thành viên thực hiện:** Thiết lập môi trường Python, tạo nhánh cá nhân, bổ sung các cell Policy Iteration vào Notebook, chạy thực nghiệm, kiểm tra kết quả và lưu các sản phẩm đầu ra.
+- **Kiểm chứng:** Đã chạy các cell của phần Policy Iteration thành công. Thuật toán hội tụ sau 8 vòng cải thiện chính sách và 7.021 lượt quét đánh giá. Reward trung bình đạt 176,80 điểm trên 500 episodes.
+- **Còn tồn tại:** Độ bao phủ của mô hình MDP còn thấp. Cần đối chiếu cấu hình thực nghiệm với các thành viên phụ trách Value Iteration và phần so sánh tổng hợp.
+
+### Ngày: 2026-12-15 — Thành viên: Nguyễn Ngọc Lan Tường
+- Công cụ/model: Claude Code (desktop), model Claude Opus 5.5.
+- AI hỗ trợ: đọc đề Lab 1, bảng phân công Lab01 và nhánh của TV1–TV5; viết mục "5. Bài 5 · Phân tích bản chất thuật toán (TV6)" trong `labs/lab01/lab01.ipynb`: bảng số liệu nguồn, cell tính kích thước bảng P và độ phủ tối đa, cell đo một lượt quét VI trên mô hình thưa giả lập khoảng 100.000 trạng thái, biểu đồ `labs/lab01/outputs/analysis_dp_scaling.png` và trả lời 5 câu hỏi.
+- Thành viên thực hiện: giao phạm vi Bài 5 theo bảng phân công và yêu cầu làm đúng lưu ý chung của nhóm; cần đọc lại và xác nhận nội dung phân tích.
+- Kiểm chứng: đã Restart Kernel → Run All bằng nbconvert với kernel `rl_labs` (venv Python 3.13, NumPy 2.5.5, Matplotlib 3.11.2, Gymnasium 1.4.0 do Conda trên máy bị lỗi), không có lỗi; số liệu Bài 3 tái lập đúng (21.59 và -200.00). Chỉ giữ output mới của các cell Bài 5, output của các phần khác giữ nguyên như trên nhánh gốc. Thời gian một lượt quét dao động 8–24 ms giữa các lần chạy.
+- Còn tồn tại: số liệu TV1–TV5 được chép tay từ output trên nhánh của họ (TV2 `44d7897`, TV5 `504333f`), chưa chạy lại. So sánh VI, PI, Random dùng thí nghiệm chung của TV5; số liệu riêng của TV3, TV4 khác cấu hình nên chỉ dùng cho độ phủ và tỷ lệ bước rơi vào ô chưa có mẫu. Kết quả TV5 dựa trên một seed lấy mẫu.
+
+### Ngày 2026-12-16 — Thành viên: Trung — Tích hợp Lab 01
+
+- Công cụ: Codex desktop. Người dùng yêu cầu đối chiếu đề, giữ đóng góp của từng phần, chạy lại notebook và cập nhật PR #6.
+- Thay đổi: dùng chung bộ mã hóa, mô hình ước lượng và tập đánh giá cho VI/PI. Bổ sung reward trong Bài 2, khai báo pandas cho lab, bỏ ảnh động và số liệu chép tay. Giữ các phần MDP, ước lượng mô hình, VI, PI, so sánh và phân tích.
+- Kiểm chứng: kernel mới `rl_labs` chạy hết 55 ô (29 ô code). Đánh giá 500 episode cho mỗi policy trên cùng bộ seed. Độ lệch chuẩn mô tả biến động giữa các episode với một seed thu mẫu.
+
+### Ngày 2026-12-16 — Thành viên: Trung — Rà soát PR #6
+
+- Trung xác nhận tên để ghi vào phần thiết lập, tích hợp và rà soát Lab 01. Bảng đóng góp đầu notebook ghi tên đã xác minh và tài khoản GitHub gắn với commit gốc của từng phần.
+- Codex desktop hỗ trợ làm rõ công thức reward theo cặp trạng thái–hành động, cách đọc thời gian đo và ba chỉ số DP không áp dụng cho Random. Tệp m2_results.csv dùng ký tự xuống dòng LF.
+- Kiểm chứng: đã Restart Kernel → Run All với kernel rl_labs, chạy đủ 55 ô (29 ô code). Policy, reward đánh giá và số lượt quét khớp với kết quả trước đó. Thứ tự thời gian của VI và PI thay đổi giữa các lần đo.
 
 ## Lab 02
 

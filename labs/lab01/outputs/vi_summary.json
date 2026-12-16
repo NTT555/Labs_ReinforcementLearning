@@ -1,0 +1,29 @@
+{
+  "environment": "CartPole-v1",
+  "bins": [
+    8,
+    8,
+    8,
+    8
+  ],
+  "bounds": [
+    2.4,
+    3.0,
+    0.20943951023931956,
+    3.5
+  ],
+  "seed": 42,
+  "samples": 100000,
+  "gamma": 0.99,
+  "tolerance": 1e-06,
+  "evaluation_episodes": 500,
+  "eval_first_seed": 10000,
+  "algorithm": "VI",
+  "sweeps": 1376,
+  "seconds": 0.17727119999472052,
+  "peak_bytes": 306948,
+  "bellman_residual": 9.863425560752148e-07,
+  "reward_mean": 170.564,
+  "reward_std": 82.01149860842686,
+  "unseen_pair_steps": 3668
+}
