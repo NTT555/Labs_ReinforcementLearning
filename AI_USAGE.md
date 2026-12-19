@@ -38,6 +38,13 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: đã chạy toàn bộ 3 cell code của phần bài 1-2 trong kernel `rl_labs` mới, tương đương Restart Kernel → Run All. Import thành công NumPy 2.2.6, Matplotlib 3.10.9, Gymnasium 1.4.0. Assertion đạt cho observation/action, reward bước mẫu và giới hạn episode: CartPole 4 chiều/2 action/+1/500 bước; MountainCar 2 chiều/3 action/-1/200 bước.
 - Còn tồn tại: chỉ khảo sát một bước mỗi môi trường, chưa chạy kiểm tra mọi trường hợp kết thúc. Chưa thực hiện bài 3-5, chưa có kết quả Random Agent 100 episode hoặc DP.
 
+### Ngày: 2026-12-15 — Thành viên: Trịnh Đình Văn
+- Công cụ/model: Git, PowerShell, ChatGPT (model không xác định).
+- AI hỗ trợ: Hướng dẫn tạo nhánh lab01/mdp, commit phần MDP trong labs/lab01/lab01.ipynb, đẩy nhánh lên GitHub và kiểm tra kết quả.
+- Thành viên thực hiện: Tạo nhánh từ 23c01f8, commit phần mô tả MDP và rời rạc hóa trạng thái với thông điệp feat: describe and discretize CartPole MDP, sau đó chạy git push -u origin lab01/mdp.
+- Kiểm chứng: Đã chạy git log -1 --oneline origin/lab01/mdp và xác nhận commit 6e9cf34. Kết quả Restart Kernel → Run All được ghi ở bản ghi ngày 2026-12-19.
+- Còn tồn tại: Không ghi nhận lỗi khi push nhánh lab01/mdp.
+
 ### Ngày: 2026-12-15 — Thành viên: Lê Thị Cẩm Tú
 
 - **Công cụ/model:** Jupyter Notebook, Python, ChatGPT (model không xác định).
