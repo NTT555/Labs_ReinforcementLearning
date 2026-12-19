@@ -31,7 +31,13 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 
 ## Lab 01
 
-Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
+### Ngày: 2026-12-15 — Thành viên: [Lê Thị Cẩm Tú] (TV2)
+
+- **Công cụ/model:** Jupyter Notebook, Python, ChatGPT (model không xác định).
+- **AI hỗ trợ:** Tham khảo phương pháp ước lượng mô hình MDP, hỗ trợ xây dựng và chỉnh sửa một số đoạn code, xử lý lỗi và rà soát kết quả phần 4.2 trong `labs/lab01/lab01.ipynb`.
+- **Thành viên thực hiện:** Triển khai và tích hợp phần ước lượng mô hình từ mẫu vào notebook; thực hiện thu thập dữ liệu, ước lượng P và R, chạy thực nghiệm với 4 và 8 bins trên hai cỡ mẫu 10.000 và 100.000. Kiểm tra, đối chiếu kết quả, phân tích các chỉ số đánh giá, hoàn thiện biểu đồ và nhận xét thực nghiệm.
+- **Kiểm chứng: Đã Restart Kernel → Run All.** Toàn bộ 17 cell code chạy thành công, không có lỗi. Thu thập 100.000 transitions huấn luyện và 20.000 transitions kiểm tra. Kết quả cho thấy khi tăng số lượng mẫu, Coverage tăng và Common TVD giảm ở cả hai cấu hình rời rạc hóa. Reward MAE bằng 0 ở cả bốn cấu hình. Đã lưu bảng kết quả và biểu đồ trong notebook.
+- **Còn tồn tại:** Độ phủ không gian trạng thái còn hạn chế do phương pháp lấy mẫu Random Agent. Chưa đánh giá hiệu quả chính sách khi tích hợp mô hình với Value Iteration và Policy Iteration.
 
 ## Lab 02
 
