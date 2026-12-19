@@ -63,11 +63,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 
 ### Ngày: 2026-12-15 — Thành viên: Cao Lê Tường Vy
 
--**Công cụ/model:** Visual Studio Code, Jupyter Notebook, Claude Sonnet 5.
--**AI hỗ trợ:** Phân tích đề bài, giải thích yêu cầu nhiệm vụ và gợi ý cách trình bày bảng so sánh VI, PI và Random.
--**Thành viên thực hiện:** Đọc và kiểm tra notebook Lab01 của nhóm; bổ sung các cell thực nghiệm so sánh VI, PI và Random tại mục 4.5; chạy lại notebook bằng kernel `rl_labs`; thu thập và tổng hợp kết quả reward trung bình, độ lệch chuẩn, số lượt quét, thời gian thực thi và bộ nhớ; phân tích kết quả, viết nhận xét và kiểm tra các thay đổi trước khi commit lên nhánh cá nhân.
--**Kiểm chứng:** Đã Restart Kernel → Run All trong kernel `rl_labs` (Python 3.10.22). Random 21,85 ± 11,07; VI và PI cùng đạt 173,10; VI 1.376 lượt quét; PI 8 vòng cải thiện, 7.021 lượt quét; thời gian khoảng 0,32 s (VI) và 0,17 s (PI) trên máy thực nghiệm. Giới hạn: chỉ một bộ dữ liệu (seed 42); thời gian phụ thuộc máy và cách cài đặt.
--**Còn tồn tại:** Biên vận tốc ±3,0/±3,5, 500 episode và seed đánh giá 10000 là lựa chọn của phần thực nghiệm, cần nhóm xác nhận. Notebook TV3 và TV4 đang sử dụng cấu hình khác nhau nên số liệu không so sánh trực tiếp với bảng này.
+- **Công cụ/model:** Visual Studio Code, Jupyter Notebook, Claude Sonnet 5.
+- **AI hỗ trợ:** Phân tích đề bài, giải thích yêu cầu nhiệm vụ và gợi ý cách trình bày bảng so sánh VI, PI và Random.
+- **Thành viên thực hiện:** Đọc và kiểm tra notebook Lab01 của nhóm; bổ sung các cell thực nghiệm so sánh VI, PI và Random tại mục 4.5; chạy lại notebook bằng kernel `rl_labs`; thu thập và tổng hợp kết quả reward trung bình, độ lệch chuẩn, số lượt quét, thời gian thực thi và bộ nhớ; phân tích kết quả, viết nhận xét và kiểm tra các thay đổi trước khi commit lên nhánh cá nhân.
+- **Kiểm chứng:** Đã Restart Kernel → Run All trong kernel `rl_labs` (Python 3.10.22). Random 21,85 ± 11,07; VI và PI cùng đạt 173,10; VI 1.376 lượt quét; PI 8 vòng cải thiện, 7.021 lượt quét; thời gian khoảng 0,32 s (VI) và 0,17 s (PI) trên máy thực nghiệm. Giới hạn: chỉ một bộ dữ liệu (seed 42); thời gian phụ thuộc máy và cách cài đặt.
+- **Còn tồn tại:** Biên vận tốc ±3,0/±3,5, 500 episode và seed đánh giá 10000 là lựa chọn của phần thực nghiệm, cần nhóm xác nhận. Notebook TV3 và TV4 đang sử dụng cấu hình khác nhau nên số liệu không so sánh trực tiếp với bảng này.
 
 ### Ngày: 2026-12-15 — Thành viên: Nguyễn Ngọc Lan Tường
 - Công cụ/model: Claude Code (desktop), model Claude Opus 5.5.
