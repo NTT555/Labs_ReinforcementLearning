@@ -53,6 +53,14 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - **Kiểm chứng: Đã Restart Kernel → Run All.** Toàn bộ 17 cell code chạy thành công, không có lỗi. Thu thập 100.000 transitions huấn luyện và 20.000 transitions kiểm tra. Kết quả cho thấy khi tăng số lượng mẫu, Coverage tăng và Common TVD giảm ở cả hai cấu hình rời rạc hóa. Reward MAE bằng 0 ở cả bốn cấu hình. Đã lưu bảng kết quả và biểu đồ trong notebook.
 - **Còn tồn tại:** Độ phủ không gian trạng thái còn hạn chế do phương pháp lấy mẫu Random Agent. Chưa đánh giá hiệu quả chính sách khi tích hợp mô hình với Value Iteration và Policy Iteration.
 
+### Ngày: 2026-12-15 — Thành viên: Tuấn Tú
+
+- **Công cụ/model:** Codex desktop (GPT-6), Jupyter Notebook, Python 3.11.15 và Gymnasium 1.4.0.
+- **AI hỗ trợ:** Viết phần Value Iteration (TV3) cho CartPole-v1, từ thu thập mẫu, ước lượng P và R đến cập nhật giá trị theo phương trình Bellman, trích xuất và đánh giá chính sách. Ghép 16 ô vào `labs/lab01/lab01.ipynb` sau Bài 3 và đẩy notebook cùng 5 tệp kết quả `vi_*` lên nhánh `lab01/value-iteration` (commit `d7d6b07`).
+- **Thành viên thực hiện:** Chọn nhiệm vụ TV3, chỉnh sửa phần trình bày, chạy lại notebook và kiểm tra kết quả đã lưu. Đối chiếu với phân công nhóm và yêu cầu giữ nguyên các ô Bài 1–3 trong notebook chung.
+- **Kiểm chứng:** Đã Restart Kernel → Run All trên bản sao của notebook 33 ô bằng kernel `rl_labs`. Với 100.000 bước chuyển, seed 42 và 10 bin mỗi chiều, VI đạt ngưỡng Δ < 10⁻⁶ sau 1.376 lượt quét. Lần chạy đã lưu mất 0,5369 giây cho VI và trích chính sách. Tổng thưởng trung bình đạt 164,50, độ lệch chuẩn 58,62 trên 100 episode (seed 10000–10099).
+- **Còn tồn tại:** Dữ liệu chỉ phủ 1.501/20.000 cặp trạng thái và hành động. Chính sách dùng hành động dự phòng ở 665/16.450 bước đánh giá. Đây là kết quả riêng của TV3. Khi so sánh VI với PI, dùng kết quả chạy cùng cấu hình của nhóm.
+
 ### Ngày: 2026-12-15 — Thành viên: Nguyễn Phước Thuận
 
 - **Công cụ/model:** ChatGPT (GPT-6.2).
