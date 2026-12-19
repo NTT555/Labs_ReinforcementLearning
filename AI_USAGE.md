@@ -87,15 +87,6 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: đã Restart Kernel → Run All. Kernel mới `rl_labs` chạy hết 55 ô (29 ô code). Đánh giá 500 episode cho mỗi policy trên cùng bộ seed. Độ lệch chuẩn mô tả biến động giữa các episode với một seed thu mẫu.
 - Còn tồn tại: chưa xác định.
 
-### Ngày: 2026-12-20 — Thành viên: chưa xác định
-- Công cụ/model: Codex desktop (model chưa xác định).
-- AI hỗ trợ: chạy bản sao nguyên vẹn của `lab01.ipynb` tại commit `3ec9afd` bằng kernel Jupyter `rl_labs` mới (Python 3.10.22). Thư mục làm việc là `labs/lab01/` của bản sao, với `outputs/` ban đầu trống.
-- Thành viên thực hiện: người dùng yêu cầu chạy lại toàn bộ Lab 01. Các chỉnh sửa thủ công: chưa xác định.
-- Kiểm chứng: đã Restart Kernel → Run All. Cả 31 cell code trong 56 cell chạy tuần tự, mọi assertion đều đạt và cả hai cell render đều tạo ảnh. Ở Bài 3, reward trung bình trên 500 episode mỗi môi trường khớp kết quả đã lưu (CartPole 21,59 và MountainCar −200,00).
-  Trên cùng 500 seed đánh giá CartPole ở Bài 4, reward trung bình khớp ở cả ba policy (Random 21,848, VI 170,564 và PI 169,144). VI dùng 1.376 lượt quét. PI dùng 7.700 lượt quét đánh giá trong 8 vòng cải thiện.
-  Đối chiếu đủ 25 tệp kết quả bằng SHA-256, có 21 tệp khớp từng byte, gồm cả policy VI và PI. Các trường khác biệt trong CSV/JSON là thời gian VI (0,1773 → 0,1797 giây), thời gian PI (0,1722 → 0,1891 giây) và bộ nhớ đỉnh PI (tăng 32 byte). Biểu đồ `lab01_comparison.png` cũng thay đổi theo số đo. Notebook và bộ output trong repo được giữ làm mốc đối chiếu.
-- Còn tồn tại: chưa xác định.
-
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
