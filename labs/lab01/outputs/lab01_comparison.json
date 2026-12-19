@@ -1,0 +1,27 @@
+{
+  "config": {
+    "environment": "CartPole-v1",
+    "bins": [
+      8,
+      8,
+      8,
+      8
+    ],
+    "bounds": [
+      2.4,
+      3.0,
+      0.20943951023931956,
+      3.5
+    ],
+    "seed": 42,
+    "samples": 100000,
+    "gamma": 0.99,
+    "tolerance": 1e-06,
+    "evaluation_episodes": 500,
+    "eval_first_seed": 10000
+  },
+  "observed_pairs": 524,
+  "pair_coverage": 0.06396484375,
+  "policy_agreement": 0.999267578125,
+  "max_value_gap": 9.863425377432122e-05
+}
