@@ -31,7 +31,7 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 
 ## Lab 01
 
-### Ngày: 2026-12-15 — Thành viên: [Lê Thị Cẩm Tú] (TV2)
+### Ngày: 2026-12-15 — Thành viên: [Lê Thị Cẩm Tú] 
 
 - **Công cụ/model:** Jupyter Notebook, Python, ChatGPT (model không xác định).
 - **AI hỗ trợ:** Tham khảo phương pháp ước lượng mô hình MDP, hỗ trợ xây dựng và chỉnh sửa một số đoạn code, xử lý lỗi và rà soát kết quả phần 4.2 trong `labs/lab01/lab01.ipynb`.
