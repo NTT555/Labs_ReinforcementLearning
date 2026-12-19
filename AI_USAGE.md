@@ -53,18 +53,12 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: đã Restart Kernel → Run All bằng nbconvert với kernel `rl_labs` (venv Python 3.13, NumPy 2.5.5, Matplotlib 3.11.2, Gymnasium 1.4.0 do Conda trên máy bị lỗi), không có lỗi; số liệu Bài 3 tái lập đúng (21.59 và -200.00). Chỉ giữ output mới của các cell Bài 5, output của các phần khác giữ nguyên như trên nhánh gốc. Thời gian một lượt quét dao động 8–24 ms giữa các lần chạy.
 - Còn tồn tại: số liệu TV1–TV5 được chép tay từ output trên nhánh của họ (TV2 `44d7897`, TV5 `504333f`), chưa chạy lại. So sánh VI, PI, Random dùng thí nghiệm chung của TV5; số liệu riêng của TV3, TV4 khác cấu hình nên chỉ dùng cho độ phủ và tỷ lệ bước rơi vào ô chưa có mẫu. Kết quả TV5 dựa trên một seed lấy mẫu.
 
-### Ngày 2026-12-16 — Thành viên: Trung — Tích hợp Lab 01
+### Ngày 2026-12-16 — Thành viên: Trung
 
 - Công cụ: Codex desktop. Người dùng yêu cầu đối chiếu đề, giữ đóng góp của từng phần, chạy lại notebook và cập nhật PR #6.
 - Thay đổi: dùng chung bộ mã hóa, mô hình ước lượng và tập đánh giá cho VI/PI. Bổ sung reward trong Bài 2, khai báo pandas cho lab, bỏ ảnh động và số liệu chép tay. Giữ các phần MDP, ước lượng mô hình, VI, PI, so sánh và phân tích.
 - Kiểm chứng: kernel mới `rl_labs` chạy hết 55 ô (29 ô code). Đánh giá 500 episode cho mỗi policy trên cùng bộ seed. Độ lệch chuẩn mô tả biến động giữa các episode với một seed thu mẫu.
-
-### Ngày 2026-12-16 — Thành viên: Trung — Rà soát PR #6
-
-- Trung xác nhận tên để ghi vào phần thiết lập, tích hợp và rà soát Lab 01. Bảng đóng góp đầu notebook ghi tên đã xác minh và tài khoản GitHub gắn với commit gốc của từng phần.
-- Codex desktop hỗ trợ làm rõ công thức reward theo cặp trạng thái–hành động, cách đọc thời gian đo và ba chỉ số DP không áp dụng cho Random. Tệp m2_results.csv dùng ký tự xuống dòng LF.
-- Kiểm chứng: đã Restart Kernel → Run All với kernel rl_labs, chạy đủ 55 ô (29 ô code). Policy, reward đánh giá và số lượt quét khớp với kết quả trước đó. Thứ tự thời gian của VI và PI thay đổi giữa các lần đo.
-
+  
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
