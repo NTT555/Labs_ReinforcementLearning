@@ -39,11 +39,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Còn tồn tại: chỉ khảo sát một bước mỗi môi trường, chưa chạy kiểm tra mọi trường hợp kết thúc. Chưa thực hiện bài 3-5, chưa có kết quả Random Agent 100 episode hoặc DP.
 
 ### Ngày: 2026-12-15 — Thành viên: Trịnh Đình Văn
-- Công cụ/model: Git, PowerShell, ChatGPT (model không xác định).
-- AI hỗ trợ: Hướng dẫn tạo nhánh lab01/mdp, commit phần MDP trong labs/lab01/lab01.ipynb, đẩy nhánh lên GitHub và kiểm tra kết quả.
-- Thành viên thực hiện: Tạo nhánh từ 23c01f8, commit phần mô tả MDP và rời rạc hóa trạng thái với thông điệp feat: describe and discretize CartPole MDP, sau đó chạy git push -u origin lab01/mdp.
-- Kiểm chứng: Đã chạy git log -1 --oneline origin/lab01/mdp và xác nhận commit 6e9cf34. Kết quả Restart Kernel → Run All được ghi ở bản ghi ngày 2026-12-19.
-- Còn tồn tại: Không ghi nhận lỗi khi push nhánh lab01/mdp.
+- Công cụ/model: Visual Studio Code, Jupyter Notebook, ChatGPT (GPT-6.2).
+- AI hỗ trợ: soạn phần mô tả MDP của CartPole-v1 tại mục 4.1 trong `labs/lab01/lab01.ipynb`, gồm trạng thái, hành động, phần thưởng và điều kiện kết thúc. Viết hàm `mdp_encode` bằng NumPy để chuyển quan sát liên tục thành mã trạng thái rời rạc, lập bảng chỉ số và ước tính bộ nhớ cần cho bảng chuyển trạng thái P. Hướng dẫn xử lý lỗi thiếu `pygame`.
+- Thành viên thực hiện: thiết lập kernel `rl_labs` với Python 3.10, chọn hai cấu hình 4 và 8 bin cho mỗi biến, tích hợp các cell vào mục 4.1 và kiểm tra mã trạng thái trên cùng một quan sát mẫu. Đã push phần MDP lên nhánh `lab01/mdp` tại commit `6e9cf34`.
+- Kiểm chứng: đã Restart Kernel → Run All toàn bộ notebook bằng kernel `rl_labs` sau khi cài `pygame`, không có lỗi thực thi. Với 4 bin mỗi biến, có 256 trạng thái và mã mẫu là 105. Với 8 bin mỗi biến, có 4.096 trạng thái và mã mẫu là 1827. Bước thử với seed 42 cho `reward = 1.0`, `terminated = False` và `truncated = False`. Theo tính toán lý thuyết, bảng P dạng đặc dùng `float64` cần lần lượt 1 MiB và 256 MiB.
+- Còn tồn tại: chưa đo bộ nhớ thực tế của bảng P. Cần đối chiếu cấu hình rời rạc hóa với quy ước chung của nhóm.
 
 ### Ngày: 2026-12-15 — Thành viên: Lê Thị Cẩm Tú
 
