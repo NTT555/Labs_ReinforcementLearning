@@ -4,7 +4,7 @@
 
 - Thêm một bản ghi sau mỗi phần việc có ý nghĩa vào mục workspace hoặc lab tương ứng; không cần lưu toàn bộ hội thoại hay từng prompt.
 - Chỉ cập nhật phần mình phụ trách, giữ nguyên bản ghi của các thành viên khác.
-- Ghi công cụ/model thực tế; nếu không biết model thì ghi "không xác định". Không tự điền đóng góp hoặc kết quả kiểm chứng của người khác.
+- Ghi công cụ/model thực tế; nếu không biết model thì ghi "chưa xác định". Không tự điền đóng góp hoặc kết quả kiểm chứng của người khác.
 - Kiểm chứng phải nêu trạng thái: **chưa chạy**, **đã chạy một phần**, hoặc **đã Restart Kernel → Run All**, kèm kết quả và giới hạn thực tế. Kiểm tra cấu trúc file không đồng nghĩa đã chạy notebook.
 
 ## Mẫu bản ghi
@@ -22,20 +22,20 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 
 ## Thiết lập workspace
 
-### Ngày ghi nhận: 2026-12-12 — Thành viên: Trung
-- Công cụ/model: Codex desktop; model không ghi nhận trong bản log này.
+### Ngày: 2026-12-12 — Thành viên: Trung
+- Công cụ/model: Codex desktop; model chưa xác định.
 - AI hỗ trợ: rà soát cấu trúc và tiện ích `src/`; tạo notebook khung cùng thư mục `docs/`, `outputs/` cho Lab 02–04 dựa trên Lab 01; cập nhật rules, hướng dẫn sử dụng nhiều IDE và mẫu ghi nhận AI; hỗ trợ khởi tạo Git và đưa tài liệu lên repo.
-- Thành viên thực hiện: cung cấp đề Lab 01–04, giáo trình và yêu cầu về cấu trúc, tính độc lập giữa các lab, comment và quy trình Git. Các chỉnh sửa thủ công khác cần người thực hiện bổ sung.
-- Kiểm chứng: đã kiểm tra cấu trúc JSON và cú pháp code của notebook khung khi tạo, kiểm tra diff tài liệu và trạng thái Git sau các lần push. Chưa chạy notebook hoặc thí nghiệm RL.
+- Thành viên thực hiện: cung cấp đề Lab 01–04, giáo trình và yêu cầu về cấu trúc, tính độc lập giữa các lab, comment và quy trình Git. Các chỉnh sửa thủ công khác: chưa xác định.
+- Kiểm chứng: chưa chạy notebook hoặc thí nghiệm RL. Đã kiểm tra cấu trúc JSON và cú pháp code của notebook khung khi tạo, kiểm tra diff tài liệu và trạng thái Git sau các lần push.
 - Còn tồn tại: chưa kiểm chứng môi trường Conda, việc tự nạp rules trên từng IDE hoặc hành vi khi chạy các tiện ích; chưa có kết quả huấn luyện để đánh giá.
 
 ## Lab 01
 
 ### Ngày: 2026-12-14 — Thành viên: Trung
-- Công cụ/model: Codex desktop; model không ghi nhận trong bản log này.
+- Công cụ/model: Codex desktop; model chưa xác định.
 - AI hỗ trợ: kiểm tra notebook đã lưu; triển khai riêng bài 1-2 trong `labs/lab01/lab01.ipynb`: Setup & Seed, kiểm tra thư viện, khảo sát một bước trên CartPole-v1/MountainCar-v0 và bảng trả lời câu hỏi. Tạo environment Conda `rl_labs` Python 3.10, cài từ `requirements.txt` và đăng ký lại kernel cùng tên trỏ đúng environment.
-- Thành viên thực hiện: người dùng xác định phạm vi bài 1-2 và yêu cầu thực hiện sau phần hướng dẫn; các chỉnh sửa thủ công cần người thực hiện xác nhận, bổ sung.
-- Kiểm chứng: đã chạy toàn bộ 3 cell code của phần bài 1-2 trong kernel `rl_labs` mới, tương đương Restart Kernel → Run All. Import thành công NumPy 2.2.6, Matplotlib 3.10.9, Gymnasium 1.4.0. Assertion đạt cho observation/action, reward bước mẫu và giới hạn episode: CartPole 4 chiều/2 action/+1/500 bước; MountainCar 2 chiều/3 action/-1/200 bước.
+- Thành viên thực hiện: người dùng xác định phạm vi bài 1-2 và yêu cầu thực hiện sau phần hướng dẫn; các chỉnh sửa thủ công: chưa xác định.
+- Kiểm chứng: đã chạy một phần. Đã chạy toàn bộ 3 cell code của phần bài 1-2 trong kernel `rl_labs` mới, tương đương Restart Kernel → Run All. Import thành công NumPy 2.2.6, Matplotlib 3.10.9, Gymnasium 1.4.0. Assertion đạt cho observation/action, reward bước mẫu và giới hạn episode: CartPole 4 chiều/2 action/+1/500 bước; MountainCar 2 chiều/3 action/-1/200 bước.
 - Còn tồn tại: chỉ khảo sát một bước mỗi môi trường, chưa chạy kiểm tra mọi trường hợp kết thúc. Chưa thực hiện bài 3-5, chưa có kết quả Random Agent 100 episode hoặc DP.
 
 ### Ngày: 2026-12-15 — Thành viên: Trịnh Đình Văn
@@ -46,36 +46,32 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Còn tồn tại: chưa đo bộ nhớ thực tế của bảng P. Cần đối chiếu cấu hình rời rạc hóa với quy ước chung của nhóm.
 
 ### Ngày: 2026-12-15 — Thành viên: Lê Thị Cẩm Tú
-
-- **Công cụ/model:** Jupyter Notebook, Python, ChatGPT (model không xác định).
-- **AI hỗ trợ:** Tham khảo phương pháp ước lượng mô hình MDP, hỗ trợ xây dựng và chỉnh sửa một số đoạn code, xử lý lỗi và rà soát kết quả phần 4.2 trong `labs/lab01/lab01.ipynb`.
-- **Thành viên thực hiện:** Triển khai và tích hợp phần ước lượng mô hình từ mẫu vào notebook; thực hiện thu thập dữ liệu, ước lượng P và R, chạy thực nghiệm với 4 và 8 bins trên hai cỡ mẫu 10.000 và 100.000. Kiểm tra, đối chiếu kết quả, phân tích các chỉ số đánh giá, hoàn thiện biểu đồ và nhận xét thực nghiệm.
-- **Kiểm chứng: Đã Restart Kernel → Run All.** Toàn bộ 17 cell code chạy thành công, không có lỗi. Thu thập 100.000 transitions huấn luyện và 20.000 transitions kiểm tra. Kết quả cho thấy khi tăng số lượng mẫu, Coverage tăng và Common TVD giảm ở cả hai cấu hình rời rạc hóa. Reward MAE bằng 0 ở cả bốn cấu hình. Đã lưu bảng kết quả và biểu đồ trong notebook.
-- **Còn tồn tại:** Độ phủ không gian trạng thái còn hạn chế do phương pháp lấy mẫu Random Agent. Chưa đánh giá hiệu quả chính sách khi tích hợp mô hình với Value Iteration và Policy Iteration.
+- Công cụ/model: Jupyter Notebook, Python, ChatGPT (model chưa xác định).
+- AI hỗ trợ: Tham khảo phương pháp ước lượng mô hình MDP, hỗ trợ xây dựng và chỉnh sửa một số đoạn code, xử lý lỗi và rà soát kết quả phần 4.2 trong `labs/lab01/lab01.ipynb`.
+- Thành viên thực hiện: Triển khai và tích hợp phần ước lượng mô hình từ mẫu vào notebook; thực hiện thu thập dữ liệu, ước lượng P và R, chạy thực nghiệm với 4 và 8 bins trên hai cỡ mẫu 10.000 và 100.000. Kiểm tra, đối chiếu kết quả, phân tích các chỉ số đánh giá, hoàn thiện biểu đồ và nhận xét thực nghiệm.
+- Kiểm chứng: đã Restart Kernel → Run All. Toàn bộ 17 cell code chạy thành công, không có lỗi. Thu thập 100.000 transitions huấn luyện và 20.000 transitions kiểm tra. Kết quả cho thấy khi tăng số lượng mẫu, Coverage tăng và Common TVD giảm ở cả hai cấu hình rời rạc hóa. Reward MAE bằng 0 ở cả bốn cấu hình. Đã lưu bảng kết quả và biểu đồ trong notebook.
+- Còn tồn tại: Độ phủ không gian trạng thái còn hạn chế do phương pháp lấy mẫu Random Agent. Chưa đánh giá hiệu quả chính sách khi tích hợp mô hình với Value Iteration và Policy Iteration.
 
 ### Ngày: 2026-12-15 — Thành viên: Tuấn Tú
-
-- **Công cụ/model:** Codex desktop (GPT-6), Jupyter Notebook, Python 3.11.15 và Gymnasium 1.4.0.
-- **AI hỗ trợ:** Viết phần Value Iteration (TV3) cho CartPole-v1, từ thu thập mẫu, ước lượng P và R đến cập nhật giá trị theo phương trình Bellman, trích xuất và đánh giá chính sách. Ghép 16 ô vào `labs/lab01/lab01.ipynb` sau Bài 3 và đẩy notebook cùng 5 tệp kết quả `vi_*` lên nhánh `lab01/value-iteration` (commit `d7d6b07`).
-- **Thành viên thực hiện:** Chọn nhiệm vụ TV3, chỉnh sửa phần trình bày, chạy lại notebook và kiểm tra kết quả đã lưu. Đối chiếu với phân công nhóm và yêu cầu giữ nguyên các ô Bài 1–3 trong notebook chung.
-- **Kiểm chứng:** Đã Restart Kernel → Run All trên bản sao của notebook 33 ô bằng kernel `rl_labs`. Với 100.000 bước chuyển, seed 42 và 10 bin mỗi chiều, VI đạt ngưỡng Δ < 10⁻⁶ sau 1.376 lượt quét. Lần chạy đã lưu mất 0,5369 giây cho VI và trích chính sách. Tổng thưởng trung bình đạt 164,50, độ lệch chuẩn 58,62 trên 100 episode (seed 10000–10099).
-- **Còn tồn tại:** Dữ liệu chỉ phủ 1.501/20.000 cặp trạng thái và hành động. Chính sách dùng hành động dự phòng ở 665/16.450 bước đánh giá. Đây là kết quả riêng của TV3. Khi so sánh VI với PI, dùng kết quả chạy cùng cấu hình của nhóm.
+- Công cụ/model: Codex desktop (GPT-6), Jupyter Notebook, Python 3.11.15 và Gymnasium 1.4.0.
+- AI hỗ trợ: Viết phần Value Iteration (TV3) cho CartPole-v1, từ thu thập mẫu, ước lượng P và R đến cập nhật giá trị theo phương trình Bellman, trích xuất và đánh giá chính sách. Ghép 16 ô vào `labs/lab01/lab01.ipynb` sau Bài 3 và đẩy notebook cùng 5 tệp kết quả `vi_*` lên nhánh `lab01/value-iteration` (commit `d7d6b07`).
+- Thành viên thực hiện: Chọn nhiệm vụ TV3, chỉnh sửa phần trình bày, chạy lại notebook và kiểm tra kết quả đã lưu. Đối chiếu với phân công nhóm và yêu cầu giữ nguyên các ô Bài 1–3 trong notebook chung.
+- Kiểm chứng: đã Restart Kernel → Run All trên bản sao của notebook 33 ô bằng kernel `rl_labs`. Với 100.000 bước chuyển, seed 42 và 10 bin mỗi chiều, VI đạt ngưỡng Δ < 10⁻⁶ sau 1.376 lượt quét. Lần chạy đã lưu mất 0,5369 giây cho VI và trích chính sách. Tổng thưởng trung bình đạt 164,50, độ lệch chuẩn 58,62 trên 100 episode (seed 10000–10099).
+- Còn tồn tại: Dữ liệu chỉ phủ 1.501/20.000 cặp trạng thái và hành động. Chính sách dùng hành động dự phòng ở 665/16.450 bước đánh giá. Đây là kết quả riêng của TV3. Khi so sánh VI với PI, dùng kết quả chạy cùng cấu hình của nhóm.
 
 ### Ngày: 2026-12-15 — Thành viên: Nguyễn Phước Thuận
-
-- **Công cụ/model:** ChatGPT (GPT-6.2).
-- **AI hỗ trợ:** Phân tích đề bài, hướng dẫn thiết lập môi trường Conda và Git, xây dựng mô hình MDP từ samples, triển khai Policy Evaluation và Policy Improvement, đánh giá chính sách trên CartPole-v1, trực quan hóa và kiểm tra Notebook.
-- **Thành viên thực hiện:** Thiết lập môi trường Python, tạo nhánh cá nhân, bổ sung các cell Policy Iteration vào Notebook, chạy thực nghiệm, kiểm tra kết quả và lưu các sản phẩm đầu ra.
-- **Kiểm chứng:** Đã chạy các cell của phần Policy Iteration thành công. Thuật toán hội tụ sau 8 vòng cải thiện chính sách và 7.021 lượt quét đánh giá. Reward trung bình đạt 176,80 điểm trên 500 episodes.
-- **Còn tồn tại:** Độ bao phủ của mô hình MDP còn thấp. Cần đối chiếu cấu hình thực nghiệm với các thành viên phụ trách Value Iteration và phần so sánh tổng hợp.
+- Công cụ/model: ChatGPT (GPT-6.2).
+- AI hỗ trợ: Phân tích đề bài, hướng dẫn thiết lập môi trường Conda và Git, xây dựng mô hình MDP từ samples, triển khai Policy Evaluation và Policy Improvement, đánh giá chính sách trên CartPole-v1, trực quan hóa và kiểm tra Notebook.
+- Thành viên thực hiện: Thiết lập môi trường Python, tạo nhánh cá nhân, bổ sung các cell Policy Iteration vào Notebook, chạy thực nghiệm, kiểm tra kết quả và lưu các sản phẩm đầu ra.
+- Kiểm chứng: đã chạy một phần. Đã chạy các cell của phần Policy Iteration thành công. Thuật toán hội tụ sau 8 vòng cải thiện chính sách và 7.021 lượt quét đánh giá. Reward trung bình đạt 176,80 điểm trên 500 episodes.
+- Còn tồn tại: Độ bao phủ của mô hình MDP còn thấp. Cần đối chiếu cấu hình thực nghiệm với các thành viên phụ trách Value Iteration và phần so sánh tổng hợp.
 
 ### Ngày: 2026-12-15 — Thành viên: Cao Lê Tường Vy
-
-- **Công cụ/model:** Visual Studio Code, Jupyter Notebook, Claude Sonnet 5.
-- **AI hỗ trợ:** Phân tích đề bài, giải thích yêu cầu nhiệm vụ và gợi ý cách trình bày bảng so sánh VI, PI và Random.
-- **Thành viên thực hiện:** Đọc và kiểm tra notebook Lab01 của nhóm; bổ sung các cell thực nghiệm so sánh VI, PI và Random tại mục 4.5; chạy lại notebook bằng kernel `rl_labs`; thu thập và tổng hợp kết quả reward trung bình, độ lệch chuẩn, số lượt quét, thời gian thực thi và bộ nhớ; phân tích kết quả, viết nhận xét và kiểm tra các thay đổi trước khi commit lên nhánh cá nhân.
-- **Kiểm chứng:** Đã Restart Kernel → Run All trong kernel `rl_labs` (Python 3.10.22). Random 21,85 ± 11,07; VI và PI cùng đạt 173,10; VI 1.376 lượt quét; PI 8 vòng cải thiện, 7.021 lượt quét; thời gian khoảng 0,32 s (VI) và 0,17 s (PI) trên máy thực nghiệm. Giới hạn: chỉ một bộ dữ liệu (seed 42); thời gian phụ thuộc máy và cách cài đặt.
-- **Còn tồn tại:** Biên vận tốc ±3,0/±3,5, 500 episode và seed đánh giá 10000 là lựa chọn của phần thực nghiệm, cần nhóm xác nhận. Notebook TV3 và TV4 đang sử dụng cấu hình khác nhau nên số liệu không so sánh trực tiếp với bảng này.
+- Công cụ/model: Visual Studio Code, Jupyter Notebook, Claude Sonnet 5.
+- AI hỗ trợ: Phân tích đề bài, giải thích yêu cầu nhiệm vụ và gợi ý cách trình bày bảng so sánh VI, PI và Random.
+- Thành viên thực hiện: Đọc và kiểm tra notebook Lab01 của nhóm; bổ sung các cell thực nghiệm so sánh VI, PI và Random tại mục 4.5; chạy lại notebook bằng kernel `rl_labs`; thu thập và tổng hợp kết quả reward trung bình, độ lệch chuẩn, số lượt quét, thời gian thực thi và bộ nhớ; phân tích kết quả, viết nhận xét và kiểm tra các thay đổi trước khi commit lên nhánh cá nhân.
+- Kiểm chứng: đã Restart Kernel → Run All trong kernel `rl_labs` (Python 3.10.22). Random 21,85 ± 11,07; VI và PI cùng đạt 173,10; VI 1.376 lượt quét; PI 8 vòng cải thiện, 7.021 lượt quét; thời gian khoảng 0,32 s (VI) và 0,17 s (PI) trên máy thực nghiệm. Giới hạn: chỉ một bộ dữ liệu (seed 42); thời gian phụ thuộc máy và cách cài đặt.
+- Còn tồn tại: Biên vận tốc ±3,0/±3,5, 500 episode và seed đánh giá 10000 là lựa chọn của phần thực nghiệm, cần nhóm xác nhận. Notebook TV3 và TV4 đang sử dụng cấu hình khác nhau nên số liệu không so sánh trực tiếp với bảng này.
 
 ### Ngày: 2026-12-15 — Thành viên: Nguyễn Ngọc Lan Tường
 - Công cụ/model: Claude Code (desktop), model Claude Opus 5.5.
@@ -84,20 +80,21 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: đã Restart Kernel → Run All bằng nbconvert với kernel `rl_labs` (venv Python 3.13, NumPy 2.5.5, Matplotlib 3.11.2, Gymnasium 1.4.0 do Conda trên máy bị lỗi), không có lỗi; số liệu Bài 3 tái lập đúng (21.59 và -200.00). Chỉ giữ output mới của các cell Bài 5, output của các phần khác giữ nguyên như trên nhánh gốc. Thời gian một lượt quét dao động 8–24 ms giữa các lần chạy.
 - Còn tồn tại: số liệu TV1–TV5 được chép tay từ output trên nhánh của họ (TV2 `44d7897`, TV5 `504333f`), chưa chạy lại. So sánh VI, PI, Random dùng thí nghiệm chung của TV5; số liệu riêng của TV3, TV4 khác cấu hình nên chỉ dùng cho độ phủ và tỷ lệ bước rơi vào ô chưa có mẫu. Kết quả TV5 dựa trên một seed lấy mẫu.
 
-### Ngày 2026-12-16 — Thành viên: Trung
+### Ngày: 2026-12-16 — Thành viên: Trung
+- Công cụ/model: Codex desktop (model chưa xác định).
+- AI hỗ trợ: phạm vi người dùng yêu cầu gồm đối chiếu đề, giữ đóng góp của từng phần, chạy lại notebook và cập nhật PR #6.
+- Thành viên thực hiện: phần chỉnh sửa thủ công cụ thể chưa xác định. Các thay đổi chung đã ghi nhận: dùng chung bộ mã hóa, mô hình ước lượng và tập đánh giá cho VI/PI. Bổ sung reward trong Bài 2, khai báo pandas cho lab, bỏ ảnh động và số liệu chép tay. Giữ các phần MDP, ước lượng mô hình, VI, PI, so sánh và phân tích.
+- Kiểm chứng: đã Restart Kernel → Run All. Kernel mới `rl_labs` chạy hết 55 ô (29 ô code). Đánh giá 500 episode cho mỗi policy trên cùng bộ seed. Độ lệch chuẩn mô tả biến động giữa các episode với một seed thu mẫu.
+- Còn tồn tại: chưa xác định.
 
-- Công cụ: Codex desktop. Người dùng yêu cầu đối chiếu đề, giữ đóng góp của từng phần, chạy lại notebook và cập nhật PR #6.
-- Thay đổi: dùng chung bộ mã hóa, mô hình ước lượng và tập đánh giá cho VI/PI. Bổ sung reward trong Bài 2, khai báo pandas cho lab, bỏ ảnh động và số liệu chép tay. Giữ các phần MDP, ước lượng mô hình, VI, PI, so sánh và phân tích.
-- Kiểm chứng: kernel mới `rl_labs` chạy hết 55 ô (29 ô code). Đánh giá 500 episode cho mỗi policy trên cùng bộ seed. Độ lệch chuẩn mô tả biến động giữa các episode với một seed thu mẫu.
-
-
-
-### Ngày 2026-12-20 — Chạy lại toàn bộ Lab 01
-
-- Theo yêu cầu của người dùng, Codex desktop chạy bản sao nguyên vẹn của `lab01.ipynb` tại commit `3ec9afd` bằng kernel Jupyter `rl_labs` mới (Python 3.10.22). Thư mục làm việc là `labs/lab01/` của bản sao, với `outputs/` ban đầu trống.
-- Đã Restart Kernel → Run All. Cả 31 cell code trong 56 cell chạy tuần tự, mọi assertion đều đạt và cả hai cell render đều tạo ảnh. Ở Bài 3, reward trung bình trên 500 episode mỗi môi trường khớp kết quả đã lưu (CartPole 21,59 và MountainCar −200,00).
-- Trên cùng 500 seed đánh giá CartPole ở Bài 4, reward trung bình khớp ở cả ba policy (Random 21,848, VI 170,564 và PI 169,144). VI dùng 1.376 lượt quét. PI dùng 7.700 lượt quét đánh giá trong 8 vòng cải thiện.
-- Đối chiếu đủ 25 tệp kết quả bằng SHA-256, có 21 tệp khớp từng byte, gồm cả policy VI và PI. Các trường khác biệt trong CSV/JSON là thời gian VI (0,1773 → 0,1797 giây), thời gian PI (0,1722 → 0,1891 giây) và bộ nhớ đỉnh PI (tăng 32 byte). Biểu đồ `lab01_comparison.png` cũng thay đổi theo số đo. Notebook và bộ output trong repo được giữ làm mốc đối chiếu.
+### Ngày: 2026-12-20 — Thành viên: chưa xác định
+- Công cụ/model: Codex desktop (model chưa xác định).
+- AI hỗ trợ: chạy bản sao nguyên vẹn của `lab01.ipynb` tại commit `3ec9afd` bằng kernel Jupyter `rl_labs` mới (Python 3.10.22). Thư mục làm việc là `labs/lab01/` của bản sao, với `outputs/` ban đầu trống.
+- Thành viên thực hiện: người dùng yêu cầu chạy lại toàn bộ Lab 01. Các chỉnh sửa thủ công: chưa xác định.
+- Kiểm chứng: đã Restart Kernel → Run All. Cả 31 cell code trong 56 cell chạy tuần tự, mọi assertion đều đạt và cả hai cell render đều tạo ảnh. Ở Bài 3, reward trung bình trên 500 episode mỗi môi trường khớp kết quả đã lưu (CartPole 21,59 và MountainCar −200,00).
+  Trên cùng 500 seed đánh giá CartPole ở Bài 4, reward trung bình khớp ở cả ba policy (Random 21,848, VI 170,564 và PI 169,144). VI dùng 1.376 lượt quét. PI dùng 7.700 lượt quét đánh giá trong 8 vòng cải thiện.
+  Đối chiếu đủ 25 tệp kết quả bằng SHA-256, có 21 tệp khớp từng byte, gồm cả policy VI và PI. Các trường khác biệt trong CSV/JSON là thời gian VI (0,1773 → 0,1797 giây), thời gian PI (0,1722 → 0,1891 giây) và bộ nhớ đỉnh PI (tăng 32 byte). Biểu đồ `lab01_comparison.png` cũng thay đổi theo số đo. Notebook và bộ output trong repo được giữ làm mốc đối chiếu.
+- Còn tồn tại: chưa xác định.
 
 ## Lab 02
 
