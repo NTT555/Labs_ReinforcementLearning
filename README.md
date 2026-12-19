@@ -1,55 +1,93 @@
-# Reinforcement Learning Labs Workspace
+# Thực hành Học tăng cường
 
-## 1. Project Overview
-Workspace tổng hợp các bài lab môn Học tăng cường (Reinforcement Learning), được tổ chức theo cấu trúc module hóa với Jupyter Notebook.
+## 1. Tổng quan
 
-## 2. Folder Structure
-- `docs/`: Chứa tài liệu giáo trình, slide bài giảng chung cho cả môn học.
-- `src/`: Chứa các hàm tiện ích dùng chung (`utils.py`, `plotting.py`).
-- `labs/`: Chứa từng bài lab độc lập, mỗi lab gồm `docs/` (đề bài & tài liệu), `labXX.ipynb` (code & báo cáo) và `outputs/` (biểu đồ, kết quả).
+Workspace dành cho sinh viên thực hiện và giảng viên rà soát các bài thực hành Học tăng cường (Reinforcement Learning). Mỗi lab có đề riêng và dùng notebook Jupyter làm nơi trình bày thuật toán, thí nghiệm và nhận xét. Phần hướng dẫn chạy, ví dụ và số liệu dưới đây lấy từ [bản Lab01 đã kiểm chứng](https://github.com/NTT555/Labs_ReinforcementLearning/tree/307a52a2d5592a6e1513b9b4b01b3d15a74f194d/labs/lab01).
 
-## 3. Installation & Run
-Chạy các lệnh cài đặt từ thư mục gốc của workspace:
+## 2. Bài toán
+
+Mỗi lab trả lời câu hỏi trong đề bằng một thí nghiệm có thể chạy lại. Chẳng hạn, Lab01 đặt câu hỏi: sau khi rời rạc hóa trạng thái CartPole và ước lượng mô hình từ các bước tương tác, chính sách do quy hoạch động tìm được giữ thăng bằng bao lâu so với chính sách chọn hành động ngẫu nhiên? Nhóm đo tổng phần thưởng mỗi episode trên cùng tập trạng thái khởi đầu để so sánh ba chính sách.
+
+## 3. Chức năng chính
+
+- Khảo sát trạng thái, hành động, phần thưởng và điều kiện kết thúc của CartPole và MountainCar trong Gymnasium.
+- Chạy tác tử ngẫu nhiên (Random Agent) trên cả hai môi trường và vẽ đường phần thưởng theo episode.
+- Với CartPole, mã hóa trạng thái thành các ô rời rạc, thu mẫu để ước lượng xác suất chuyển và phần thưởng, rồi tìm chính sách bằng Value Iteration (VI) và Policy Iteration (PI).
+- So sánh phần thưởng, độ ổn định, số lượt quét và tài nguyên tính toán. Lưu bảng số liệu và hình để người đọc kiểm tra các nhận xét trong notebook.
+
+Các chức năng trên thuộc Lab01. Phạm vi từng lab khác được xác định trong đề tương ứng.
+
+## 4. Kiến trúc hệ thống
+
+Notebook điều phối thí nghiệm và chứa các hàm riêng của lab. Cell đầu dùng `set_seed()` từ `src/utils.py`; các cell vẽ đường phần thưởng dùng `plot_rewards()` từ `src/plotting.py`. Mỗi lab chạy trong một phiên kernel độc lập, có thể dùng chung môi trường Conda khi phiên bản thư viện tương thích.
+
+Trong Lab01, Gymnasium sinh các bước tương tác → bộ mã hóa chuyển quan sát thành mã trạng thái → bộ ước lượng tạo mô hình MDP → VI và PI tính chính sách → notebook đánh giá chính sách trong môi trường và ghi kết quả vào `outputs/`. Random Agent cung cấp mốc so sánh.
+
+## 5. Cấu trúc thư mục
+
+| Vị trí | Nội dung |
+|---|---|
+| [docs/](docs/) | Giáo trình và slide dùng chung. |
+| [src/](src/) | Tiện ích đặt seed và vẽ biểu đồ. |
+| [labs/](labs/) | Các bài tập độc lập. Trong mỗi thư mục lab, `docs/` chứa đề, `labXX.ipynb` chứa bài làm và `outputs/` chứa kết quả. |
+| `requirements.txt` và `labs/labXX/requirements.txt` | Phụ thuộc chung và phụ thuộc bổ sung của từng lab, nếu có. |
+| [AGENTS.md](AGENTS.md) | Quy tắc chung. Codex đọc trực tiếp; Claude Code, Cursor, Windsurf và GitHub Copilot có tệp hướng dẫn trỏ về đây. |
+| [AI_USAGE.md](AI_USAGE.md) | Nhật ký sử dụng AI, đóng góp của thành viên và bằng chứng kiểm chứng theo lab. |
+
+Khi cần kiểm tra IDE đang nạp quy tắc từ đâu, xem [CLAUDE.md](CLAUDE.md), [quy tắc Cursor](.cursor/rules/project.mdc), [quy tắc Windsurf](.windsurf/rules/project.md) hoặc [hướng dẫn GitHub Copilot](.github/copilot-instructions.md). Hai tệp `.cursorrules` và `.windsurfrules` hỗ trợ phiên bản cũ.
+
+## 6. Cài đặt, chạy và kiểm thử
+
+**Cài đặt.** Để làm theo ví dụ, mở thư mục gốc của bản có `labs/lab01/lab01.ipynb` và `labs/lab01/requirements.txt` (xem liên kết ở mục 1). Chạy trong terminal có Conda:
 
 ```bash
 conda create -n rl_labs python=3.10 -y
 conda activate rl_labs
 python -m pip install -r requirements.txt
+python -m pip install -r labs/lab01/requirements.txt
 python -m ipykernel install --user --name rl_labs --display-name "Python (rl_labs)"
 ```
 
-Notebook hiện dùng `sys.path.append('../..')`, nên thư mục làm việc của kernel phải là thư mục chứa notebook, ví dụ `labs/lab01/`. Đường dẫn tương đối `outputs/` cũng được tính từ thư mục này.
+Lab01 dùng thêm `pandas` để xử lý bảng và `pygame-ce` để kết xuất hình. Khi làm lab khác, dùng danh sách phụ thuộc của chính lab đó. Tạo môi trường Conda riêng nếu các phiên bản xung đột.
 
-- **Jupyter:** từ thư mục gốc workspace, chạy các lệnh dưới đây, mở `lab01.ipynb` và chọn kernel **Python (rl_labs)**:
+**Chạy.** Từ thư mục gốc, mở Jupyter bằng các lệnh sau, chọn `lab01.ipynb` và kernel **Python (rl_labs)**.
 
-  ```bash
-  conda activate rl_labs
-  cd labs/lab01
-  jupyter notebook
-  ```
+```bash
+cd labs/lab01
+jupyter notebook
+```
 
-- **VS Code:** dùng **File → Open Folder** mở thư mục gốc workspace để AI đọc được rules chung, mở notebook của lab và chọn **Select Kernel → Python Environments → rl_labs**. Thư mục làm việc của kernel vẫn phải là thư mục chứa notebook; có thể kiểm tra bằng `Path.cwd()` sau khi import `Path` từ `pathlib`. Nếu IDE khởi chạy kernel ở thư mục khác, dùng cách chạy Jupyter từ thư mục lab như trên.
+Trong VS Code, mở thư mục gốc bằng **File → Open Folder**, mở notebook rồi chọn kernel ở **Select Kernel**. Thư mục làm việc cho thí nghiệm là `labs/lab01/`. Cell đầu của Lab01 nhận diện gốc dự án và chuyển về thư mục lab để các đường dẫn `outputs/` nhất quán. Khi giao việc cho AI, nêu tên lab. Nếu chỉ mở thư mục lab, yêu cầu công cụ đọc `../../AGENTS.md`.
 
-Khi hoàn thành, dùng **Restart Kernel → Run All**, kiểm tra kết quả theo đề và các biểu đồ trong `outputs/`.
+**Kiểm thử.** Chọn **Restart Kernel → Run All**. Với phiên bản ở mục 1, kiểm tra cả 31 cell code chạy hết, các assertion về xác suất chuyển, policy và sai số Bellman đều đạt, hai cell render hiển thị ảnh. Mở `outputs/lab01_comparison.csv` và đối chiếu với mục 8. Lần chạy sẽ ghi lại kết quả trong `outputs/`; để so với mốc cũ, dùng một bản sao của lab hoặc đối chiếu với bản đã lưu trong Git.
 
-## 4. Làm việc độc lập theo lab và IDE
+## 7. Ví dụ đầu vào và đầu ra
 
-Mỗi lab là một bài riêng: chỉ đọc đề trong `labs/labXX/docs/`, triển khai và kiểm tra notebook của lab đang làm. Không cần hoàn thành hoặc chạy các lab trước đó. Các lab dùng chung tiện ích `src/`, nhưng không import code hoặc dùng kết quả từ lab khác. Mỗi lab dùng kernel riêng; có thể dùng chung Conda environment nếu các phiên bản thư viện tương thích.
+Trong mục 4.1 của notebook Lab01, nhập quan sát CartPole `(-0.3, 0.2, 0.05, -0.4)` theo thứ tự vị trí xe, vận tốc xe, góc thanh và vận tốc góc. Hàm `mdp_encode` trả về chỉ số bin trên từng chiều và mã dùng để tra bảng trạng thái.
 
-Nếu lab cần thư viện bổ sung, ghi vào `labs/labXX/requirements.txt` khi phát sinh và cài vào environment dùng cho lab đó bằng `python -m pip install -r labs/labXX/requirements.txt` từ thư mục gốc. Dùng environment riêng nếu có xung đột phiên bản.
+| Lời gọi | Chỉ số bin | Mã trạng thái |
+|---|---|---:|
+| `mdp_encode((-0.3, 0.2, 0.05, -0.4), 4)` | `(1, 2, 2, 1)` | 105 |
+| `mdp_encode((-0.3, 0.2, 0.05, -0.4), 8)` | `(3, 4, 4, 3)` | 1827 |
 
-Mở thư mục gốc workspace trong IDE và ghi rõ lab khi giao việc, ví dụ: `Đọc AGENTS.md và labs/lab02/docs/, chỉ triển khai labs/lab02/lab02.ipynb và lưu kết quả trong labs/lab02/outputs/.`
+## 8. Kết quả
 
-Rules nằm ở một nguồn duy nhất là [AGENTS.md](AGENTS.md). Các file sau giúp công cụ đọc nguồn này:
+Lab01 dùng lưới 8 bin mỗi chiều và 100.000 bước thu mẫu với seed 42 để lập mô hình CartPole. Khi đánh giá trên cùng 500 seed khởi tạo (10.000–10.499), mỗi bước giữ được thanh mang lại một điểm. Độ lệch chuẩn trong bảng đo biến động giữa các episode.
 
-| Công cụ | File hướng dẫn |
-| --- | --- |
-| Công cụ hỗ trợ AGENTS.md, ví dụ Codex | `AGENTS.md` |
-| Claude Code | `CLAUDE.md` |
-| Cursor | `.cursor/rules/project.mdc` (giữ `.cursorrules` cho bản cũ) |
-| Windsurf | `.windsurf/rules/project.md` (giữ `.windsurfrules` cho bản cũ) |
-| GitHub Copilot trong IDE | `.github/copilot-instructions.md` |
+| Chính sách | Reward trung bình | Độ lệch chuẩn | Lượt quét để hội tụ |
+|---|---:|---:|---|
+| Random | 21,848 | 11,07 | Không áp dụng |
+| VI | 170,564 | 82,01 | 1.376 |
+| PI | 169,144 | 81,86 | 7.700 lượt đánh giá trong 8 vòng cải thiện |
 
-Nếu công cụ không tự đọc rules hoặc chỉ mở một thư mục lab, đính kèm/yêu cầu đọc `AGENTS.md` ở gốc workspace (`../../AGENTS.md` tính từ thư mục lab). Kiểm tra agent đã đọc rules và xác định đúng lab trước khi triển khai. Không cần cài skill Ponytail để sử dụng rules của project.
+Cả hai chính sách DP giữ thăng bằng lâu hơn Random trong thí nghiệm này. Lần chạy lại ngày 20/12/2026 tái lập các giá trị reward và số lượt quét. [Bảng kết quả gốc](https://github.com/NTT555/Labs_ReinforcementLearning/blob/307a52a2d5592a6e1513b9b4b01b3d15a74f194d/labs/lab01/outputs/lab01_comparison.csv) · [Nhật ký chạy lại](https://github.com/NTT555/Labs_ReinforcementLearning/blob/307a52a2d5592a6e1513b9b4b01b3d15a74f194d/AI_USAGE.md#lab-01)
 
-Tham khảo định dạng rules: [Cursor](https://cursor.com/docs/context/rules), [Windsurf](https://docs.windsurf.com/windsurf/cascade/memories), [GitHub Copilot](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/customize-copilot/configure-custom-instructions/add-repository-instructions-in-your-ide).
+## 9. Hạn chế
+
+Mô hình 8 bin chỉ quan sát được 524 trong 8.192 cặp trạng thái–hành động (6,40%). Kết quả đánh giá dựa trên một seed thu mẫu nên chưa đủ để xếp hạng VI và PI theo chênh lệch reward nhỏ giữa hai phương pháp. Thứ tự nhanh/chậm theo thời gian thực thi đã thay đổi giữa hai lần chạy trên cùng mô hình.
+
+## 10. Hướng cải tiến
+
+- Lặp lại bước thu mẫu với nhiều seed, giữ tập seed đánh giá ghép cặp và báo cáo mức biến động giữa các mô hình.
+- So sánh chiến lược khám phá ở cùng ngân sách 100.000 bước để xem độ phủ và reward có cùng tăng hay không.
+- Bổ sung phép thử cho quan sát đúng mốc chia bin, giá trị ngoài khoảng và trường hợp thuật toán hết số lượt quét trước khi hội tụ.

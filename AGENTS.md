@@ -1,59 +1,60 @@
-# Project Rules: Reinforcement Learning Labs
+# Quy tắc làm việc cho các bài thực hành Học tăng cường
 
-## 0. Scope & Lab Independence
-- Treat each `labs/labXX/` as an independent assignment. Identify the active lab from the user's request or the notebook being edited before making changes.
-- Apply these common workspace conventions to the active lab only. Its own `docs/` defines its algorithms, environments, experiments, and deliverables; do not carry requirements or hyperparameters over from another lab.
-- Keep lab-specific code, results, plots, and checkpoints inside the active lab. Do not import from another lab or require its notebook, trained models, outputs, or prior execution. Shared `src/` utilities and root `docs/` references remain available.
-- Do not implement, run, or modify other labs unless the user requests work on them. Preserve unrelated changes made by other team members.
-- Reuse shared utilities without changing them for lab-specific behavior. If a shared utility must change, preserve existing callers and check the affected shared behavior; do not rewrite or retrain other labs to finish the active lab.
+## 1. Xác định phạm vi
 
-## 1. Workflow & Core Principles
-- Follow the Vibe Coding Core Loop within the active lab: Describe -> Generate -> Review -> Run -> Test -> Refactor -> Commit (when Git is available; include only task-related changes).
-- Make small, atomic changes. Never rewrite unrelated files.
-- Always read the lab instructions and reference materials in `labs/labXX/docs/` BEFORE writing any code.
-- Refer to the root `docs/` folder for general course textbooks, slides, and mathematical formulas when needed.
+- Xác định lab đang làm từ yêu cầu hoặc notebook được chọn. Mỗi `labs/labXX/` là một bài độc lập. Với thay đổi ở cấp workspace, giới hạn công việc trong các tệp và hành vi bị ảnh hưởng.
+- Trước khi viết mã, đọc đề và tài liệu trong `labs/labXX/docs/`. Đề của lab quyết định thuật toán, môi trường, thí nghiệm và sản phẩm cần nộp. Tra giáo trình, slide và công thức trong `docs/` ở gốc khi cần.
+- Giữ mã riêng, mô hình, checkpoint, biểu đồ và kết quả bên trong lab. Mỗi notebook phải chạy được mà không cần import từ lab khác, dùng output của lab khác hoặc chạy notebook khác trước.
+- Chỉ sửa, chạy hoặc triển khai lab khác khi người dùng yêu cầu. Giữ nguyên các thay đổi ngoài phạm vi và phần việc của thành viên khác.
 
-## 2. Architecture & Code Standards
-- All experiments and explanations must be in Jupyter Notebooks (`labs/labXX/labXX.ipynb`).
-- General utilities (seeding, logging, plotting) belong in `src/utils.py` and `src/plotting.py`. Reuse them instead of duplicating them in notebooks. Lab-specific algorithms and helpers stay in that lab's notebook; similar code in separate assignments does not require a shared abstraction.
-- Reuse an existing shared utility when it fits the task; importing or using every shared utility is not required.
-- Write concise comments or docstrings only when they add verified information that the code does not make clear, such as purpose, assumptions, or reasons for a choice. Do not claim correctness, performance, convergence, or successful validation without evidence. Put teaching explanations in notebook Markdown cells.
-- When changing code, update or remove comments that no longer match it. Verify existing comments against the implementation and the active lab's instructions before relying on them.
-- Always call `set_seed()` from `src/utils.py` in the first code cell of every notebook for reproducibility.
-- `set_seed()` does not seed Gymnasium environments. After creating each environment, use `env.reset(seed=seed)` with the experiment seed; also call `env.action_space.seed(seed)` when sampling actions with `env.action_space.sample()`.
-- Seed each environment once at initialization. For subsequent episodes, use `env.reset()` without a seed unless the experiment explicitly requires repeating the same initial state.
-- Use these sections in the active notebook; add subsections for its own exercises and adapt the training section for sampling or planning when appropriate:
-  1. Setup & Seed
-  2. Environment Setup
-  3. Algorithm Implementation
-  4. Training Loop
-  5. Evaluation & Visualization (save plots to `outputs/`)
+## 2. Lập kế hoạch và triển khai
 
-## 3. Environment & Dependencies
-- Python environment managed via Anaconda.
-- Core libraries: `numpy`, `gymnasium`, `matplotlib`, `torch` (when Deep RL is required).
-- Root `requirements.txt` contains shared dependencies. If a lab needs additional packages, record them in `labs/labXX/requirements.txt` and install them only for that lab; do not add them to every lab's requirements. Use a separate Conda environment when lab dependency versions conflict.
-- Use a separate notebook kernel for each lab and run it with the lab directory as its working directory. Do not depend on variables or kernel state from another notebook. IDE choice must not require machine-specific absolute paths in project files.
+- Với một bài mới, xác định câu hỏi, người đọc, đầu vào, đầu ra và cách đánh giá. Phác thảo các bước xử lý, dữ liệu truyền giữa chúng, mốc kiểm tra và rủi ro có thể làm sai kết quả.
+- Chia bài thành các phần nhỏ. Trước hết xây dựng một luồng tối thiểu chạy được từ đầu vào đến đầu ra có kiểm tra cơ bản. Sau đó bổ sung từng thuật toán hoặc thí nghiệm theo đề.
+- Mỗi yêu cầu cho AI cần nêu bối cảnh, một mục tiêu, phạm vi và dấu hiệu kiểm chứng được. Với từng thay đổi, thực hiện vòng lặp **Mô tả → Tạo → Rà soát → Chạy → Kiểm thử → Chỉnh cấu trúc khi cần → Commit**. Cập nhật tài liệu khi hành vi hoặc kết quả thay đổi.
+- Đọc lại mã, giả định và nhận xét do AI tạo. Người thực hiện phải hiểu, giải thích được và kiểm chứng phần dùng trong bài trước khi nộp. Giữ nguyên số liệu đo được, kể cả khi kết quả khác dự đoán. Không bỏ phép thử để báo đạt.
+- Khi gỡ lỗi, ghi hành vi mong đợi, hành vi thực tế, thông báo lỗi, cell hoặc đoạn mã, môi trường chạy và thay đổi gần nhất. Ưu tiên giả thuyết có bằng chứng, kiểm tra để phân biệt nguyên nhân rồi áp dụng bản sửa nhỏ nhất.
 
-## 4. Completion Criteria
-- Restart the active lab's kernel and run all its notebook cells successfully, without relying on state from previous runs or another lab. Do not run all lab notebooks as a completion requirement.
-- Include the results required by the lab instructions and explain the findings.
-- Save plots to the lab's `outputs/` directory (`labs/labXX/outputs/`).
+## 3. Tổ chức notebook và mã nguồn
 
-## 5. Rules Across IDEs
-- This root `AGENTS.md` is the single source of project rules. IDE-specific instruction files should point here instead of duplicating rules or adding requirements to all labs.
-- Open the workspace root in the IDE so its instruction files are discoverable, and name the active lab in the prompt. If only a lab folder is open or the tool does not load project instructions, explicitly attach/read `../../AGENTS.md` before working.
-- When updating the root `AI_USAGE.md`, change only the active lab's entry and preserve other members' entries.
+- Đặt toàn bộ thí nghiệm và giải thích trong `labs/labXX/labXX.ipynb`. Tổ chức nội dung theo năm phần dưới đây, thêm tiểu mục cho các bài tập của lab:
+  1. Thiết lập và đặt seed.
+  2. Khởi tạo môi trường.
+  3. Triển khai thuật toán.
+  4. Vòng lặp huấn luyện, thu mẫu hoặc lập kế hoạch theo đề.
+  5. Đánh giá và trực quan hóa, lưu biểu đồ vào `labs/labXX/outputs/`.
+- Dùng lại tiện ích phù hợp trong `src/utils.py` và `src/plotting.py` cho việc chung như đặt seed hoặc vẽ biểu đồ. Thuật toán và hàm hỗ trợ riêng nằm trong notebook của lab. Sự tương đồng giữa hai bài chưa đủ để tách một tiện ích chung.
+- Khi buộc phải sửa tiện ích dùng chung, giữ hành vi mà các nơi gọi đang dựa vào và kiểm tra phần bị ảnh hưởng. Giới hạn việc chạy lại trong phạm vi cần thiết, tránh huấn luyện lại lab khác.
+- Dùng cell Markdown để giải thích bài. Chú thích hoặc docstring chỉ nên ghi mục đích, giả định hoặc lý do đã kiểm tra mà mã chưa thể hiện rõ. Đối chiếu chú thích cũ với mã và đề bài, sửa hoặc bỏ phần đã lỗi thời. Chỉ kết luận về tính đúng, hiệu năng hay hội tụ khi có bằng chứng.
 
-## 6. Branches & Review
-- Before editing, create or switch to a task branch, such as `lab02/q-learning` or `docs/update-rules`. Do not commit or push directly to `main`.
-- Push changes only to the task branch and open a Pull Request targeting `main`. Include the change's purpose, validation performed, and any remaining limitations.
-- Another project member must review and approve the Pull Request before it is merged. Agents must not approve their own changes or merge the Pull Request without an explicit instruction from the maintainer after review.
-- Do not force-push to `main` or bypass branch protection. These file-based rules guide contributors and agents; enforcement against direct pushes also requires GitHub branch protection or an active ruleset.
+## 4. Môi trường và khả năng tái lập
 
-## 7. Commit Standards
-- Use `<type>: <short description>` for commit messages. Use `feat`, `fix`, `docs`, `refactor`, `test`, or `chore`; name the affected lab when relevant, for example `feat: implement Q-learning for lab02` or `docs: update AI usage log`.
-- Keep each commit focused on one independent change, including the related code, callers, and checks needed to make it complete. Exclude unrelated files and other members' work.
-- Before committing code, run and check the affected behavior within the active lab. For documentation-only changes, review the content and diff; notebook execution is not required. If execution is blocked by missing dependencies or resources, record what remains unverified and why in the commit body; do not claim checks passed or the lab is complete.
-- Review the staged file list and diff before committing, including notebook outputs. Do not commit `.env`, tokens, passwords, private keys, or other secrets. Use `.gitignore` for local environment files, caches, and unnecessary large outputs. Create `.env.example` only when environment variables are actually used, and include placeholders only.
-- Keep required course materials and lab assignment PDFs tracked even if they are large. Do not ignore all large files indiscriminately. Adding an already tracked file to `.gitignore` does not stop Git tracking it; review tracked files separately.
+- Quản lý môi trường Python bằng Anaconda. Các thư viện chính gồm `numpy`, `gymnasium`, `matplotlib` và `torch` khi bài yêu cầu học tăng cường sâu.
+- Ghi phụ thuộc chung trong `requirements.txt` ở gốc. Ghi và cài gói bổ sung cho lab cần dùng từ `labs/labXX/requirements.txt`. Tách môi trường Conda khi các phiên bản xung đột.
+- Dùng phiên kernel riêng cho từng lab, với thư mục làm việc là thư mục lab. Tránh phụ thuộc vào trạng thái kernel của notebook khác và đường dẫn tuyệt đối riêng của một máy.
+- Gọi `set_seed()` từ `src/utils.py` trong cell code đầu tiên. Sau khi tạo môi trường Gymnasium, gọi `env.reset(seed=seed)`. Nếu dùng `env.action_space.sample()`, gọi thêm `env.action_space.seed(seed)`.
+- Đặt seed môi trường một lần khi khởi tạo. Các episode sau dùng `env.reset()`, trừ khi thiết kế thí nghiệm yêu cầu tái tạo trạng thái đầu, chẳng hạn để đánh giá các policy trên cùng tập seed.
+
+## 5. Kiểm thử và tiêu chí hoàn thành
+
+- Chọn phép kiểm tra phù hợp với thay đổi, gồm trường hợp thông thường, đầu vào sai, giá trị biên, nhánh lỗi và luồng tích hợp khi có liên quan. Kiểm tra lại hành vi cũ có thể bị ảnh hưởng.
+- Với thí nghiệm có thu mẫu, nêu cách tách dữ liệu hoặc seed dùng để xây dựng mô hình và đánh giá. Kiểm tra rò rỉ dữ liệu, chọn mốc so sánh và chỉ số theo đề. Giải thích sai số, độ ổn định và giới hạn mà kết quả thực nghiệm cho thấy.
+- Khi hoàn tất bài có thay đổi mã hoặc thí nghiệm, dùng **Restart Kernel → Run All** cho notebook của lab. Đối chiếu kết quả với đề, mở biểu đồ trong `outputs/` và giải thích phát hiện. Chỉ nhận xét về phần thực sự đã chạy.
+- Với thay đổi chỉ liên quan tài liệu, đọc lại nội dung, kiểm tra đường dẫn, đối chiếu số liệu với nguồn đã lưu và rà soát diff. Trường hợp này không yêu cầu chạy notebook.
+- Trước khi báo hoàn thành, kiểm tra yêu cầu đã đáp ứng, phép thử liên quan đã đạt, hành vi cũ được bảo toàn, diff đã được rà soát, tài liệu đã cập nhật và thay đổi đã được commit khi có Git. Ghi rõ phần còn thiếu bằng chứng.
+
+## 6. Tài liệu và sử dụng AI
+
+- README ở gốc cần giúp người đọc tìm được tổng quan, bài toán, chức năng, kiến trúc, cấu trúc thư mục, cách cài/chạy/kiểm thử, ví dụ đầu vào–đầu ra, kết quả, hạn chế và hướng cải tiến. Gắn số liệu với lab và phiên bản đã kiểm chứng.
+- Trong `AI_USAGE.md`, cập nhật đúng mục lab phụ trách và giữ các bản ghi khác. Ghi công cụ/model thực tế, mục đích của yêu cầu, phần mã hoặc nội dung AI hỗ trợ, quyết định và chỉnh sửa thủ công của thành viên, cách kiểm chứng, kết quả và giới hạn. Ghi rõ trạng thái chưa chạy, chạy một phần hoặc đã chạy toàn bộ từ kernel mới.
+- Bảo vệ thông tin nhạy cảm khi soạn prompt, ghi nhật ký hoặc chia sẻ đầu ra. Không đưa mật khẩu, token, khóa riêng hay dữ liệu nhạy cảm vào prompt hoặc commit.
+- `AGENTS.md` ở gốc là nguồn quy tắc chung duy nhất. Các tệp hướng dẫn riêng cho IDE trỏ về đây. Mở workspace từ thư mục gốc và nêu lab khi giao việc. Nếu chỉ mở thư mục lab hoặc công cụ chưa nạp quy tắc, đọc hoặc đính kèm `../../AGENTS.md`.
+
+## 7. Git, commit và xét duyệt
+
+- Tạo hoặc chuyển sang nhánh nhiệm vụ trước khi sửa, ví dụ `lab02/q-learning` hoặc `docs/update-rules`. Mỗi commit ghi một thay đổi độc lập cùng nơi gọi và phép kiểm tra liên quan. Chỉ đưa phần việc của mình vào commit.
+- Dùng mẫu `<loại>: <mô tả ngắn>` với `feat`, `fix`, `docs`, `refactor`, `test` hoặc `chore`. Ghi tên lab khi phù hợp, ví dụ `docs: cập nhật hướng dẫn chạy lab01`.
+- Trước khi commit mã, chạy và kiểm tra hành vi bị ảnh hưởng. Nếu thiếu phụ thuộc hoặc tài nguyên, ghi phần chưa kiểm chứng và nguyên nhân trong nội dung commit. Đọc danh sách tệp và diff đã stage, kể cả output notebook, để phát hiện tệp ngoài phạm vi và thông tin nhạy cảm.
+- Dùng `.gitignore` cho `.env`, cache và output lớn không cần thiết. Chỉ tạo `.env.example` với giá trị mẫu khi dự án thực sự dùng biến môi trường. Giữ các giáo trình và PDF đề bài cần thiết trong Git dù dung lượng lớn. Kiểm tra riêng các tệp đã được Git theo dõi vì thêm vào `.gitignore` không tự bỏ theo dõi.
+- Chỉ push lên nhánh nhiệm vụ và mở Pull Request (PR) vào `main`. Trong PR, ghi mục đích, cách kiểm chứng, kết quả và giới hạn còn lại. Không commit hay push trực tiếp, force-push lên `main` hoặc vượt qua bảo vệ nhánh.
+- Một thành viên khác phải rà soát và phê duyệt PR trước khi gộp. Tác tử không tự phê duyệt và chỉ gộp sau khi người bảo trì yêu cầu rõ ràng sau bước xét duyệt. Để GitHub chặn push trực tiếp, cấu hình bảo vệ nhánh hoặc bộ quy tắc đang hoạt động.
