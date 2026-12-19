@@ -22,7 +22,7 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 
 ## Thiết lập workspace
 
-### Ngày ghi nhận: 2026-12-12 — Thành viên: [bổ sung người phụ trách]
+### Ngày ghi nhận: 2026-12-12 — Thành viên: Trung
 - Công cụ/model: Codex desktop; model không ghi nhận trong bản log này.
 - AI hỗ trợ: rà soát cấu trúc và tiện ích `src/`; tạo notebook khung cùng thư mục `docs/`, `outputs/` cho Lab 02–04 dựa trên Lab 01; cập nhật rules, hướng dẫn sử dụng nhiều IDE và mẫu ghi nhận AI; hỗ trợ khởi tạo Git và đưa tài liệu lên repo.
 - Thành viên thực hiện: cung cấp đề Lab 01–04, giáo trình và yêu cầu về cấu trúc, tính độc lập giữa các lab, comment và quy trình Git. Các chỉnh sửa thủ công khác cần người thực hiện bổ sung.
