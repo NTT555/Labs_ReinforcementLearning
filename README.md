@@ -13,13 +13,13 @@ Workspace gồm bốn bài thực hành độc lập. Chọn lab trong bảng d�
 
 ## 2. Bài toán
 
-Bốn lab khảo sát cách tác tử dùng trải nghiệm để ước lượng giá trị và chọn hành động. Lab01 lập kế hoạch trên mô hình ước lượng. Lab02 học trực tiếp bảng giá trị hành động. Lab03 xem xét ảnh hưởng của số bước cập nhật và cách biểu diễn giá trị. Lab04 khảo sát các kỹ thuật ổn định huấn luyện mạng Q. Mỗi bài có thể bắt đầu từ đề và notebook của chính mình.
+Bốn đề bài khảo sát cách tác tử dùng trải nghiệm để ước lượng giá trị và chọn hành động. Đề Lab01 yêu cầu lập kế hoạch trên mô hình ước lượng. Đề Lab02 yêu cầu so sánh Q-learning và SARSA trên FrozenLake. Đề Lab03 yêu cầu so sánh TD(0) với Monte Carlo, khảo sát n-step Q-learning và xấp xỉ hàm Q. Đề Lab04 yêu cầu khảo sát tác dụng của bộ nhớ phát lại và mạng mục tiêu đối với DQN. Mỗi bài có thể bắt đầu từ đề và notebook của chính mình.
 
 ## 3. Chức năng chính
 
-- **Khởi tạo thí nghiệm.** Các notebook dùng tiện ích đặt seed chung, sau đó cấu hình môi trường và tham số theo đề của từng lab.
-- **Triển khai và giải thích thuật toán.** Mã, công thức, câu hỏi và nhận xét nằm cùng nhau trong notebook. Người đọc có thể đối chiếu mỗi kết quả với cell tạo ra nó.
-- **Đánh giá.** Chọn phép đo phù hợp với bài toán, chẳng hạn tỷ lệ đến đích trên FrozenLake, sai số dự đoán giá trị hoặc phần thưởng theo episode. Notebook lưu biểu đồ và bảng kết quả vào thư mục của lab đang chạy.
+- **Khởi tạo thí nghiệm.** Dùng tiện ích đặt seed chung, sau đó cấu hình môi trường và tham số theo đề của lab đã chọn.
+- **Triển khai và giải thích thuật toán.** Trình bày mã, công thức và nhận xét trong notebook. Khi có kết quả, dẫn tới cell tạo ra kết quả đó.
+- **Đánh giá.** Chọn phép đo phù hợp với bài toán, chẳng hạn tỷ lệ đến đích trên FrozenLake, sai số dự đoán giá trị hoặc phần thưởng theo episode. Lưu biểu đồ và bảng số liệu thu được vào thư mục của lab đang chạy.
 
 ## 4. Kiến trúc hệ thống
 
@@ -64,31 +64,21 @@ Chọn kernel **Python (rl_labs)**. Với các phần dùng mạng nơ-ron trong
 
 ## 7. Ví dụ đầu vào và đầu ra
 
-| Bài | Đầu vào minh họa | Đầu ra và cách đọc |
-|---|---|---|
-| Lab01 | Quan sát CartPole `(-0.3, 0.2, 0.05, -0.4)`, chia 4 bin mỗi chiều | Ví dụ đã chạy cho chỉ số bin `(1, 2, 2, 1)` và mã trạng thái `105`. |
-| Lab02 | Một bước FrozenLake gồm ô hiện tại, hành động, reward và ô kế tiếp | Q-learning cập nhật một phần tử của bảng Q. Với SARSA, phép cập nhật dùng thêm hành động tiếp theo đã chọn. |
-| Lab03 | Một bước chưa kết thúc với `V(s)=0`, `r=1`, `V(s′)=2`, `α=0,1`, `γ=0,9` | Tính tay theo TD(0) được `V(s)` mới bằng `0,28`. Có thể dùng giá trị này để kiểm tra hàm cập nhật. |
-| Lab04 | Một quan sát CartPole gồm 4 giá trị đưa qua mạng Q | Theo thiết kế, mạng trả về 2 giá trị Q, một cho mỗi hành động. Có thể kiểm tra kích thước đầu ra trước khi huấn luyện. |
+Trong Lab01, quan sát CartPole `(-0.3, 0.2, 0.05, -0.4)` với 4 bin mỗi chiều cho chỉ số bin `(1, 2, 2, 1)` và mã trạng thái `105`. Ví dụ này được lưu tại mục 4.1 trong [notebook đã chạy](https://github.com/NTT555/Labs_ReinforcementLearning/blob/307a52a2d5592a6e1513b9b4b01b3d15a74f194d/labs/lab01/lab01.ipynb).
 
 ## 8. Kết quả
 
-| Bài | Bằng chứng hiện có |
+| Bài | Kết quả hoặc trạng thái |
 |---|---|
 | Lab01 | Bản đã kiểm chứng đánh giá ba chính sách trên cùng 500 seed CartPole. Reward trung bình đạt **21,848** với Random, **170,564** với VI và **169,144** với PI. Có thể mở [notebook đã chạy](https://github.com/NTT555/Labs_ReinforcementLearning/blob/307a52a2d5592a6e1513b9b4b01b3d15a74f194d/labs/lab01/lab01.ipynb) và [bảng kết quả](https://github.com/NTT555/Labs_ReinforcementLearning/blob/307a52a2d5592a6e1513b9b4b01b3d15a74f194d/labs/lab01/outputs/lab01_comparison.csv) ở phiên bản này nếu nhánh đang mở chỉ có đề. |
-| Lab02 | [Notebook](labs/lab02/lab02.ipynb) có khung thiết lập. Chưa có kết quả huấn luyện Q-learning và SARSA trong thư mục lab của bản đang mô tả. |
-| Lab03 | [Notebook](labs/lab03/lab03.ipynb) có khung thiết lập. Chưa có đường sai số TD(0), kết quả n-step hoặc kết quả mạng Q trong thư mục lab của bản đang mô tả. |
-| Lab04 | [Notebook](labs/lab04/lab04.ipynb) có khung thiết lập. Chưa có đường loss, reward hay kết quả so sánh các cấu hình DQN trong thư mục lab của bản đang mô tả. |
+| Lab02 | chưa có kết quả thực nghiệm |
+| Lab03 | chưa có kết quả thực nghiệm |
+| Lab04 | chưa có kết quả thực nghiệm |
 
 ## 9. Hạn chế
 
-Mỗi lab đo một mục tiêu khác nhau. Tỷ lệ đến đích trong FrozenLake, sai số dự đoán giá trị và số bước giữ thăng bằng trong CartPole phải được diễn giải theo môi trường và cấu hình tương ứng. Riêng kết quả Lab01 dùng một seed thu mẫu, nên chênh lệch reward giữa VI và PI chưa đủ để xếp hạng hai thuật toán trên các mô hình khác. Với Lab02–Lab04, hiện chỉ có thể đối chiếu thiết kế với đề cho đến khi có kết quả thực nghiệm.
+Mỗi lab đo một mục tiêu khác nhau. Tỷ lệ đến đích trong FrozenLake, sai số dự đoán giá trị và số bước giữ thăng bằng trong CartPole phải được diễn giải theo môi trường và cấu hình tương ứng. Riêng kết quả Lab01 dùng một seed thu mẫu, nên chênh lệch reward giữa VI và PI chưa đủ để xếp hạng hai thuật toán trên các mô hình khác.
 
 ## 10. Hướng cải tiến
 
-| Bài | Bước tiếp theo có thể kiểm chứng |
-|---|---|
-| Lab01 | Lặp lại bước thu mẫu với nhiều seed và đo mức biến động reward giữa các mô hình. |
-| Lab02 | Vẽ đường học Q-learning và SARSA trên cùng cấu hình FrozenLake trơn, so sánh khi thay đổi tốc độ giảm epsilon. |
-| Lab03 | Kiểm tra hàm TD(0) bằng ví dụ tính tay, sau đó đối chiếu sai số với Monte Carlo và đường học với các giá trị `n = 1, 3, 5` theo đề. |
-| Lab04 | Kiểm tra kích thước đầu ra của mạng Q, sau đó so sánh reward và loss khi lần lượt tắt bộ nhớ phát lại hoặc mạng mục tiêu. |
+Với Lab01, có thể lặp lại bước thu mẫu với nhiều seed để đo mức biến động reward giữa các mô hình. Khi một lab có kết quả mới, cập nhật mục 8 kèm liên kết đến notebook đã chạy hoặc tệp số liệu đã kiểm chứng.

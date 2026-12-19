@@ -48,7 +48,8 @@ Tệp này và README ở gốc dùng chung cho bốn bài độc lập: Lab01, 
 ## 6. Tài liệu và sử dụng AI
 
 - README ở gốc cần giúp người đọc tìm được tổng quan, bài toán, chức năng, kiến trúc, cấu trúc thư mục, cách cài/chạy/kiểm thử, ví dụ đầu vào–đầu ra, kết quả, hạn chế và hướng cải tiến. Gắn số liệu với lab và phiên bản đã kiểm chứng.
-- Khi cập nhật README, kiểm tra hướng dẫn cài và chạy cho phép chọn bất kỳ lab nào trong bốn lab. Ghi riêng trạng thái từng bài, phân biệt kết quả đã chạy với ví dụ tính tay, đầu ra dự kiến hoặc notebook còn ở dạng khung.
+- Hướng dẫn cài đặt và chạy trong README phải cho phép chọn bất kỳ bài nào trong bốn lab.
+- Với mỗi lab chưa có kết quả đã kiểm chứng, README chỉ ghi yêu cầu theo đề và trạng thái “chưa có kết quả thực nghiệm”. Chỉ bổ sung ví dụ đầu ra, số liệu và nhận xét thực nghiệm sau khi đối chiếu với notebook đã chạy hoặc tệp kết quả của chính lab đó, kèm liên kết đến bằng chứng. Không điền số liệu giả định, kết quả tính tay hoặc đầu ra dự kiến thay cho kết quả thực nghiệm.
 - Trong `AI_USAGE.md`, cập nhật đúng mục lab phụ trách và giữ các bản ghi khác. Ghi công cụ/model thực tế, mục đích của yêu cầu, phần mã hoặc nội dung AI hỗ trợ, quyết định và chỉnh sửa thủ công của thành viên, cách kiểm chứng, kết quả và giới hạn. Ghi rõ trạng thái chưa chạy, chạy một phần hoặc đã chạy toàn bộ từ kernel mới.
 - Bảo vệ thông tin nhạy cảm khi soạn prompt, ghi nhật ký hoặc chia sẻ đầu ra. Không đưa mật khẩu, token, khóa riêng hay dữ liệu nhạy cảm vào prompt hoặc commit.
 - `AGENTS.md` ở gốc là nguồn quy tắc chung duy nhất. Các tệp hướng dẫn riêng cho IDE trỏ về đây. Mở workspace từ thư mục gốc và nêu lab khi giao việc. Nếu chỉ mở thư mục lab hoặc công cụ chưa nạp quy tắc, đọc hoặc đính kèm `../../AGENTS.md`.
