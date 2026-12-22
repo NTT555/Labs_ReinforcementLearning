@@ -99,6 +99,13 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Thành viên thực hiện: người dùng yêu cầu tập trung câu trả lời trong báo cáo và giữ phần thực nghiệm trong notebook.
 - Kiểm chứng: chưa chạy lại notebook trong lần chỉnh tài liệu này. Đã đối chiếu với output lưu sẵn và kiểm tra 61 cell code, bao gồm output, giống hệt bản trên đĩa trước khi sửa.
 
+### Ngày: 2026-12-23 — Thành viên: Trung
+- Công cụ/model: Codex desktop (GPT-6), kernel Conda `rl_labs`.
+- AI hỗ trợ: đổi cấu hình thu mẫu của Lab01, chạy toàn bộ notebook, xuất hình và bảng, đối chiếu báo cáo và README với output tại commit `10b8da4`.
+- Thành viên thực hiện: chọn 30 mẫu cho mỗi cặp trạng thái–hành động sau khi xem lần chạy thử và yêu cầu xem kết quả trước khi push.
+- Kiểm chứng: đã Restart Kernel → Run All. Cả 61 cell code chạy thành công. Mô hình dùng 600.000 transitions ở seed 42, kiểm chứng trên 600.000 transitions ở seed 43. TVD trung bình là 0,2427. VI và PI đều đạt reward trung bình 344,32 và thành công 14/100 episode trên cùng tập seed 2026–2125.
+- Giới hạn: mới đánh giá một seed xây dựng mô hình. Thời gian và bộ nhớ đỉnh là số đo của lần chạy này.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.

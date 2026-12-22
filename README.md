@@ -135,19 +135,19 @@ Trong Lab01, hàm rời rạc hóa CartPole chia mỗi chiều thành 10 bin. V�
 
 ### Lab01
 
-Bộ kết quả được lưu tại commit `f4a4c90`. Ở thí nghiệm Random Agent, mỗi môi trường chạy 120 episode với seed 42. Reward trung bình trên CartPole là **22,6833** (độ lệch chuẩn **11,7438**). Cả 120 episode MountainCar đều đạt **−200**. [Thống kê Random Agent](labs/lab01/outputs/notebook_output.txt)
+Bộ kết quả dưới đây lấy từ lần chạy toàn bộ Lab01 tại commit `10b8da4`. Ở thí nghiệm Random Agent, mỗi môi trường chạy 120 episode với seed 42. Reward trung bình trên CartPole là **22,6833** (độ lệch chuẩn **11,7438**). Cả 120 episode MountainCar đều đạt **−200**. [Thống kê Random Agent](labs/lab01/outputs/notebook_output.txt)
 
-Mô hình CartPole dùng 10 mẫu cho mỗi cặp trạng thái–hành động, tổng cộng 200.000 transitions. Trên 600.000 transitions kiểm chứng độc lập, khoảng cách biến phân toàn phần (TVD) trung bình giữa hai phân phối chuyển thực nghiệm là **0,3385**. [Output ước lượng và kiểm chứng](labs/lab01/outputs/notebook_output.txt)
+Mô hình CartPole dùng 30 mẫu cho mỗi cặp trạng thái–hành động, tổng cộng 600.000 transitions. Tập xây dựng dùng seed 42 và tập kiểm chứng dùng seed 43. Trên 600.000 transitions kiểm chứng độc lập, khoảng cách biến phân toàn phần (TVD) trung bình giữa hai phân phối chuyển thực nghiệm là **0,2427**. [Output ước lượng và kiểm chứng](labs/lab01/outputs/notebook_output.txt)
 
 Bảng dưới đánh giá ba policy trên cùng **100 seed khởi tạo CartPole** (2026–2125). Một episode thành công khi giữ thăng bằng đến giới hạn 500 bước. [Bảng đánh giá](labs/lab01/outputs/lab01_comparison.csv) · [Đường reward](labs/lab01/outputs/policy_reward_curve.png)
 
 | Policy | Reward trung bình | Độ lệch chuẩn | Tỷ lệ thành công |
 |---|---:|---:|---:|
 | Random | 23,33 | 11,31 | 0% |
-| Value Iteration (VI) | 284,24 | 93,63 | 8% |
-| Policy Iteration (PI) | 284,24 | 93,63 | 8% |
+| Value Iteration (VI) | 344,32 | 93,30 | 14% |
+| Policy Iteration (PI) | 344,32 | 93,30 | 14% |
 
-Trên cùng mô hình, VI hoàn tất **930 vòng** trong **0,3916 s**, còn PI hoàn tất **7 vòng** trong **1,9176 s**. Mỗi vòng PI có bước giải hệ để đánh giá policy. Trong phép đo riêng bằng `tracemalloc`, bộ nhớ cấp phát đỉnh ghi nhận được là **0,7054 MiB** cho VI và **2,7180 MiB** cho PI. [Bảng đo DP](labs/lab01/outputs/dp_comparison.csv) · [Báo cáo Lab01](labs/lab01/report_lab01.md)
+Trên cùng mô hình, VI hoàn tất **840 vòng** trong **0,3881 s**, còn PI hoàn tất **7 vòng** trong **5,2211 s**. Mỗi vòng PI có bước giải hệ để đánh giá policy. Trong phép đo riêng bằng `tracemalloc`, bộ nhớ cấp phát đỉnh ghi nhận được là **0,7023 MiB** cho VI và **3,5352 MiB** cho PI. [Bảng đo DP](labs/lab01/outputs/dp_comparison.csv) · [Báo cáo Lab01](labs/lab01/report_lab01.md)
 
 ### Lab02–Lab04
 
