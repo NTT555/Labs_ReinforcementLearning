@@ -57,7 +57,8 @@ Tệp này và README ở gốc dùng chung cho bốn bài độc lập: Lab01, 
 
 ## 7. Git, commit và xét duyệt
 
-- Tạo hoặc chuyển sang nhánh nhiệm vụ trước khi sửa, ví dụ `lab02/q-learning` hoặc `docs/update-rules`. Mỗi commit ghi một thay đổi độc lập cùng nơi gọi và phép kiểm tra liên quan. Chỉ đưa phần việc của mình vào commit.
+- Tạo hoặc chuyển sang nhánh nhiệm vụ trước khi sửa. Đặt tên nhánh mới theo dạng `labXX/tên-nhiệm-vụ` cho công việc của một lab (ví dụ `lab02/q-learning`) hoặc `docs/tên-nhiệm-vụ` cho công việc tài liệu (ví dụ `docs/update-rules`). Không dùng tiền tố `codex/` cho nhánh mới.
+- Mỗi commit ghi một thay đổi độc lập cùng nơi gọi và phép kiểm tra liên quan. Chỉ đưa phần việc của mình vào commit.
 - Dùng mẫu `<loại>: <mô tả ngắn>` với `feat`, `fix`, `docs`, `refactor`, `test` hoặc `chore`. Ghi tên lab khi phù hợp, ví dụ `docs: cập nhật hướng dẫn chạy lab01`.
 - Trước khi commit mã, chạy và kiểm tra hành vi bị ảnh hưởng. Nếu thiếu phụ thuộc hoặc tài nguyên, ghi phần chưa kiểm chứng và nguyên nhân trong nội dung commit. Đọc danh sách tệp và diff đã stage, kể cả output notebook, để phát hiện tệp ngoài phạm vi và thông tin nhạy cảm.
 - Dùng `.gitignore` cho `.env`, cache và output lớn không cần thiết. Chỉ tạo `.env.example` với giá trị mẫu khi dự án thực sự dùng biến môi trường. Giữ các giáo trình và PDF đề bài cần thiết trong Git dù dung lượng lớn. Kiểm tra riêng các tệp đã được Git theo dõi vì thêm vào `.gitignore` không tự bỏ theo dõi.
