@@ -1,4 +1,4 @@
 ﻿Algorithm,Mean Reward,Std Reward,Max Reward,Min Reward,Success Rate (%)
 Random Agent,23.33,11.31,58.0,8.0,0.0
-Value Iteration,284.24,93.63,500.0,141.0,8.0
-Policy Iteration,284.24,93.63,500.0,141.0,8.0
+Value Iteration,344.32,93.3,500.0,187.0,14.0
+Policy Iteration,344.32,93.3,500.0,187.0,14.0
