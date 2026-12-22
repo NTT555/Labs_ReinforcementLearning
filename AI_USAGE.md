@@ -29,6 +29,12 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: chưa chạy notebook hoặc thí nghiệm RL. Đã kiểm tra cấu trúc JSON và cú pháp code của notebook khung khi tạo, kiểm tra diff tài liệu và trạng thái Git sau các lần push.
 - Còn tồn tại: chưa kiểm chứng môi trường Conda, việc tự nạp rules trên từng IDE hoặc hành vi khi chạy các tiện ích; chưa có kết quả huấn luyện để đánh giá.
 
+### Ngày: 2026-12-22 — Thành viên: Trung
+- Công cụ/model: Codex desktop (GPT-6).
+- AI hỗ trợ: tạo khung báo cáo Lab02–Lab04 theo câu hỏi trong từng đề. Cập nhật cấu trúc tệp, ví dụ rời rạc hóa và kết quả Lab01 trong README.
+- Thành viên thực hiện: yêu cầu chỉ cập nhật số liệu cho Lab01 và xem lại thay đổi trước khi push.
+- Kiểm chứng: chưa chạy lại notebook trong lần sửa tài liệu này. Số liệu Lab01 được đối chiếu với bộ output ở commit `f4a4c90`. Ba báo cáo mới chỉ liệt kê câu hỏi.
+
 ## Lab 01
 
 ### Ngày: 2026-12-14 — Thành viên: Trung
@@ -87,14 +93,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: đã Restart Kernel → Run All. Kernel mới `rl_labs` chạy hết 55 ô (29 ô code). Đánh giá 500 episode cho mỗi policy trên cùng bộ seed. Độ lệch chuẩn mô tả biến động giữa các episode với một seed thu mẫu.
 - Còn tồn tại: chưa xác định.
 
-### Ngày: 2026-12-20 — Thành viên: chưa xác định
-- Công cụ/model: Codex desktop (model chưa xác định).
-- AI hỗ trợ: chạy bản sao nguyên vẹn của `lab01.ipynb` tại commit `3ec9afd` bằng kernel Jupyter `rl_labs` mới (Python 3.10.22). Thư mục làm việc là `labs/lab01/` của bản sao, với `outputs/` ban đầu trống.
-- Thành viên thực hiện: người dùng yêu cầu chạy lại toàn bộ Lab 01. Các chỉnh sửa thủ công: chưa xác định.
-- Kiểm chứng: đã Restart Kernel → Run All. Cả 31 cell code trong 56 cell chạy tuần tự, mọi assertion đều đạt và cả hai cell render đều tạo ảnh. Ở Bài 3, reward trung bình trên 500 episode mỗi môi trường khớp kết quả đã lưu (CartPole 21,59 và MountainCar −200,00).
-  Trên cùng 500 seed đánh giá CartPole ở Bài 4, reward trung bình khớp ở cả ba policy (Random 21,848, VI 170,564 và PI 169,144). VI dùng 1.376 lượt quét. PI dùng 7.700 lượt quét đánh giá trong 8 vòng cải thiện.
-  Đối chiếu đủ 25 tệp kết quả bằng SHA-256, có 21 tệp khớp từng byte, gồm cả policy VI và PI. Các trường khác biệt trong CSV/JSON là thời gian VI (0,1773 → 0,1797 giây), thời gian PI (0,1722 → 0,1891 giây) và bộ nhớ đỉnh PI (tăng 32 byte). Biểu đồ `lab01_comparison.png` cũng thay đổi theo số đo. Notebook và bộ output trong repo được giữ làm mốc đối chiếu.
-- Còn tồn tại: chưa xác định.
+### Ngày: 2026-12-22 — Thành viên: Trung
+- Công cụ/model: Codex desktop (GPT-6).
+- AI hỗ trợ: đối chiếu 22 câu hỏi với báo cáo và notebook Lab01. Bổ sung chi tiết về MountainCar, tổng reward và đường trung bình trượt của VI/PI vào báo cáo. Bỏ 9 cell Markdown trả lời câu hỏi hoặc nhận xét kết quả.
+- Thành viên thực hiện: người dùng yêu cầu tập trung câu trả lời trong báo cáo và giữ phần thực nghiệm trong notebook.
+- Kiểm chứng: chưa chạy lại notebook trong lần chỉnh tài liệu này. Đã đối chiếu với output lưu sẵn và kiểm tra 61 cell code, bao gồm output, giống hệt bản trên đĩa trước khi sửa.
 
 ## Lab 02
 

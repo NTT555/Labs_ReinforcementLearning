@@ -2,14 +2,14 @@
 
 ## 1. Tổng quan
 
-Workspace gồm bốn bài thực hành độc lập. Chọn lab trong bảng dưới để đọc đề, rồi mở notebook cùng tên trong thư mục của lab. Mỗi notebook là nơi triển khai thuật toán, chạy thí nghiệm và trả lời câu hỏi của bài đó.
+Workspace gồm bốn bài thực hành độc lập. Chọn lab trong bảng dưới để đọc đề, rồi mở notebook cùng tên trong thư mục của lab. Notebook chứa mã và thí nghiệm. Các câu trả lời theo đề nằm trong báo cáo cùng thư mục.
 
-| Bài | Chủ đề trong đề | Thư mục |
+| Bài | Chủ đề trong đề | Báo cáo |
 |---|---|---|
-| [Lab01](labs/lab01/docs/Lab1.pdf) | Tương tác với môi trường, mô hình MDP và quy hoạch động | [labs/lab01/](labs/lab01/) |
-| [Lab02](labs/lab02/docs/Lab2.pdf) | Q-learning và SARSA trên FrozenLake | [labs/lab02/](labs/lab02/) |
-| [Lab03](labs/lab03/docs/Lab3.pdf) | TD(0), n-step Q-learning và xấp xỉ hàm Q | [labs/lab03/](labs/lab03/) |
-| [Lab04](labs/lab04/docs/Lab4.pdf) | Deep Q-Network (DQN), bộ nhớ phát lại và mạng mục tiêu | [labs/lab04/](labs/lab04/) |
+| [Lab01](labs/lab01/docs/Lab1.pdf) | Tương tác với môi trường, mô hình MDP và quy hoạch động | [report_lab01.md](labs/lab01/report_lab01.md) |
+| [Lab02](labs/lab02/docs/Lab2.pdf) | Q-learning và SARSA trên FrozenLake | [report_lab02.md](labs/lab02/report_lab02.md) |
+| [Lab03](labs/lab03/docs/Lab3.pdf) | TD(0), n-step Q-learning và xấp xỉ hàm Q | [report_lab03.md](labs/lab03/report_lab03.md) |
+| [Lab04](labs/lab04/docs/Lab4.pdf) | Deep Q-Network (DQN), bộ nhớ phát lại và mạng mục tiêu | [report_lab04.md](labs/lab04/report_lab04.md) |
 
 ## 2. Bài toán
 
@@ -18,7 +18,7 @@ Bốn đề bài khảo sát cách tác tử dùng trải nghiệm để ước 
 ## 3. Chức năng chính
 
 - **Khởi tạo thí nghiệm.** Dùng tiện ích đặt seed chung, sau đó cấu hình môi trường và tham số theo đề của lab đã chọn.
-- **Triển khai và giải thích thuật toán.** Trình bày mã, công thức và nhận xét trong notebook. Khi có kết quả, dẫn tới cell tạo ra kết quả đó.
+- **Triển khai và giải thích thuật toán.** Trình bày mã và công thức trong notebook. Trong báo cáo, dẫn câu trả lời dựa trên thực nghiệm đến mục tương ứng trong notebook hoặc tệp kết quả.
 - **Đánh giá.** Chọn phép đo phù hợp với bài toán, chẳng hạn tỷ lệ đến đích trên FrozenLake, sai số dự đoán giá trị hoặc phần thưởng theo episode. Lưu biểu đồ và bảng số liệu thu được vào thư mục của lab đang chạy.
 
 ## 4. Kiến trúc hệ thống
@@ -31,7 +31,8 @@ Mỗi notebook điều phối một thí nghiệm từ khởi tạo môi trườ
 |---|---|
 | [docs/](docs/) và [src/](src/) | Giáo trình, slide và tiện ích chung cho cả bốn lab. |
 | `labs/labXX/docs/` | Đề và tài liệu của lab được chọn, với `XX` từ `01` đến `04`. |
-| `labs/labXX/labXX.ipynb` | Điểm chạy và báo cáo của từng lab. |
+| `labs/labXX/labXX.ipynb` | Mã, giải thích cách thực hiện và output của từng bước. |
+| `labs/labXX/report_labXX.md` | Báo cáo trả lời câu hỏi của đề, đặt cùng cấp với notebook. |
 | `labs/labXX/outputs/` | Kết quả, bảng số liệu và hình của lab. |
 | [requirements.txt](requirements.txt) và `labs/labXX/requirements.txt` | Phụ thuộc chung và danh sách bổ sung của lab khi có. |
 | [AGENTS.md](AGENTS.md) và [AI_USAGE.md](AI_USAGE.md) | Quy tắc làm việc chung và nhật ký đóng góp, kiểm chứng theo lab. |
@@ -60,24 +61,41 @@ jupyter notebook "$lab.ipynb"
 
 Chọn kernel **Python (rl_labs)**. Với các phần dùng mạng nơ-ron trong Lab03 và Lab04, kiểm tra PyTorch trong môi trường bằng `python -c "import torch; print(torch.__version__)"`. Nếu môi trường chưa có gói này, cài bằng `python -m pip install torch` cho môi trường dùng ở lab đó. Trong VS Code, mở workspace từ gốc, chọn notebook và kernel tương ứng, rồi kiểm tra thư mục làm việc của kernel bằng `Path.cwd()` sau khi import `Path` từ `pathlib`.
 
-Để kiểm thử, dùng **Restart Kernel → Run All** trong notebook đã chọn. Đối chiếu các cell đã thực thi, số liệu, biểu đồ và phần trả lời với đề của chính lab đó. Với notebook còn ở dạng khung, chạy thành công cell thiết lập chỉ xác nhận phần thiết lập. Khi cần tái lập kết quả đã lưu, so sánh với bản trong Git vì notebook có thể ghi lại `outputs/`.
+Để kiểm thử, dùng **Restart Kernel → Run All** trong notebook đã chọn. Đối chiếu các cell đã thực thi, số liệu, biểu đồ và câu trả lời trong báo cáo với đề của chính lab đó. Với notebook còn ở dạng khung, chạy thành công cell thiết lập chỉ xác nhận phần thiết lập. Khi cần tái lập kết quả đã lưu, so sánh với bản trong Git vì notebook có thể ghi lại `outputs/`.
 
 ## 7. Ví dụ đầu vào và đầu ra
 
-Trong Lab01, quan sát CartPole `(-0.3, 0.2, 0.05, -0.4)` với 4 bin mỗi chiều cho chỉ số bin `(1, 2, 2, 1)` và mã trạng thái `105`. Ví dụ này được lưu tại mục 4.1 trong [notebook đã chạy](https://github.com/NTT555/Labs_ReinforcementLearning/blob/307a52a2d5592a6e1513b9b4b01b3d15a74f194d/labs/lab01/lab01.ipynb).
+Trong Lab01, hàm rời rạc hóa CartPole chia mỗi chiều thành 10 bin. Với quan sát `(0.0273956, -0.00611216, 0.03585979, 0.0197368)`, hàm trả về chỉ số bin `(5, 4, 5, 5)` và mã trạng thái `5455`. [Output rời rạc hóa, Cell 76](labs/lab01/outputs/notebook_output.txt)
 
 ## 8. Kết quả
 
-| Bài | Kết quả hoặc trạng thái |
+### Lab01
+
+Bộ kết quả được lưu tại commit `f4a4c90`. Ở thí nghiệm Random Agent, mỗi môi trường chạy 120 episode với seed 42. Reward trung bình trên CartPole là **22,6833** (độ lệch chuẩn **11,7438**). Cả 120 episode MountainCar đều đạt **−200**. [Thống kê Random Agent](labs/lab01/outputs/notebook_output.txt)
+
+Mô hình CartPole dùng 10 mẫu cho mỗi cặp trạng thái–hành động, tổng cộng 200.000 transitions. Trên 600.000 transitions kiểm chứng độc lập, khoảng cách biến phân toàn phần (TVD) trung bình giữa hai phân phối chuyển thực nghiệm là **0,3385**. [Output ước lượng và kiểm chứng](labs/lab01/outputs/notebook_output.txt)
+
+Bảng dưới đánh giá ba policy trên cùng **100 seed khởi tạo CartPole** (2026–2125). Một episode thành công khi giữ thăng bằng đến giới hạn 500 bước. [Bảng đánh giá](labs/lab01/outputs/lab01_comparison.csv) · [Đường reward](labs/lab01/outputs/policy_reward_curve.png)
+
+| Policy | Reward trung bình | Độ lệch chuẩn | Tỷ lệ thành công |
+|---|---:|---:|---:|
+| Random | 23,33 | 11,31 | 0% |
+| Value Iteration (VI) | 284,24 | 93,63 | 8% |
+| Policy Iteration (PI) | 284,24 | 93,63 | 8% |
+
+Trên cùng mô hình, VI hoàn tất **930 vòng** trong **0,3916 s**, còn PI hoàn tất **7 vòng** trong **1,9176 s**. Mỗi vòng PI có bước giải hệ để đánh giá policy. Trong phép đo riêng bằng `tracemalloc`, bộ nhớ cấp phát đỉnh ghi nhận được là **0,7054 MiB** cho VI và **2,7180 MiB** cho PI. [Bảng đo DP](labs/lab01/outputs/dp_comparison.csv) · [Báo cáo Lab01](labs/lab01/report_lab01.md)
+
+### Lab02–Lab04
+
+| Bài | Trạng thái |
 |---|---|
-| Lab01 | Bản đã kiểm chứng đánh giá ba chính sách trên cùng 500 seed CartPole. Reward trung bình đạt **21,848** với Random, **170,564** với VI và **169,144** với PI. Có thể mở [notebook đã chạy](https://github.com/NTT555/Labs_ReinforcementLearning/blob/307a52a2d5592a6e1513b9b4b01b3d15a74f194d/labs/lab01/lab01.ipynb) và [bảng kết quả](https://github.com/NTT555/Labs_ReinforcementLearning/blob/307a52a2d5592a6e1513b9b4b01b3d15a74f194d/labs/lab01/outputs/lab01_comparison.csv) ở phiên bản này nếu nhánh đang mở chỉ có đề. |
 | Lab02 | chưa có kết quả thực nghiệm |
 | Lab03 | chưa có kết quả thực nghiệm |
 | Lab04 | chưa có kết quả thực nghiệm |
 
 ## 9. Hạn chế
 
-Mỗi lab đo một mục tiêu khác nhau. Tỷ lệ đến đích trong FrozenLake, sai số dự đoán giá trị và số bước giữ thăng bằng trong CartPole phải được diễn giải theo môi trường và cấu hình tương ứng. Riêng kết quả Lab01 dùng một seed thu mẫu, nên chênh lệch reward giữa VI và PI chưa đủ để xếp hạng hai thuật toán trên các mô hình khác.
+Mỗi lab đo một mục tiêu khác nhau. Tỷ lệ đến đích trong FrozenLake, sai số dự đoán giá trị và số bước giữ thăng bằng trong CartPole phải được diễn giải theo môi trường và cấu hình tương ứng. Lab01 dùng một seed để thu mẫu xây dựng mô hình. VI và PI có cùng reward trung bình trên tập đánh giá này. Mức biến động khi thu mẫu lại mô hình bằng seed khác vẫn cần được đo.
 
 ## 10. Hướng cải tiến
 

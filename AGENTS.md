@@ -19,7 +19,8 @@ Tệp này và README ở gốc dùng chung cho bốn bài độc lập: Lab01, 
 
 ## 3. Tổ chức notebook và mã nguồn
 
-- Đặt toàn bộ thí nghiệm và giải thích trong `labs/labXX/labXX.ipynb`. Tổ chức nội dung theo năm phần dưới đây, thêm tiểu mục cho các bài tập của lab:
+- Với lab có câu hỏi cần trả lời theo đề, tập hợp câu trả lời trong `labs/labXX/report_labXX.md`, cùng thư mục với notebook. Không trả lời các câu hỏi đó trong notebook. Với mỗi câu trả lời dựa trên thực nghiệm, dẫn đến mục tương ứng trong notebook hoặc tệp kết quả trong `outputs/` của lab.
+- Đặt toàn bộ thí nghiệm và phần giải thích cách thực hiện trong `labs/labXX/labXX.ipynb`. Tổ chức nội dung theo năm phần dưới đây, thêm tiểu mục cho các bài tập của lab:
   1. Thiết lập và đặt seed.
   2. Khởi tạo môi trường.
   3. Triển khai thuật toán.

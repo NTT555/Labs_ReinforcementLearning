@@ -1,0 +1,142 @@
+Cell 2
+Python: 3.10.22
+NumPy: 2.2.6
+Matplotlib: 3.10.9
+Gymnasium: 1.4.0
+
+Cell 5
+Environment: CartPole-v1
+Initial state: [ 0.0273956  -0.00611216  0.03585979  0.0197368 ]
+
+Cell 7
+Observation space: Box([-4.8               -inf -0.41887903        -inf], [4.8               inf 0.41887903        inf], (4,), float32)
+Observation shape: (4,)
+
+Cell 9
+Cart Position: 0.027395604
+Cart Velocity: -0.006112156
+Pole Angle: 0.035859793
+Pole Angular Velocity: 0.019736802
+
+Cell 12
+Action space: Discrete(2)
+Number of actions: 2
+
+Cell 15
+Current state: [ 0.0273956  -0.00611216  0.03585979  0.0197368 ]
+Action: 1
+Next state: [ 0.02727336  0.18847767  0.03625453 -0.26141977]
+Reward: 1.0
+Terminated: False
+Truncated: False
+
+Cell 18
+Environment: MountainCar-v0
+Initial state: [-0.4452088  0.       ]
+
+Cell 20
+Observation space: Box([-1.2  -0.07], [0.6  0.07], (2,), float32)
+Observation shape: (2,)
+
+Cell 22
+Car Position: -0.4452088
+Car Velocity: 0.0
+
+Cell 25
+Action space: Discrete(3)
+Number of actions: 3
+
+Cell 28
+Current state: [-0.4452088  0.       ]
+Action: 2
+Next state: [-4.4479132e-01  4.1747934e-04]
+Reward: -1.0
+Terminated: False
+Truncated: False
+
+Cell 42
+Number of episodes: 120
+Total reward of each Episode: [30. 20. 20. 22. 26. 34. 34. 13. 49. 16. 22. 35. 33. 17. 33. 12. 17. 16.
+ 22. 30. 20. 16. 62. 10. 26. 16. 14. 10. 11. 18. 18. 20. 40. 15. 13. 31.
+ 27.  9. 17. 26. 22. 14. 24.  8. 23. 18. 16. 35.  9. 18. 42. 25. 10. 12.
+ 11. 17. 27. 45. 24. 22. 29. 26. 13. 15. 20. 23. 20. 15. 20. 11. 43. 36.
+ 38. 32. 29. 12. 11. 42. 14. 14. 14. 73. 12. 12. 15. 17. 43. 20. 44. 22.
+ 18. 14. 16. 39. 12. 17. 18. 17. 29. 25. 17. 22. 17. 22. 39. 13. 23. 20.
+ 17. 10.  9. 24. 32. 43. 14. 13. 18. 13. 14. 60.]
+
+Cell 43
+Max reward: 73.0
+Min reward: 8.0
+Mean reward: 22.683333333333334
+Std reward: 11.743780860050519
+Best episode: 82
+
+Cell 48
+Number of episodes: 120
+Total reward of each Episode: [-200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200.
+ -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200.
+ -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200.
+ -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200.
+ -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200.
+ -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200.
+ -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200.
+ -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200.
+ -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200.
+ -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200. -200.]
+Mean reward: -200.0
+
+Cell 49
+Max reward: -200.0
+Min reward: -200.0
+Mean reward: -200.0
+Std reward: 0.0
+
+Cell 72
+Discrete states: 10000
+Terminal state ID: 10000
+Total MDP states: 10001
+Number of actions: 2
+
+Cell 76
+Continuous state: [ 0.0273956  -0.00611216  0.03585979  0.0197368 ]
+Discrete state indices: (np.int64(5), np.int64(4), np.int64(5), np.int64(5))
+Discrete state ID: 5455
+
+Cell 82
+Number of transitions: 200000
+
+Cell 84
+State-action coverage: 100.00%
+Min samples per pair: 10
+Max samples per pair: 10
+
+Cell 86
+Transition matrix shape: (10001, 10001)
+Reward matrix shape: (10001, 2)
+
+Cell 87
+Action 0: valid probabilities
+Non-zero transitions: 48287
+Action 1: valid probabilities
+Non-zero transitions: 48241
+
+Cell 90
+Số transitions kiểm chứng: 600,000
+
+Cell 94
+Action 0: TVD trung bình = 0.3387
+Action 1: TVD trung bình = 0.3384
+TVD trung bình chung = 0.3385
+Phân vị 90% của TVD = 0.5000
+
+Cell 103
+Converged: True
+Iterations: 930
+Execution time: 0.3916 seconds
+Value function shape: (10001,)
+Policy shape: (10001,)
+
+Cell 113
+Converged: True
+Iterations: 7
+Execution time: 1.9176 seconds
