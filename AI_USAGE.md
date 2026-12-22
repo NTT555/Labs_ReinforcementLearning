@@ -29,6 +29,12 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: chưa chạy notebook hoặc thí nghiệm RL. Đã kiểm tra cấu trúc JSON và cú pháp code của notebook khung khi tạo, kiểm tra diff tài liệu và trạng thái Git sau các lần push.
 - Còn tồn tại: chưa kiểm chứng môi trường Conda, việc tự nạp rules trên từng IDE hoặc hành vi khi chạy các tiện ích; chưa có kết quả huấn luyện để đánh giá.
 
+### Ngày: 2026-12-22 — Thành viên: Trung
+- Công cụ/model: Codex desktop (GPT-6).
+- AI hỗ trợ: tạo khung báo cáo Lab02–Lab04 theo câu hỏi trong từng đề. Cập nhật cấu trúc tệp, ví dụ rời rạc hóa và kết quả Lab01 trong README.
+- Thành viên thực hiện: yêu cầu chỉ cập nhật số liệu cho Lab01 và xem lại thay đổi trước khi push.
+- Kiểm chứng: chưa chạy lại notebook trong lần sửa tài liệu này. Số liệu Lab01 được đối chiếu với bộ output ở commit `f4a4c90`. Ba báo cáo mới chỉ liệt kê câu hỏi.
+
 ## Lab 01
 
 ### Ngày: 2026-12-14 — Thành viên: Trung
