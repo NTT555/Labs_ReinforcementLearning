@@ -1,4 +1,4 @@
-# Lab01 — Nền tảng Reinforcement Learning
+# Lab01
 
 Báo cáo trả lời 22 câu hỏi của [đề Lab01](docs/Lab1.pdf), theo thứ tự trong đề. Các số liệu lấy từ [notebook đã chạy](lab01.ipynb). Mục 1 của đề là bước cài đặt thư viện.
 
