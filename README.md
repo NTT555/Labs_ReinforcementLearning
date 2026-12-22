@@ -27,6 +27,78 @@ Mỗi notebook điều phối một thí nghiệm từ khởi tạo môi trườ
 
 ## 5. Cấu trúc thư mục
 
+```text
+rl-labs-workspace/
+├── docs/
+│   ├── Chapter1_RL.pdf
+│   ├── Chapter2_RL.pdf
+│   ├── Chapter3_RL.pdf
+│   ├── Chapter4_RL.pdf
+│   └── Chapter5_RL.pdf
+├── labs/
+│   ├── lab01/
+│   │   ├── docs/
+│   │   │   └── Lab1.pdf
+│   │   ├── outputs/
+│   │   │   ├── cartpole_bins.png
+│   │   │   ├── cartpole_random_frame.png
+│   │   │   ├── dp_comparison.csv
+│   │   │   ├── dp_convergence.png
+│   │   │   ├── lab01_comparison.csv
+│   │   │   ├── lab01_comparison.png
+│   │   │   ├── mountaincar_demo.png
+│   │   │   ├── mountaincar_random_frame.png
+│   │   │   ├── notebook_output.txt
+│   │   │   ├── pi_final_frame.png
+│   │   │   ├── policy_reward_curve.png
+│   │   │   ├── random_agent_CartPole-v1.png
+│   │   │   ├── random_agent_MountainCar-v0.png
+│   │   │   ├── state_bounds.csv
+│   │   │   ├── transitions_preview.csv
+│   │   │   └── vi_final_frame.png
+│   │   ├── lab01.ipynb
+│   │   ├── report_lab01.md
+│   │   └── requirements.txt
+│   ├── lab02/
+│   │   ├── docs/
+│   │   │   └── Lab2.pdf
+│   │   ├── outputs/
+│   │   ├── lab02.ipynb
+│   │   └── report_lab02.md
+│   ├── lab03/
+│   │   ├── docs/
+│   │   │   └── Lab3.pdf
+│   │   ├── outputs/
+│   │   ├── lab03.ipynb
+│   │   └── report_lab03.md
+│   └── lab04/
+│       ├── docs/
+│       │   └── Lab4.pdf
+│       ├── outputs/
+│       ├── lab04.ipynb
+│       └── report_lab04.md
+├── src/
+│   ├── __init__.py
+│   ├── plotting.py
+│   └── utils.py
+├── AGENTS.md
+├── AI_USAGE.md
+├── CLAUDE.md
+├── README.md
+├── requirements.txt
+├── .cursor/
+│   └── rules/
+│       └── project.mdc
+├── .github/
+│   └── copilot-instructions.md
+├── .windsurf/
+│   └── rules/
+│       └── project.md
+├── .cursorrules
+├── .gitignore
+└── .windsurfrules
+```
+
 | Vị trí | Công dụng |
 |---|---|
 | [docs/](docs/) và [src/](src/) | Giáo trình, slide và tiện ích chung cho cả bốn lab. |
