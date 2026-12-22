@@ -86,17 +86,9 @@ rl-labs-workspace/
 ├── CLAUDE.md
 ├── README.md
 ├── requirements.txt
-├── .cursor/
-│   └── rules/
-│       └── project.mdc
 ├── .github/
 │   └── copilot-instructions.md
-├── .windsurf/
-│   └── rules/
-│       └── project.md
-├── .cursorrules
-├── .gitignore
-└── .windsurfrules
+└── .gitignore
 ```
 
 | Vị trí | Công dụng |
@@ -109,7 +101,7 @@ rl-labs-workspace/
 | [requirements.txt](requirements.txt) và `labs/labXX/requirements.txt` | Phụ thuộc chung và danh sách bổ sung của lab khi có. |
 | [AGENTS.md](AGENTS.md) và [AI_USAGE.md](AI_USAGE.md) | Quy tắc làm việc chung và nhật ký đóng góp, kiểm chứng theo lab. |
 
-Các tệp cho [Claude Code](CLAUDE.md), [Cursor](.cursor/rules/project.mdc), [Windsurf](.windsurf/rules/project.md) và [GitHub Copilot](.github/copilot-instructions.md) trỏ về quy tắc ở gốc. Khi chỉ mở một thư mục lab, có thể đọc quy tắc qua `../../AGENTS.md`.
+Khi mở workspace từ gốc, Cursor và Windsurf dùng trực tiếp [AGENTS.md](AGENTS.md). Các tệp hướng dẫn của [Claude Code](CLAUDE.md) và [GitHub Copilot](.github/copilot-instructions.md) cũng trỏ về quy tắc chung này. Khi chỉ mở một thư mục lab, có thể đọc quy tắc qua `../../AGENTS.md`.
 
 ## 6. Cài đặt, chạy và kiểm thử
 
