@@ -96,6 +96,12 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
   Đối chiếu đủ 25 tệp kết quả bằng SHA-256, có 21 tệp khớp từng byte, gồm cả policy VI và PI. Các trường khác biệt trong CSV/JSON là thời gian VI (0,1773 → 0,1797 giây), thời gian PI (0,1722 → 0,1891 giây) và bộ nhớ đỉnh PI (tăng 32 byte). Biểu đồ `lab01_comparison.png` cũng thay đổi theo số đo. Notebook và bộ output trong repo được giữ làm mốc đối chiếu.
 - Còn tồn tại: chưa xác định.
 
+### Ngày: 2026-12-22 — Rà soát vị trí trả lời câu hỏi
+- Công cụ/model: Codex desktop (GPT-6).
+- AI hỗ trợ: đối chiếu 22 câu hỏi với báo cáo và notebook Lab01. Bổ sung chi tiết về MountainCar, tổng reward và đường trung bình trượt của VI/PI vào báo cáo. Bỏ 9 cell Markdown trả lời câu hỏi hoặc nhận xét kết quả.
+- Thành viên thực hiện: người dùng yêu cầu tập trung câu trả lời trong báo cáo và giữ phần thực nghiệm trong notebook.
+- Kiểm chứng: chưa chạy lại notebook trong lần chỉnh tài liệu này. Đã đối chiếu với output lưu sẵn và kiểm tra 61 cell code, bao gồm output, giống hệt bản trên đĩa trước khi sửa.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
