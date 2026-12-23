@@ -42,18 +42,18 @@ Trạng thái của CartPole là bộ bốn biến ở câu 1. Tập hành độ
 
 ### Ước lượng và kiểm chứng mô hình
 
-**14. Cần bao nhiêu mẫu để ước lượng tốt?** Lab lấy **10 mẫu cho mỗi cặp**, tổng cộng **200.000 transitions** ở seed 42. Mọi cặp đều được lấy mẫu, nhưng một chuyển tiếp hiếm vẫn có thể chưa xuất hiện. Chỉ một mức số mẫu đã được dùng để xây dựng mô hình, nên kết quả chưa xác định được số mẫu tối thiểu. Muốn chọn con số này cần đặt ngưỡng sai số chấp nhận được và so sánh nhiều mức số mẫu trên dữ liệu kiểm chứng độc lập. [Số mẫu và độ bao phủ](outputs/notebook_output.txt)
+**14. Cần bao nhiêu mẫu để ước lượng tốt?** Lab lấy **30 mẫu cho mỗi cặp**, tổng cộng **600.000 transitions** ở seed 42. Mọi cặp đều được lấy mẫu, nhưng một chuyển tiếp hiếm vẫn có thể chưa xuất hiện. Với cùng 10 bin mỗi chiều và cùng tập kiểm chứng, tăng từ 10 lên 30 mẫu/cặp làm TVD trung bình giảm từ 0,3385 xuống 0,2427. Kết quả dùng một seed xây dựng mô hình và chưa xác định số mẫu tối thiểu. [Mốc 10 mẫu/cặp](https://github.com/NTT555/Labs_ReinforcementLearning/blob/f4a4c90/labs/lab01/outputs/notebook_output.txt) [Số mẫu và độ bao phủ](outputs/notebook_output.txt)
 
-**15. Mô hình ước lượng có chính xác không?** Mục 4.4.1 giữ nguyên mô hình và lấy thêm **30 mẫu mỗi cặp** ở seed 43, tổng cộng **600.000 transitions**. Trạng thái ban đầu được lấy đều trong cùng các bin. TVD bằng một nửa tổng chênh lệch tuyệt đối giữa hai phân phối trạng thái kế tiếp. TVD trung bình là **0,3387** cho action 0, **0,3384** cho action 1 và **0,3385** trên tất cả các cặp. Phân vị 90% là **0,5000**. Hai phân phối thực nghiệm còn chênh lệch; TVD này chịu sai số lấy mẫu của cả hai tập. Phép kiểm chứng đo xác suất chuyển trạng thái dưới cách lấy mẫu của lab, không đo sai số tổng reward của policy. [Output kiểm chứng](outputs/notebook_output.txt)
+**15. Mô hình ước lượng có chính xác không?** Mục 4.4.1 giữ nguyên mô hình và lấy thêm **30 mẫu mỗi cặp** ở seed 43, tổng cộng **600.000 transitions**. Trạng thái ban đầu được lấy đều trong cùng các bin. TVD bằng một nửa tổng chênh lệch tuyệt đối giữa hai phân phối trạng thái kế tiếp. TVD trung bình là **0,2427** cho action 0, **0,2426** cho action 1 và **0,2427** trên tất cả các cặp. Phân vị 90% là **0,3667**. Hai phân phối thực nghiệm còn chênh lệch; TVD này chịu sai số lấy mẫu của cả hai tập. Phép kiểm chứng đo xác suất chuyển trạng thái dưới cách lấy mẫu của lab, không đo sai số tổng reward của policy. [Output kiểm chứng](outputs/notebook_output.txt)
 
 ### Hội tụ, tài nguyên và hiệu suất policy
 
 | Thuật toán | Số vòng lặp | Thời gian (s) | Bộ nhớ đỉnh do tracemalloc ghi nhận (MiB) |
 |---|---:|---:|---:|
-| Value Iteration (VI) | 930 | 0,3916 | 0,7054 |
-| Policy Iteration (PI) | 7 | 1,9176 | 2,7180 |
+| Value Iteration (VI) | 840 | 0,3881 | 0,7023 |
+| Policy Iteration (PI) | 7 | 5,2211 | 3,5352 |
 
-**16. Phương pháp nào hội tụ nhanh hơn?** PI ổn định policy sau **7 vòng**. VI cần **930 vòng** để chênh lệch cập nhật giá trị nhỏ hơn ngưỡng 10⁻⁶, nhưng hoàn tất nhanh hơn theo thời gian thực. Một vòng PI bao gồm giải hệ phương trình đánh giá policy, còn một vòng VI thực hiện cập nhật Bellman. Hai số vòng lặp vì vậy đại diện cho hai lượng công việc khác nhau. [Bảng đo](outputs/dp_comparison.csv) · [Đồ thị hội tụ](outputs/dp_convergence.png)
+**16. Phương pháp nào hội tụ nhanh hơn?** PI ổn định policy sau **7 vòng**. VI cần **840 vòng** để chênh lệch cập nhật giá trị nhỏ hơn ngưỡng 10⁻⁶, nhưng hoàn tất nhanh hơn theo thời gian thực. Một vòng PI bao gồm giải hệ phương trình đánh giá policy, còn một vòng VI thực hiện cập nhật Bellman. Hai số vòng lặp vì vậy đại diện cho hai lượng công việc khác nhau. [Bảng đo](outputs/dp_comparison.csv) · [Đồ thị hội tụ](outputs/dp_convergence.png)
 
 **17. Phương pháp nào tốn tài nguyên hơn?** Trong lần đo trên cùng mô hình, PI dùng nhiều thời gian hơn và có mức cấp phát đỉnh được theo dõi cao hơn VI. Thời gian và bộ nhớ được đo ở các lần gọi riêng. Mô hình đã được tạo trước lúc đo bộ nhớ; tracemalloc có thể bỏ sót một số cấp phát nội bộ của SciPy. Các giá trị trong bảng không đại diện cho tổng RAM của tiến trình. [Bảng đo thời gian và bộ nhớ](outputs/dp_comparison.csv)
 
@@ -62,10 +62,10 @@ Trạng thái của CartPole là bộ bốn biến ở câu 1. Tập hành độ
 | Policy | Reward trung bình | Độ lệch chuẩn | Min–max | Tỷ lệ đạt giới hạn 500 bước mà không thất bại |
 |---|---:|---:|---:|---:|
 | Random | 23,33 | 11,31 | 8–58 | 0% |
-| VI | 284,24 | 93,63 | 141–500 | 8% |
-| PI | 284,24 | 93,63 | 141–500 | 8% |
+| VI | 344,32 | 93,30 | 187–500 | 14% |
+| PI | 344,32 | 93,30 | 187–500 | 14% |
 
-Hai policy DP có cùng các thống kê tổng hợp trong lần đánh giá. Trên đồ thị trung bình trượt 10 episode, hai đường reward của VI và PI chồng lên nhau. Cả hai giữ thanh thăng bằng lâu hơn Random về trung bình, nhưng reward dao động đáng kể giữa các trạng thái đầu và chỉ 8% episode đạt tiêu chí thành công. Random có độ lệch chuẩn tuyệt đối nhỏ hơn đồng thời kết thúc sớm hơn. Tốc độ hội tụ chỉ áp dụng cho giai đoạn lập kế hoạch của VI và PI; cả ba policy đều cố định trong 100 episode đánh giá. [Bảng đánh giá](outputs/lab01_comparison.csv) · [Reward theo episode](outputs/policy_reward_curve.png)
+Hai policy DP có cùng các thống kê tổng hợp trong lần đánh giá. Trên đồ thị trung bình trượt 10 episode, hai đường reward của VI và PI chồng lên nhau. Cả hai giữ thanh thăng bằng lâu hơn Random về trung bình, nhưng reward dao động đáng kể giữa các trạng thái đầu và chỉ 14% episode đạt tiêu chí thành công. Random có độ lệch chuẩn tuyệt đối nhỏ hơn đồng thời kết thúc sớm hơn. Tốc độ hội tụ chỉ áp dụng cho giai đoạn lập kế hoạch của VI và PI; cả ba policy đều cố định trong 100 episode đánh giá. [Bảng đánh giá](outputs/lab01_comparison.csv) · [Reward theo episode](outputs/policy_reward_curve.png)
 
 ## 5. Phân tích bản chất thuật toán
 
@@ -77,4 +77,4 @@ Hai policy DP có cùng các thống kê tổng hợp trong lần đánh giá. T
 
 **21. Vì sao DP khó áp dụng trực tiếp cho môi trường liên tục?** Ngoài việc không thể lưu một hàng cho từng trạng thái, phép tính kỳ vọng có thể đòi hỏi tích phân trên các trạng thái kế tiếp. Rời rạc hóa chuyển bài toán về dạng bảng, nhưng số ô tăng nhanh theo số chiều và kết quả phụ thuộc cách chia bin.
 
-**22. Ưu điểm và nhược điểm lớn nhất của model-based DP là gì?** Ưu điểm là tái sử dụng cùng mô hình để đánh giá nhiều hành động và cải thiện policy mà không cần gọi lại môi trường ở mỗi vòng lập kế hoạch. Nhược điểm là chất lượng policy phụ thuộc vào mô hình và độ phân giải của state space. Trong Lab01, cả VI và PI đã hội tụ trên mô hình ước lượng, trong khi TVD kiểm chứng vẫn bằng 0,3385 và tỷ lệ thành công trên CartPole là 8%. Các phép đo này cho thấy hội tụ của DP và hiệu suất trong môi trường gốc là hai tiêu chí cần đánh giá riêng. [TVD kiểm chứng](outputs/notebook_output.txt) · [Kết quả đánh giá policy](outputs/lab01_comparison.csv)
+**22. Ưu điểm và nhược điểm lớn nhất của model-based DP là gì?** Ưu điểm là tái sử dụng cùng mô hình để đánh giá nhiều hành động và cải thiện policy mà không cần gọi lại môi trường ở mỗi vòng lập kế hoạch. Nhược điểm là chất lượng policy phụ thuộc vào mô hình và độ phân giải của state space. Trong Lab01, cả VI và PI đã hội tụ trên mô hình ước lượng, trong khi TVD kiểm chứng vẫn bằng 0,2427 và tỷ lệ thành công trên CartPole là 14%. Các phép đo này cho thấy hội tụ của DP và hiệu suất trong môi trường gốc là hai tiêu chí cần đánh giá riêng. [TVD kiểm chứng](outputs/notebook_output.txt) · [Kết quả đánh giá policy](outputs/lab01_comparison.csv)

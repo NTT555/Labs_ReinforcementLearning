@@ -103,12 +103,12 @@ Discrete state indices: (np.int64(5), np.int64(4), np.int64(5), np.int64(5))
 Discrete state ID: 5455
 
 Cell 82
-Number of transitions: 200000
+Number of transitions: 600000
 
 Cell 84
 State-action coverage: 100.00%
-Min samples per pair: 10
-Max samples per pair: 10
+Min samples per pair: 30
+Max samples per pair: 30
 
 Cell 86
 Transition matrix shape: (10001, 10001)
@@ -116,27 +116,27 @@ Reward matrix shape: (10001, 2)
 
 Cell 87
 Action 0: valid probabilities
-Non-zero transitions: 48287
+Non-zero transitions: 70694
 Action 1: valid probabilities
-Non-zero transitions: 48241
+Non-zero transitions: 70775
 
 Cell 90
 Số transitions kiểm chứng: 600,000
 
 Cell 94
-Action 0: TVD trung bình = 0.3387
-Action 1: TVD trung bình = 0.3384
-TVD trung bình chung = 0.3385
-Phân vị 90% của TVD = 0.5000
+Action 0: TVD trung bình = 0.2427
+Action 1: TVD trung bình = 0.2426
+TVD trung bình chung = 0.2427
+Phân vị 90% của TVD = 0.3667
 
 Cell 103
 Converged: True
-Iterations: 930
-Execution time: 0.3916 seconds
+Iterations: 840
+Execution time: 0.3881 seconds
 Value function shape: (10001,)
 Policy shape: (10001,)
 
 Cell 113
 Converged: True
 Iterations: 7
-Execution time: 1.9176 seconds
+Execution time: 5.2211 seconds
