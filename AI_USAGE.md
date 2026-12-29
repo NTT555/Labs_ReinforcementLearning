@@ -35,19 +35,6 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Thành viên thực hiện: yêu cầu chỉ cập nhật số liệu cho Lab01 và xem lại thay đổi trước khi push.
 - Kiểm chứng: chưa chạy lại notebook trong lần sửa tài liệu này. Số liệu Lab01 được đối chiếu với bộ output ở commit `f4a4c90`. Ba báo cáo mới chỉ liệt kê câu hỏi.
 
-### Ngày 2026-12-29 — Chuẩn hóa workspace
-- Công cụ/model: Codex desktop (GPT-6).
-- AI hỗ trợ: tổ chức đầu ra, bổ sung prepare_output_dirs trong src/utils.py, mở rộng plot_rewards, viết kiểm thử và cập nhật README.
-- Thành viên yêu cầu chuẩn hóa cả bốn lab và giữ nguyên thuật toán cùng số liệu Lab01. Chưa ghi nhận chỉnh sửa thủ công trong lần chuẩn hóa này.
-- Kiểm chứng: ba kiểm thử tiện ích đạt. Đã kiểm tra đường dẫn từ gốc, từ từng thư mục lab và khi mở sai thư mục. Đã chạy toàn bộ bốn notebook từ các kernel mới của môi trường Conda rl_labs.
-- Giới hạn: môi trường kiểm tra chưa có PyTorch. Lab02–04 mới có mã thiết lập và kiểm tra môi trường.
-
-### Ngày 2026-12-30 — Hợp nhất quy tắc workspace
-- Công cụ/model: Codex desktop (GPT-6).
-- Thành viên yêu cầu chọn lọc các quy tắc còn thiếu từ `AGENT.md`, giữ quy định riêng của workspace và tránh lặp. Chưa ghi nhận chỉnh sửa thủ công trong lần hợp nhất.
-- AI hỗ trợ sắp xếp `AGENTS.md` thành 14 mục, bổ sung cách kiểm tra luồng dữ liệu, thuật toán RL, mạng nơ-ron và kết quả thực nghiệm. Luồng 7 bước dùng để rà thiết kế, notebook giữ 5 phần.
-- Kiểm chứng: đối chiếu hai tài liệu, kiểm tra cấu trúc, đường dẫn và diff. Chưa chạy notebook vì chỉ sửa tài liệu.
-
 ## Lab 01
 
 ### Ngày: 2026-12-14 — Thành viên: Trung
@@ -119,42 +106,14 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: đã Restart Kernel → Run All. Cả 61 cell code chạy thành công. Mô hình dùng 600.000 transitions ở seed 42, kiểm chứng trên 600.000 transitions ở seed 43. TVD trung bình là 0,2427. VI và PI đều đạt reward trung bình 344,32 và thành công 14/100 episode trên cùng tập seed 2026–2125.
 - Giới hạn: mới đánh giá một seed xây dựng mô hình. Thời gian và bộ nhớ đỉnh là số đo của lần chạy này.
 
-### Ngày 2026-12-29 — Chuẩn hóa workspace
-- Công cụ/model: Codex desktop (GPT-6).
-- AI hỗ trợ: bố trí lại năm phần, gom mô phỏng và biểu đồ lặp, đặt seed cho môi trường thu mẫu và action khi minh họa, tự lưu 11 PNG và 5 CSV. Đã chuyển 16 tệp gốc sang outputs/reference/ và cập nhật liên kết báo cáo.
-- Thành viên yêu cầu bảo toàn thuật toán và kết quả đã công bố. Đã lưu bản notebook có chỉnh sửa cục bộ trước khi sắp xếp.
-- Kiểm chứng: đã Restart Kernel → Run All bằng nbclient, 43/43 cell code chạy thành công. Đã so sánh mã các hàm tính toán, kiểm tra nội dung 16 tệp gốc bằng Git, xem hình và đối chiếu bảng. TVD trung bình 0,2427. VI và PI lần lượt chạy 840 và 7 vòng, cùng reward trung bình 344,32 và thành công 14/100 episode.
-- Giới hạn: thời gian và bộ nhớ thay đổi theo lần đo. Báo cáo vẫn dùng số liệu tại 10b8da4. Chạy với một seed xây dựng mô hình và chế độ hiển thị khung cuối.
-
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
-
-### Ngày 2026-12-29 — Chuẩn hóa workspace
-- Công cụ/model: Codex desktop (GPT-6).
-- AI hỗ trợ: tạo khung năm phần theo đề về Q-learning, SARSA và lịch giảm ε. Bổ sung kiểm tra môi trường FrozenLake-v1.
-- Thành viên yêu cầu dùng chung bố cục giữa các lab. Chưa ghi nhận chỉnh sửa thủ công cho khung này.
-- Kiểm chứng: đã Restart Kernel → Run All bằng nbclient, 2/2 cell code chạy thành công từ kernel mới. Đã đặt seed và kiểm tra observation cùng action space.
-- Giới hạn: phần 3–5 mới có hướng dẫn, chưa có kết quả thực nghiệm.
 
 ## Lab 03
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
 
-### Ngày 2026-12-29 — Chuẩn hóa workspace
-- Công cụ/model: Codex desktop (GPT-6).
-- AI hỗ trợ: tạo khung năm phần theo đề về TD(0), Monte Carlo, n-step và mạng Q. Bổ sung kiểm tra môi trường CartPole-v1.
-- Thành viên yêu cầu dùng chung bố cục giữa các lab. Chưa ghi nhận chỉnh sửa thủ công cho khung này.
-- Kiểm chứng: đã Restart Kernel → Run All bằng nbclient, 2/2 cell code chạy thành công từ kernel mới. Đã đặt seed và kiểm tra observation cùng action space.
-- Giới hạn: phần 3–5 mới có hướng dẫn, chưa có kết quả thực nghiệm.
-
 ## Lab 04
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
-
-### Ngày 2026-12-29 — Chuẩn hóa workspace
-- Công cụ/model: Codex desktop (GPT-6).
-- AI hỗ trợ: tạo khung năm phần theo đề về DQN, bộ nhớ phát lại và mạng mục tiêu. Bổ sung kiểm tra môi trường CartPole-v1.
-- Thành viên yêu cầu dùng chung bố cục giữa các lab. Chưa ghi nhận chỉnh sửa thủ công cho khung này.
-- Kiểm chứng: đã Restart Kernel → Run All bằng nbclient, 2/2 cell code chạy thành công từ kernel mới. Đã đặt seed và kiểm tra observation cùng action space.
-- Giới hạn: phần 3–5 mới có hướng dẫn, chưa có kết quả thực nghiệm.
