@@ -111,6 +111,13 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Theo yêu cầu giữ các kết quả quan trọng của Lab01, Codex desktop (GPT-6) bỏ năm ảnh chụp mô phỏng, bảng xem trước 10 chuyển tiếp và tệp giữ chỗ. Đã cập nhật cây thư mục trong README. Không có chỉnh sửa thủ công mới được ghi nhận.
 - Đã đối chiếu với nội dung hiển thị trong notebook và kiểm tra liên kết trong README, báo cáo. Giữ sáu biểu đồ, ba bảng CSV và nhật ký. Không chạy lại notebook trong lần dọn tệp này.
 
+### Ngày 2026-12-30 — Luồng dữ liệu và thiết kế hàm trong Lab01
+
+- Thành viên yêu cầu áp dụng mục 03–05 của `AGENTS.md`. Codex desktop (GPT-6) bổ sung sơ đồ luồng dưới dạng bảng và mô tả đầu vào, phép xử lý, đầu ra của các hàm trong [notebook](labs/lab01/lab01.ipynb). Giữ các chỉnh sửa cục bộ có sẵn của thành viên.
+- AI tách chọn action khỏi chạy episode, dùng chung cách mã hóa observation khi lấy mẫu và tra policy, truyền mô hình và cấu hình qua tham số, gom phần mô phỏng và vẽ biểu đồ Random Agent. Giữ cách đánh số các mục thực nghiệm.
+- Đã chạy thử lưới nhỏ rồi chạy toàn bộ 64 cell mã bằng nbclient từ kernel mới trong môi trường Conda `rl_labs`. Đã đối chiếu hai tập mẫu nhỏ với mã cũ, kiểm tra đầu vào sai, kiểm tra một bước CartPole thật với mỗi policy và xác nhận bảng policy giữ nguyên sau đánh giá.
+- TVD trung bình 0,2427. VI và PI lần lượt chạy 840 và 7 vòng, cùng reward trung bình 344,32 và tỷ lệ thành công 14% trên 100 episode. Đã xem các hình và kiểm tra 10 tệp trong `outputs/` giữ nguyên từng byte. Thời gian, bộ nhớ và khung mô phỏng ngẫu nhiên có thể khác lần lưu trước. Kết quả dùng lại dải seed 2026–2125.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
