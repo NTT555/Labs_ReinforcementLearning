@@ -41,21 +41,15 @@ rl-labs-workspace/
 │   │   │   └── Lab1.pdf
 │   │   ├── outputs/
 │   │   │   ├── cartpole_bins.png
-│   │   │   ├── cartpole_random_frame.png
 │   │   │   ├── dp_comparison.csv
 │   │   │   ├── dp_convergence.png
 │   │   │   ├── lab01_comparison.csv
 │   │   │   ├── lab01_comparison.png
-│   │   │   ├── mountaincar_demo.png
-│   │   │   ├── mountaincar_random_frame.png
 │   │   │   ├── notebook_output.txt
-│   │   │   ├── pi_final_frame.png
 │   │   │   ├── policy_reward_curve.png
 │   │   │   ├── random_agent_CartPole-v1.png
 │   │   │   ├── random_agent_MountainCar-v0.png
-│   │   │   ├── state_bounds.csv
-│   │   │   ├── transitions_preview.csv
-│   │   │   └── vi_final_frame.png
+│   │   │   └── state_bounds.csv
 │   │   ├── lab01.ipynb
 │   │   ├── report_lab01.md
 │   │   └── requirements.txt

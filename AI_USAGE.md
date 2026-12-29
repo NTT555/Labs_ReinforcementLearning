@@ -106,6 +106,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: đã Restart Kernel → Run All. Cả 61 cell code chạy thành công. Mô hình dùng 600.000 transitions ở seed 42, kiểm chứng trên 600.000 transitions ở seed 43. TVD trung bình là 0,2427. VI và PI đều đạt reward trung bình 344,32 và thành công 14/100 episode trên cùng tập seed 2026–2125.
 - Giới hạn: mới đánh giá một seed xây dựng mô hình. Thời gian và bộ nhớ đỉnh là số đo của lần chạy này.
 
+### Ngày 2026-12-30 — Dọn tệp đầu ra Lab01
+
+- Theo yêu cầu giữ các kết quả quan trọng của Lab01, Codex desktop (GPT-6) bỏ năm ảnh chụp mô phỏng, bảng xem trước 10 chuyển tiếp và tệp giữ chỗ. Đã cập nhật cây thư mục trong README. Không có chỉnh sửa thủ công mới được ghi nhận.
+- Đã đối chiếu với nội dung hiển thị trong notebook và kiểm tra liên kết trong README, báo cáo. Giữ sáu biểu đồ, ba bảng CSV và nhật ký. Không chạy lại notebook trong lần dọn tệp này.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
