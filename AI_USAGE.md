@@ -42,6 +42,12 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: ba kiểm thử tiện ích đạt. Đã kiểm tra đường dẫn từ gốc, từ từng thư mục lab và khi mở sai thư mục. Đã chạy toàn bộ bốn notebook từ các kernel mới của môi trường Conda rl_labs.
 - Giới hạn: môi trường kiểm tra chưa có PyTorch. Lab02–04 mới có mã thiết lập và kiểm tra môi trường.
 
+### Ngày 2026-12-30 — Hợp nhất quy tắc workspace
+- Công cụ/model: Codex desktop (GPT-6).
+- Thành viên yêu cầu chọn lọc các quy tắc còn thiếu từ `AGENT.md`, giữ quy định riêng của workspace và tránh lặp. Chưa ghi nhận chỉnh sửa thủ công trong lần hợp nhất.
+- AI hỗ trợ sắp xếp `AGENTS.md` thành 14 mục, bổ sung cách kiểm tra luồng dữ liệu, thuật toán RL, mạng nơ-ron và kết quả thực nghiệm. Luồng 7 bước dùng để rà thiết kế, notebook giữ 5 phần.
+- Kiểm chứng: đối chiếu hai tài liệu, kiểm tra cấu trúc, đường dẫn và diff. Chưa chạy notebook vì chỉ sửa tài liệu.
+
 ## Lab 01
 
 ### Ngày: 2026-12-14 — Thành viên: Trung
