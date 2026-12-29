@@ -143,6 +143,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Giữ riêng các chỉnh sửa có sẵn của thành viên, kể cả trạng thái xóa các tệp cũ. Đã đối chiếu số liệu với output và bảng đã lưu, kiểm tra liên kết, tiêu đề và bảng trong HTML xuất bằng nbconvert.
 - Không chạy lại thí nghiệm trong lần sửa tài liệu này. Đã so sánh đủ 62 cell mã, bao gồm output và số thứ tự thực thi, với bản trước khi sửa.
 
+### Ngày 2026-12-30 — Sơ đồ luồng dữ liệu ở mục 4
+
+- Thành viên chọn sơ đồ và bảng đã đề xuất. Codex desktop (GPT-6) thêm một cell Markdown trước mục 4.1, tách nhánh kiểm chứng seed 43 khỏi mô hình seed 42 dùng cho VI và PI.
+- Đã đối chiếu sơ đồ với cấu hình và các hàm trong notebook, kiểm tra bố cục HTML xuất bằng nbconvert trong Chrome và xác nhận 7 hàng dữ liệu trong bảng. Giữ nguyên mọi cell có sẵn, kể cả 62 cell mã và output. Không chạy lại thí nghiệm vì chỉ sửa Markdown.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
