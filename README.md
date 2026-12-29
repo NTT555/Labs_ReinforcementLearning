@@ -40,18 +40,8 @@ rl-labs-workspace/
 │   │   ├── docs/
 │   │   │   └── Lab1.pdf
 │   │   ├── outputs/
-│   │   │   ├── figures/          # 6 biểu đồ của lần chạy mới
-│   │   │   ├── tables/           # 3 bảng CSV của lần chạy mới
-│   │   │   ├── cartpole_bins.png
-│   │   │   ├── dp_comparison.csv
-│   │   │   ├── dp_convergence.png
-│   │   │   ├── lab01_comparison.csv
-│   │   │   ├── lab01_comparison.png
-│   │   │   ├── notebook_output.txt
-│   │   │   ├── policy_reward_curve.png
-│   │   │   ├── random_agent_CartPole-v1.png
-│   │   │   ├── random_agent_MountainCar-v0.png
-│   │   │   └── state_bounds.csv
+│   │   │   ├── figures/          # 6 biểu đồ do notebook tạo
+│   │   │   └── tables/           # 3 bảng CSV do notebook tạo
 │   │   ├── lab01.ipynb
 │   │   ├── report_lab01.md
 │   │   └── requirements.txt
@@ -123,19 +113,19 @@ Chọn kernel **Python (rl_labs)**. Với các phần dùng mạng nơ-ron trong
 
 Để kiểm thử, dùng **Restart Kernel → Run All** trong notebook đã chọn. Đối chiếu các cell đã thực thi, số liệu, biểu đồ và câu trả lời trong báo cáo với đề của chính lab đó. Với notebook còn ở dạng khung, chạy thành công cell thiết lập chỉ xác nhận phần thiết lập. Với Lab01, đặt `RENDER_DELAY = 0` nếu chỉ cần xem khung hình cuối của mỗi lần mô phỏng.
 
-Lab01 ghi lại 6 biểu đồ trong [figures/](labs/lab01/outputs/figures/) và 3 bảng CSV trong [tables/](labs/lab01/outputs/tables/) mỗi khi chạy toàn bộ. Các tệp nằm trực tiếp trong `outputs/` là bộ tham chiếu đã lưu. Khi chạy thử với ít hơn 10 episode, hai biểu đồ reward tự giảm cửa sổ trung bình trượt theo số episode.
+Lab01 ghi lại 6 biểu đồ trong [figures/](labs/lab01/outputs/figures/) và 3 bảng CSV trong [tables/](labs/lab01/outputs/tables/) mỗi khi chạy toàn bộ. Khi chạy thử với ít hơn 10 episode, hai biểu đồ reward tự giảm cửa sổ trung bình trượt theo số episode.
 
 ## 7. Ví dụ đầu vào và đầu ra
 
-Trong Lab01, lưới CartPole có 10 bin trên mỗi chiều. Với quan sát `(0.0273956, -0.00611216, 0.03585979, 0.0197368)`, hàm `discretize_state` trả về mã trạng thái `5455`, tương ứng với bộ chỉ số bin `(5, 4, 5, 5)`. [Nhật ký tham chiếu, Cell 76](labs/lab01/outputs/notebook_output.txt)
+Trong Lab01, lưới CartPole có 10 bin trên mỗi chiều. Với quan sát `(0.0273956, -0.00611216, 0.03585979, 0.0197368)`, hàm `discretize_state` trả về mã trạng thái `5455`, tương ứng với bộ chỉ số bin `(5, 4, 5, 5)`. [Notebook, mục 4.1.7](labs/lab01/lab01.ipynb)
 
 ## 8. Kết quả
 
 ### Lab01
 
-Lần chạy toàn bộ [notebook Lab01](labs/lab01/lab01.ipynb) ngày 30/12/2026 dùng Python 3.10.22 và Gymnasium 1.4.0. Các chỉ số reward, TVD và số vòng lặp khớp với bộ tham chiếu tại commit `10b8da4`. Ở thí nghiệm Random Agent, mỗi môi trường chạy 120 episode với seed 42. Reward trung bình trên CartPole là **22,6833** (độ lệch chuẩn **11,7438**). Cả 120 episode MountainCar đều đạt **−200**. [Thống kê Random Agent](labs/lab01/outputs/notebook_output.txt)
+Lần chạy toàn bộ [notebook Lab01](labs/lab01/lab01.ipynb) ngày 30/12/2026 dùng Python 3.10.22 và Gymnasium 1.4.0. Các chỉ số reward, TVD và số vòng lặp khớp với bộ tham chiếu tại commit `10b8da4`. Ở thí nghiệm Random Agent, mỗi môi trường chạy 120 episode với seed 42. Reward trung bình trên CartPole là **22,6833** (độ lệch chuẩn **11,7438**). Cả 120 episode MountainCar đều đạt **−200**. [Notebook, mục 3.3](labs/lab01/lab01.ipynb)
 
-Mô hình CartPole dùng 30 mẫu cho mỗi cặp trạng thái–hành động, tổng cộng 600.000 transitions. Tập xây dựng dùng seed 42 và tập kiểm chứng dùng seed 43. Trên 600.000 transitions kiểm chứng độc lập, khoảng cách biến phân toàn phần (TVD) trung bình giữa hai phân phối chuyển thực nghiệm là **0,2427**. [Output ước lượng và kiểm chứng](labs/lab01/outputs/notebook_output.txt)
+Mô hình CartPole dùng 30 mẫu cho mỗi cặp trạng thái–hành động, tổng cộng 600.000 transitions. Tập xây dựng dùng seed 42 và tập kiểm chứng dùng seed 43. Trên 600.000 transitions kiểm chứng độc lập, khoảng cách biến phân toàn phần (TVD) trung bình giữa hai phân phối chuyển thực nghiệm là **0,2427**. [Notebook, mục 4.3.1](labs/lab01/lab01.ipynb)
 
 Bảng dưới đánh giá ba policy trên cùng **100 seed khởi tạo CartPole** (2026–2125). Một episode thành công khi giữ thăng bằng đến giới hạn 500 bước. [Bảng đánh giá](labs/lab01/outputs/tables/lab01_comparison.csv) · [Đường reward](labs/lab01/outputs/figures/policy_reward_curve.png)
 

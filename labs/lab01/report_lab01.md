@@ -1,6 +1,6 @@
 # Lab01
 
-Báo cáo trả lời 22 câu hỏi của [đề Lab01](docs/Lab1.pdf), theo thứ tự trong đề. Các số liệu lấy từ [notebook đã chạy](lab01.ipynb) ngày 30/12/2026. Các liên kết đến `notebook_output.txt` dùng để đối chiếu với lần chạy tham chiếu. Mục 1 của đề là bước cài đặt thư viện.
+Báo cáo trả lời 22 câu hỏi của [đề Lab01](docs/Lab1.pdf), theo thứ tự trong đề. Các số liệu lấy từ [notebook đã chạy](lab01.ipynb) ngày 30/12/2026. Mục 1 của đề là bước cài đặt thư viện.
 
 ## 2. Làm quen với CartPole và MountainCar
 
@@ -14,11 +14,11 @@ Báo cáo trả lời 22 câu hỏi của [đề Lab01](docs/Lab1.pdf), theo th�
 
 Trong observation của MountainCar, vị trí nằm trong [−1,2; 0,6] và vận tốc trong [−0,07; 0,07]. Khi chọn action 1, xe vẫn có thể di chuyển do quán tính và trọng lực. Nếu episode dài $T$ bước, tổng reward không chiết khấu bằng $T$ trên CartPole và $-T$ trên MountainCar.
 
-Trong cả hai môi trường, vòng lặp dừng khi Gymnasium trả về `terminated` hoặc `truncated`. Cờ đầu biểu thị điều kiện kết thúc của bài toán, cờ sau biểu thị việc chạm giới hạn thời gian trong lab. [Output khám phá môi trường](outputs/notebook_output.txt)
+Trong cả hai môi trường, vòng lặp dừng khi Gymnasium trả về `terminated` hoặc `truncated`. Cờ đầu biểu thị điều kiện kết thúc của bài toán, cờ sau biểu thị việc chạm giới hạn thời gian trong lab. [Notebook, mục 2](lab01.ipynb)
 
 ## 3. Random Agent trên hai môi trường
 
-**6. Reward trung bình là bao nhiêu?** Mục 3.3 chạy 120 episode cho mỗi môi trường, dùng seed 42. Trên CartPole, tổng reward trung bình là **22,6833**, độ lệch chuẩn **11,7438**, nhỏ nhất **8** và lớn nhất **73**. Trên MountainCar, cả 120 episode đều có tổng reward **−200**, do đó trung bình bằng **−200** và độ lệch chuẩn bằng **0**. [Thống kê từng môi trường](outputs/notebook_output.txt)
+**6. Reward trung bình là bao nhiêu?** Mục 3.3 chạy 120 episode cho mỗi môi trường, dùng seed 42. Trên CartPole, tổng reward trung bình là **22,6833**, độ lệch chuẩn **11,7438**, nhỏ nhất **8** và lớn nhất **73**. Trên MountainCar, cả 120 episode đều có tổng reward **−200**, do đó trung bình bằng **−200** và độ lệch chuẩn bằng **0**. [Notebook, mục 3.3](lab01.ipynb)
 
 **7. Reward có xu hướng tăng theo thời gian không?** Trên CartPole, reward dao động giữa các episode; kết quả tốt nhất xuất hiện ở episode 82. Đường trung bình trượt cũng lên xuống. Trên MountainCar, đường reward nằm ngang tại −200. Hai chuỗi này không cho thấy sự cải thiện bền vững trong lần chạy. [CartPole](outputs/figures/random_agent_CartPole-v1.png) · [MountainCar](outputs/figures/random_agent_MountainCar-v0.png)
 
@@ -42,9 +42,9 @@ Trạng thái của CartPole là bộ bốn biến ở câu 1. Tập hành độ
 
 ### Ước lượng và kiểm chứng mô hình
 
-**14. Cần bao nhiêu mẫu để ước lượng tốt?** Lab lấy **30 mẫu cho mỗi cặp**, tổng cộng **600.000 transitions** ở seed 42. Mọi cặp đều được lấy mẫu, nhưng một chuyển tiếp hiếm vẫn có thể chưa xuất hiện. Với cùng 10 bin mỗi chiều và cùng tập kiểm chứng, tăng từ 10 lên 30 mẫu/cặp làm TVD trung bình giảm từ 0,3385 xuống 0,2427. Kết quả dùng một seed xây dựng mô hình và chưa xác định số mẫu tối thiểu. [Mốc 10 mẫu/cặp](https://github.com/NTT555/Labs_ReinforcementLearning/blob/f4a4c90/labs/lab01/outputs/notebook_output.txt) [Số mẫu và độ bao phủ](outputs/notebook_output.txt)
+**14. Cần bao nhiêu mẫu để ước lượng tốt?** Lab lấy **30 mẫu cho mỗi cặp**, tổng cộng **600.000 transitions** ở seed 42. Mọi cặp đều được lấy mẫu, nhưng một chuyển tiếp hiếm vẫn có thể chưa xuất hiện. Với cùng 10 bin mỗi chiều và cùng tập kiểm chứng, tăng từ 10 lên 30 mẫu/cặp làm TVD trung bình giảm từ 0,3385 xuống 0,2427. Kết quả dùng một seed xây dựng mô hình và chưa xác định số mẫu tối thiểu. [Mốc 10 mẫu/cặp](https://github.com/NTT555/Labs_ReinforcementLearning/blob/f4a4c90/labs/lab01/outputs/notebook_output.txt) [Notebook, mục 4.2.3](lab01.ipynb)
 
-**15. Mô hình ước lượng có chính xác không?** Mục 4.3.1 giữ nguyên mô hình và lấy thêm **30 mẫu mỗi cặp** ở seed 43, tổng cộng **600.000 transitions**. Trạng thái ban đầu được lấy đều trong cùng các bin. TVD bằng một nửa tổng chênh lệch tuyệt đối giữa hai phân phối trạng thái kế tiếp. TVD trung bình là **0,2427** cho action 0, **0,2426** cho action 1 và **0,2427** trên tất cả các cặp. Phân vị 90% là **0,3667**. Hai phân phối thực nghiệm còn chênh lệch; TVD này chịu sai số lấy mẫu của cả hai tập. Phép kiểm chứng đo xác suất chuyển trạng thái dưới cách lấy mẫu của lab, không đo sai số tổng reward của policy. [Output kiểm chứng](outputs/notebook_output.txt)
+**15. Mô hình ước lượng có chính xác không?** Mục 4.3.1 giữ nguyên mô hình và lấy thêm **30 mẫu mỗi cặp** ở seed 43, tổng cộng **600.000 transitions**. Trạng thái ban đầu được lấy đều trong cùng các bin. TVD bằng một nửa tổng chênh lệch tuyệt đối giữa hai phân phối trạng thái kế tiếp. TVD trung bình là **0,2427** cho action 0, **0,2426** cho action 1 và **0,2427** trên tất cả các cặp. Phân vị 90% là **0,3667**. Hai phân phối thực nghiệm còn chênh lệch; TVD này chịu sai số lấy mẫu của cả hai tập. Phép kiểm chứng đo xác suất chuyển trạng thái dưới cách lấy mẫu của lab, không đo sai số tổng reward của policy. [Notebook, mục 4.3.1](lab01.ipynb)
 
 ### Hội tụ, tài nguyên và hiệu suất policy
 
@@ -77,4 +77,4 @@ Hai policy DP có cùng các thống kê tổng hợp trong lần đánh giá. T
 
 **21. Vì sao DP khó áp dụng trực tiếp cho môi trường liên tục?** Ngoài việc không thể lưu một hàng cho từng trạng thái, phép tính kỳ vọng có thể đòi hỏi tích phân trên các trạng thái kế tiếp. Rời rạc hóa chuyển bài toán về dạng bảng, nhưng số ô tăng nhanh theo số chiều và kết quả phụ thuộc cách chia bin.
 
-**22. Ưu điểm và nhược điểm lớn nhất của model-based DP là gì?** Ưu điểm là tái sử dụng cùng mô hình để đánh giá nhiều hành động và cải thiện policy mà không cần gọi lại môi trường ở mỗi vòng lập kế hoạch. Nhược điểm là chất lượng policy phụ thuộc vào mô hình và độ phân giải của state space. Trong Lab01, cả VI và PI đã hội tụ trên mô hình ước lượng, trong khi TVD kiểm chứng vẫn bằng 0,2427 và tỷ lệ thành công trên CartPole là 14%. Các phép đo này cho thấy hội tụ của DP và hiệu suất trong môi trường gốc là hai tiêu chí cần đánh giá riêng. [TVD kiểm chứng](outputs/notebook_output.txt) · [Kết quả đánh giá policy](outputs/tables/lab01_comparison.csv)
+**22. Ưu điểm và nhược điểm lớn nhất của model-based DP là gì?** Ưu điểm là tái sử dụng cùng mô hình để đánh giá nhiều hành động và cải thiện policy mà không cần gọi lại môi trường ở mỗi vòng lập kế hoạch. Nhược điểm là chất lượng policy phụ thuộc vào mô hình và độ phân giải của state space. Trong Lab01, cả VI và PI đã hội tụ trên mô hình ước lượng, trong khi TVD kiểm chứng vẫn bằng 0,2427 và tỷ lệ thành công trên CartPole là 14%. Các phép đo này cho thấy hội tụ của DP và hiệu suất trong môi trường gốc là hai tiêu chí cần đánh giá riêng. [Notebook, mục 4.3.1](lab01.ipynb) · [Kết quả đánh giá policy](outputs/tables/lab01_comparison.csv)

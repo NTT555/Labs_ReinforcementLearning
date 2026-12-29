@@ -137,6 +137,12 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Theo yêu cầu của thành viên, Codex desktop (GPT-6) đổi lại tên hàm ở định nghĩa, năm nơi gọi và phần mô tả trong Lab01. Giữ nguyên các chỉnh sửa cục bộ của thành viên.
 - Đã Restart Kernel → Run All trên bản sao với kernel `rl_labs` mới. Cả 62 cell mã chạy thành công, sáu hình và hai bảng về rời rạc hóa và đánh giá policy khớp từng byte. VI và PI vẫn cần 840 và 7 vòng. Giữ nguyên tệp đã lưu vì thời gian và bộ nhớ dao động giữa các lần đo.
 
+### Ngày 2026-12-30 — Chỉnh Markdown trong Lab01
+
+- Thành viên yêu cầu làm rõ phần trình bày. Codex desktop (GPT-6) thêm mục lục, nối ví dụ mã trạng thái 5455 với bước thử policy và đặt công thức cạnh các phép tính tương ứng. README và báo cáo dẫn tới các mục trong notebook thay cho nhật ký cục bộ đã thiếu.
+- Giữ riêng các chỉnh sửa có sẵn của thành viên, kể cả trạng thái xóa các tệp cũ. Đã đối chiếu số liệu với output và bảng đã lưu, kiểm tra liên kết, tiêu đề và bảng trong HTML xuất bằng nbconvert.
+- Không chạy lại thí nghiệm trong lần sửa tài liệu này. Đã so sánh đủ 62 cell mã, bao gồm output và số thứ tự thực thi, với bản trước khi sửa.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
