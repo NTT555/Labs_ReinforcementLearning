@@ -1,0 +1,5 @@
+State Variable,LOW,HIGH,Number of Bins,Bin Width
+Cart Position,-2.4,2.4,10,0.48
+Cart Velocity,-3.0,3.0,10,0.6
+Pole Angle,-0.20943951023931956,0.20943951023931956,10,0.04188790204786391
+Pole Angular Velocity,-3.5,3.5,10,0.7

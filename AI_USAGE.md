@@ -124,6 +124,14 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 
 - Với MountainCar ở mục 2.2.2, thành viên yêu cầu căn giữa bảng và dòng lưu ý theo mẫu CartPole. Codex desktop (GPT-6) đã kiểm tra HTML của cell Markdown này bằng nbconvert, giữ nguyên nội dung lưu ý và các chỉnh sửa cục bộ. Không chạy lại thực nghiệm.
 
+### Ngày 2026-12-30 — Đặt tên hàm, sắp xếp notebook và lưu kết quả Lab01
+
+- Thành viên yêu cầu áp dụng các cải tiến đã trao đổi. AI giữ nguyên cấu hình thí nghiệm và tách riêng các chỉnh sửa cục bộ có sẵn của thành viên.
+- Codex desktop (GPT-6) đổi tên bảy hàm và cập nhật nơi gọi, chia notebook thành năm phần, bỏ lần mô phỏng MountainCar lặp lại, rút gọn phép tính Bellman và bước cải thiện policy. Các biểu đồ dùng cửa sổ trung bình trượt tối đa 10 episode. Hình và bảng mới được ghi vào `outputs/figures/` và `outputs/tables/`.
+- Đã thử hai biểu đồ với 1, 5, 10 và 120 episode, kiểm tra đầu vào rỗng và cửa sổ bằng 0. Trên lưới 2 × 3 × 2 × 2 ở seed 42 và 43, mẫu chuyển tiếp, giá trị, policy và lịch sử lặp khớp mã cũ.
+- Đã Restart Kernel → Run All bằng nbclient với kernel `rl_labs` mới, chạy đủ 62 cell mã. Đã xem sáu hình, so sánh ba bảng với bộ tham chiếu. TVD trung bình 0,2427. VI và PI lần lượt hội tụ sau 840 và 7 vòng, cùng reward trung bình 344,32 và tỷ lệ thành công 14% trên 100 episode.
+- Vẫn dùng dải seed đánh giá 2026–2125. Thời gian và bộ nhớ có thể thay đổi giữa các lần chạy.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
