@@ -50,7 +50,6 @@ rl-labs-workspace/
 │   │   │   ├── random_agent_CartPole-v1.png
 │   │   │   ├── random_agent_MountainCar-v0.png
 │   │   │   └── state_bounds.csv
-│   │   ├── config.py
 │   │   ├── lab01.ipynb
 │   │   ├── report_lab01.md
 │   │   └── requirements.txt
