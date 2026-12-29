@@ -126,6 +126,15 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: đã Restart Kernel → Run All bằng nbclient, 43/43 cell code chạy thành công. Đã so sánh mã các hàm tính toán, kiểm tra nội dung 16 tệp gốc bằng Git, xem hình và đối chiếu bảng. TVD trung bình 0,2427. VI và PI lần lượt chạy 840 và 7 vòng, cùng reward trung bình 344,32 và thành công 14/100 episode.
 - Giới hạn: thời gian và bộ nhớ thay đổi theo lần đo. Báo cáo vẫn dùng số liệu tại 10b8da4. Chạy với một seed xây dựng mô hình và chế độ hiển thị khung cuối.
 
+### Ngày 2026-12-30 — Kiểm chứng mô hình và so sánh policy
+
+- Codex desktop (GPT-6) hỗ trợ bốn đợt cải thiện Lab01 theo `AGENTS.md`. Thành viên yêu cầu giữ thuật toán, cấu hình chính và kết quả đã công bố. Đã lưu bản gốc có chỉnh sửa cục bộ trước khi thực hiện. Chưa ghi nhận chỉnh sửa thủ công mới sau lần chạy này.
+- AI bổ sung kiểm tra chuyển tiếp, MDP và nghiệm DP, tách ngân sách xây dựng và kiểm chứng, tái lập mốc 10 mẫu, trình bày luồng dữ liệu và biểu đồ, đối chiếu policy theo mã trạng thái và return theo seed. Đã cập nhật [báo cáo](labs/lab01/report_lab01.md) và README.
+- Đã chạy toàn bộ [notebook](labs/lab01/lab01.ipynb) bằng nbclient từ kernel mới trong thư mục Lab01. Cả 52 cell mã chạy thành công. Đã xem 11 hình, kiểm tra 9 bảng CSV, đối chiếu các cột cũ ngoài thời gian và bộ nhớ, xác nhận 16 tệp tham chiếu giữ nguyên từng byte.
+- Ba MDP nhỏ cho cùng ma trận chuyển, reward, giá trị, policy và lịch sử lặp với mã trước khi sửa. Các ca sai mã trạng thái, action, cờ kết thúc và reward NaN đều bị từ chối. Cả ba kiểm thử tiện ích chung đều đạt.
+- TVD trung bình lần lượt là 0,3385 và 0,2427 với 10 và 30 mẫu mỗi cặp. VI chạy 840 vòng, PI chạy 7 vòng. Hai policy khác action tại 8 mã không gặp trong 100 episode đánh giá, cùng reward trung bình 344,32 và tỷ lệ thành công 14%.
+- Phép so sánh dùng một seed xây dựng mô hình và dùng lại dải seed đánh giá 2026–2125. Chưa kiểm tra trên dải seed mới. Mô phỏng dùng chế độ hiển thị khung cuối. Thời gian và bộ nhớ phụ thuộc từng lần đo.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
