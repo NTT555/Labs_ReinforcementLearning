@@ -132,6 +132,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Đã Restart Kernel → Run All bằng nbclient với kernel `rl_labs` mới, chạy đủ 62 cell mã. Đã xem sáu hình, so sánh ba bảng với bộ tham chiếu. TVD trung bình 0,2427. VI và PI lần lượt hội tụ sau 840 và 7 vòng, cùng reward trung bình 344,32 và tỷ lệ thành công 14% trên 100 episode.
 - Vẫn dùng dải seed đánh giá 2026–2125. Thời gian và bộ nhớ có thể thay đổi giữa các lần chạy.
 
+### Ngày 2026-12-30 — Khôi phục tên `random_agent`
+
+- Theo yêu cầu của thành viên, Codex desktop (GPT-6) đổi lại tên hàm ở định nghĩa, năm nơi gọi và phần mô tả trong Lab01. Giữ nguyên các chỉnh sửa cục bộ của thành viên.
+- Đã Restart Kernel → Run All trên bản sao với kernel `rl_labs` mới. Cả 62 cell mã chạy thành công, sáu hình và hai bảng về rời rạc hóa và đánh giá policy khớp từng byte. VI và PI vẫn cần 840 và 7 vòng. Giữ nguyên tệp đã lưu vì thời gian và bộ nhớ dao động giữa các lần đo.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
