@@ -82,21 +82,12 @@ Chọn kernel **Python (rl_labs)**. Với các phần dùng mạng nơ-ron trong
 
 Tại thư mục gốc, chạy `python -m unittest discover -s tests -v` để kiểm tra các tiện ích dùng chung. Sau đó dùng **Restart Kernel → Run All** trong notebook đã chọn. Đối chiếu các cell đã thực thi, bảng, biểu đồ và báo cáo với đề.
 
-- **Lab01** tự lưu hình và bảng. Để xem mô phỏng từng bước ở mục 5.5, đặt `DELAY = 0.02` trong phần 1. Giá trị mặc định `0` chỉ hiển thị khung cuối. So sánh reward, TVD, số vòng lặp và tỷ lệ thành công với mục 8. Thời gian và bộ nhớ phụ thuộc lần đo.
+- **Lab01** tự lưu hình và bảng. So sánh reward, TVD, số vòng lặp và tỷ lệ thành công với mục 8. Thời gian và bộ nhớ phụ thuộc lần đo. Để xem mô phỏng từng bước, đặt `DELAY = 0.02` ở mục 5.5. Giá trị mặc định `0` chỉ hiển thị khung cuối.
 - **Lab02–04** hiện có mã đặt seed và kiểm tra môi trường. Các phần 3–5 là khung triển khai theo đề. Chạy hết khung chỉ kiểm chứng hai phần đầu.
 
 ## 7. Ví dụ đầu vào và đầu ra
 
 Trong Lab01, hàm rời rạc hóa CartPole chia mỗi chiều thành 10 bin. Với quan sát `(0.0273956, -0.00611216, 0.03585979, 0.0197368)`, hàm trả về chỉ số bin `(5, 4, 5, 5)` và mã trạng thái `5455`. [Output gốc, Cell 76 · nay là mục 4.2](labs/lab01/outputs/reference/notebook_output.txt)
-
-Sau khi chạy [Lab01](labs/lab01/lab01.ipynb), mở `labs/lab01/outputs/tables/` để đối chiếu với [báo cáo](labs/lab01/report_lab01.md).
-
-| Mục | Tệp được tạo | Nội dung kiểm tra |
-|---|---|---|
-| 4.2 | `state_index.csv` | Ánh xạ 10.000 mã thông thường sang bốn chỉ số bin |
-| 4.3 | `tvd_comparison.csv` | Hai ngân sách 10 và 30 mẫu mỗi cặp, cùng tập kiểm chứng 30 mẫu mỗi cặp |
-| 5.2 | `dp_comparison.csv` | Số vòng, thời gian, bộ nhớ và sai số Bellman trên nghiệm cuối |
-| 5.3 | `policy_differences.csv`, `evaluation_returns.csv` | Action khác nhau theo mã trạng thái và tổng reward theo seed |
 
 ## 8. Kết quả
 
