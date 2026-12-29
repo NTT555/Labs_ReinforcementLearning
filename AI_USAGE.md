@@ -118,6 +118,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Đã chạy thử lưới nhỏ rồi chạy toàn bộ 64 cell mã bằng nbclient từ kernel mới trong môi trường Conda `rl_labs`. Đã đối chiếu hai tập mẫu nhỏ với mã cũ, kiểm tra đầu vào sai, kiểm tra một bước CartPole thật với mỗi policy và xác nhận bảng policy giữ nguyên sau đánh giá.
 - TVD trung bình 0,2427. VI và PI lần lượt chạy 840 và 7 vòng, cùng reward trung bình 344,32 và tỷ lệ thành công 14% trên 100 episode. Đã xem các hình và kiểm tra 10 tệp trong `outputs/` giữ nguyên từng byte. Thời gian, bộ nhớ và khung mô phỏng ngẫu nhiên có thể khác lần lưu trước. Kết quả dùng lại dải seed 2026–2125.
 
+### Ngày 2026-12-30 — Tách cấu hình Lab01
+
+- Theo yêu cầu của thành viên, Codex desktop (GPT-6) chuyển các tham số và seed gốc sang [config.py](labs/lab01/config.py). Notebook hiển thị cấu hình đang dùng. Giữ nguyên các chỉnh sửa cục bộ của thành viên.
+- Đã kiểm tra bước thiết lập từ gốc workspace và chạy đủ 64 cell mã từ kernel mới trong thư mục Lab01. Cả 11 hằng số, kết quả thực nghiệm và 11 hình trong notebook khớp bản trước. Giữ lại số đo thời gian và bộ nhớ đã lưu vì chúng thay đổi theo lần chạy. Cả 10 tệp trong `outputs/` giữ nguyên.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
