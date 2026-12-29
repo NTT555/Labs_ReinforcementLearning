@@ -2,14 +2,14 @@
 
 ## 1. Tổng quan
 
-Workspace gồm bốn bài thực hành độc lập. Chọn lab trong bảng dưới để đọc đề, rồi mở notebook cùng tên trong thư mục của lab. Notebook chứa mã và thí nghiệm. Các câu trả lời theo đề nằm trong báo cáo cùng thư mục.
+Workspace gồm bốn bài thực hành độc lập. Chọn đề, notebook hoặc báo cáo của từng lab trong bảng dưới. Notebook chứa mã và thí nghiệm. Các câu trả lời theo đề nằm trong báo cáo cùng thư mục.
 
-| Bài | Chủ đề trong đề | Báo cáo |
-|---|---|---|
-| [Lab01](labs/lab01/docs/Lab1.pdf) | Tương tác với môi trường, mô hình MDP và quy hoạch động | [report_lab01.md](labs/lab01/report_lab01.md) |
-| [Lab02](labs/lab02/docs/Lab2.pdf) | Q-learning và SARSA trên FrozenLake | [report_lab02.md](labs/lab02/report_lab02.md) |
-| [Lab03](labs/lab03/docs/Lab3.pdf) | TD(0), n-step Q-learning và xấp xỉ hàm Q | [report_lab03.md](labs/lab03/report_lab03.md) |
-| [Lab04](labs/lab04/docs/Lab4.pdf) | Deep Q-Network (DQN), bộ nhớ phát lại và mạng mục tiêu | [report_lab04.md](labs/lab04/report_lab04.md) |
+| Bài | Chủ đề | Notebook | Báo cáo |
+|---|---|---|---|
+| [Lab01](labs/lab01/docs/Lab1.pdf) | Tương tác với môi trường, mô hình MDP và quy hoạch động | [lab01.ipynb](labs/lab01/lab01.ipynb) | [report_lab01.md](labs/lab01/report_lab01.md) |
+| [Lab02](labs/lab02/docs/Lab2.pdf) | Q-learning và SARSA trên FrozenLake | [lab02.ipynb](labs/lab02/lab02.ipynb) | [report_lab02.md](labs/lab02/report_lab02.md) |
+| [Lab03](labs/lab03/docs/Lab3.pdf) | TD(0), n-step Q-learning và xấp xỉ hàm Q | [lab03.ipynb](labs/lab03/lab03.ipynb) | [report_lab03.md](labs/lab03/report_lab03.md) |
+| [Lab04](labs/lab04/docs/Lab4.pdf) | Deep Q-Network (DQN), bộ nhớ phát lại và mạng mục tiêu | [lab04.ipynb](labs/lab04/lab04.ipynb) | [report_lab04.md](labs/lab04/report_lab04.md) |
 
 ## 2. Bài toán
 
@@ -23,83 +23,38 @@ Bốn đề bài khảo sát cách tác tử dùng trải nghiệm để ước 
 
 ## 4. Kiến trúc hệ thống
 
-Mỗi notebook điều phối một thí nghiệm từ khởi tạo môi trường, thu thập chuyển trạng thái, lập kế hoạch hoặc học, đến đánh giá và lưu kết quả. Các hàm dùng chung gồm [đặt seed](src/utils.py) và [vẽ đường phần thưởng](src/plotting.py). Thuật toán, mô hình và cấu hình riêng nằm trong lab tương ứng. Mỗi lab dùng một phiên kernel riêng và có thể dùng chung môi trường Conda khi các phiên bản thư viện tương thích.
+Mỗi notebook điều phối một thí nghiệm từ khởi tạo môi trường, thu thập chuyển trạng thái, lập kế hoạch hoặc học, đến đánh giá và lưu kết quả. Các hàm dùng chung gồm [đặt seed và tạo thư mục kết quả](src/utils.py) và [vẽ đường phần thưởng](src/plotting.py). Thuật toán, mô hình và cấu hình riêng nằm trong lab tương ứng. Mỗi lab dùng một phiên kernel riêng và có thể dùng chung môi trường Conda khi các phiên bản thư viện tương thích.
 
 ## 5. Cấu trúc thư mục
 
 ```text
 rl-labs-workspace/
-├── docs/
-│   ├── Chapter1_RL.pdf
-│   ├── Chapter2_RL.pdf
-│   ├── Chapter3_RL.pdf
-│   ├── Chapter4_RL.pdf
-│   └── Chapter5_RL.pdf
-├── labs/
-│   ├── lab01/
-│   │   ├── docs/
-│   │   │   └── Lab1.pdf
-│   │   ├── outputs/
-│   │   │   ├── cartpole_bins.png
-│   │   │   ├── cartpole_random_frame.png
-│   │   │   ├── dp_comparison.csv
-│   │   │   ├── dp_convergence.png
-│   │   │   ├── lab01_comparison.csv
-│   │   │   ├── lab01_comparison.png
-│   │   │   ├── mountaincar_demo.png
-│   │   │   ├── mountaincar_random_frame.png
-│   │   │   ├── notebook_output.txt
-│   │   │   ├── pi_final_frame.png
-│   │   │   ├── policy_reward_curve.png
-│   │   │   ├── random_agent_CartPole-v1.png
-│   │   │   ├── random_agent_MountainCar-v0.png
-│   │   │   ├── state_bounds.csv
-│   │   │   ├── transitions_preview.csv
-│   │   │   └── vi_final_frame.png
-│   │   ├── lab01.ipynb
-│   │   ├── report_lab01.md
-│   │   └── requirements.txt
-│   ├── lab02/
-│   │   ├── docs/
-│   │   │   └── Lab2.pdf
-│   │   ├── outputs/
-│   │   ├── lab02.ipynb
-│   │   └── report_lab02.md
-│   ├── lab03/
-│   │   ├── docs/
-│   │   │   └── Lab3.pdf
-│   │   ├── outputs/
-│   │   ├── lab03.ipynb
-│   │   └── report_lab03.md
-│   └── lab04/
-│       ├── docs/
-│       │   └── Lab4.pdf
-│       ├── outputs/
-│       ├── lab04.ipynb
-│       └── report_lab04.md
+├── docs/                       # Giáo trình chung
 ├── src/
 │   ├── __init__.py
-│   ├── plotting.py
-│   └── utils.py
+│   ├── utils.py                # Seed và đường dẫn kết quả
+│   └── plotting.py             # Reward và trung bình trượt
+├── tests/
+│   └── test_shared.py
+├── labs/
+│   └── labXX/                  # lab01, lab02, lab03 hoặc lab04
+│       ├── docs/               # Đề bài
+│       ├── labXX.ipynb
+│       ├── report_labXX.md
+│       ├── requirements.txt    # Khi có phụ thuộc riêng
+│       └── outputs/
+│           ├── figures/        # Hình của lần chạy hiện tại
+│           ├── tables/         # Bảng của lần chạy hiện tại
+│           └── reference/      # Bộ kết quả đã công bố của Lab01
 ├── AGENTS.md
 ├── AI_USAGE.md
-├── CLAUDE.md
 ├── README.md
-├── requirements.txt
-├── .github/
-│   └── copilot-instructions.md
-└── .gitignore
+└── requirements.txt
 ```
 
-| Vị trí | Công dụng |
-|---|---|
-| [docs/](docs/) và [src/](src/) | Giáo trình, slide và tiện ích chung cho cả bốn lab. |
-| `labs/labXX/docs/` | Đề và tài liệu của lab được chọn, với `XX` từ `01` đến `04`. |
-| `labs/labXX/labXX.ipynb` | Mã, giải thích cách thực hiện và output của từng bước. |
-| `labs/labXX/report_labXX.md` | Báo cáo trả lời câu hỏi của đề, đặt cùng cấp với notebook. |
-| `labs/labXX/outputs/` | Kết quả, bảng số liệu và hình của lab. |
-| [requirements.txt](requirements.txt) và `labs/labXX/requirements.txt` | Phụ thuộc chung và danh sách bổ sung của lab khi có. |
-| [AGENTS.md](AGENTS.md) và [AI_USAGE.md](AI_USAGE.md) | Quy tắc làm việc chung và nhật ký đóng góp, kiểm chứng theo lab. |
+Mỗi notebook có năm phần theo thứ tự **thiết lập và đặt seed → môi trường → thuật toán → thực nghiệm → đánh giá và trực quan hóa**. Dùng tiêu đề cấp 3 cho từng bài hoặc thí nghiệm. Tách cell định nghĩa hàm khỏi cell chạy và đặt công thức cạnh phép tính tương ứng. Báo cáo giữ thứ tự câu hỏi của đề và dẫn đến bằng chứng.
+
+Cell đầu gọi `set_seed()` và `prepare_output_dirs(lab_dir)`. Lưu hình qua `FIGURES_DIR` và bảng qua `TABLES_DIR`. Trong Lab01, chạy lại sẽ thay thế các tệp cùng tên ở hai thư mục này. Git bỏ qua các PNG và CSV sinh lại của Lab01. [Bộ kết quả tham chiếu](labs/lab01/outputs/reference/) được Git lưu riêng và không bị notebook ghi đè.
 
 Khi mở workspace từ gốc, Cursor và Windsurf dùng trực tiếp [AGENTS.md](AGENTS.md). Các tệp hướng dẫn của [Claude Code](CLAUDE.md) và [GitHub Copilot](.github/copilot-instructions.md) cũng trỏ về quy tắc chung này. Khi chỉ mở một thư mục lab, có thể đọc quy tắc qua `../../AGENTS.md`.
 
@@ -125,21 +80,24 @@ jupyter notebook "$lab.ipynb"
 
 Chọn kernel **Python (rl_labs)**. Với các phần dùng mạng nơ-ron trong Lab03 và Lab04, kiểm tra PyTorch trong môi trường bằng `python -c "import torch; print(torch.__version__)"`. Nếu môi trường chưa có gói này, cài bằng `python -m pip install torch` cho môi trường dùng ở lab đó. Trong VS Code, mở workspace từ gốc, chọn notebook và kernel tương ứng, rồi kiểm tra thư mục làm việc của kernel bằng `Path.cwd()` sau khi import `Path` từ `pathlib`.
 
-Để kiểm thử, dùng **Restart Kernel → Run All** trong notebook đã chọn. Đối chiếu các cell đã thực thi, số liệu, biểu đồ và câu trả lời trong báo cáo với đề của chính lab đó. Với notebook còn ở dạng khung, chạy thành công cell thiết lập chỉ xác nhận phần thiết lập. Khi cần tái lập kết quả đã lưu, so sánh với bản trong Git vì notebook có thể ghi lại `outputs/`.
+Tại thư mục gốc, chạy `python -m unittest discover -s tests -v` để kiểm tra các tiện ích dùng chung. Sau đó dùng **Restart Kernel → Run All** trong notebook đã chọn. Đối chiếu các cell đã thực thi, bảng, biểu đồ và báo cáo với đề.
+
+- **Lab01** tự lưu hình và bảng. So sánh reward, TVD, số vòng lặp và tỷ lệ thành công với mục 8. Thời gian và bộ nhớ phụ thuộc lần đo. Để xem mô phỏng từng bước, đặt `DELAY = 0.02` ở mục 5.5. Giá trị mặc định `0` chỉ hiển thị khung cuối.
+- **Lab02–04** hiện có mã đặt seed và kiểm tra môi trường. Các phần 3–5 là khung triển khai theo đề. Chạy hết khung chỉ kiểm chứng hai phần đầu.
 
 ## 7. Ví dụ đầu vào và đầu ra
 
-Trong Lab01, hàm rời rạc hóa CartPole chia mỗi chiều thành 10 bin. Với quan sát `(0.0273956, -0.00611216, 0.03585979, 0.0197368)`, hàm trả về chỉ số bin `(5, 4, 5, 5)` và mã trạng thái `5455`. [Output rời rạc hóa, Cell 76](labs/lab01/outputs/notebook_output.txt)
+Trong Lab01, hàm rời rạc hóa CartPole chia mỗi chiều thành 10 bin. Với quan sát `(0.0273956, -0.00611216, 0.03585979, 0.0197368)`, hàm trả về chỉ số bin `(5, 4, 5, 5)` và mã trạng thái `5455`. [Output gốc, Cell 76 · nay là mục 4.2](labs/lab01/outputs/reference/notebook_output.txt)
 
 ## 8. Kết quả
 
 ### Lab01
 
-Bộ kết quả dưới đây lấy từ lần chạy toàn bộ Lab01 tại commit `10b8da4`. Ở thí nghiệm Random Agent, mỗi môi trường chạy 120 episode với seed 42. Reward trung bình trên CartPole là **22,6833** (độ lệch chuẩn **11,7438**). Cả 120 episode MountainCar đều đạt **−200**. [Thống kê Random Agent](labs/lab01/outputs/notebook_output.txt)
+Số liệu dưới đây lấy từ lần chạy toàn bộ Lab01 tại commit `10b8da4`. Số cell trong nhật ký gốc theo phiên bản đó. Ở thí nghiệm Random Agent, mỗi môi trường chạy 120 episode với seed 42. Reward trung bình trên CartPole là **22,6833** (độ lệch chuẩn **11,7438**). Cả 120 episode MountainCar đều đạt **−200**. [Thống kê Random Agent](labs/lab01/outputs/reference/notebook_output.txt)
 
-Mô hình CartPole dùng 30 mẫu cho mỗi cặp trạng thái–hành động, tổng cộng 600.000 transitions. Tập xây dựng dùng seed 42 và tập kiểm chứng dùng seed 43. Trên 600.000 transitions kiểm chứng độc lập, khoảng cách biến phân toàn phần (TVD) trung bình giữa hai phân phối chuyển thực nghiệm là **0,2427**. [Output ước lượng và kiểm chứng](labs/lab01/outputs/notebook_output.txt)
+Mô hình CartPole dùng 30 mẫu cho mỗi cặp trạng thái–hành động, tổng cộng 600.000 transitions. Tập xây dựng dùng seed 42 và tập kiểm chứng dùng seed 43. Trên 600.000 transitions kiểm chứng độc lập, khoảng cách biến phân toàn phần (TVD) trung bình giữa hai phân phối chuyển thực nghiệm là **0,2427**. [Output ước lượng và kiểm chứng](labs/lab01/outputs/reference/notebook_output.txt)
 
-Bảng dưới đánh giá ba policy trên cùng **100 seed khởi tạo CartPole** (2026–2125). Một episode thành công khi giữ thăng bằng đến giới hạn 500 bước. [Bảng đánh giá](labs/lab01/outputs/lab01_comparison.csv) · [Đường reward](labs/lab01/outputs/policy_reward_curve.png)
+Bảng dưới đánh giá ba policy trên cùng **100 seed khởi tạo CartPole** (2026–2125). Một episode thành công khi giữ thăng bằng đến giới hạn 500 bước. [Bảng đánh giá](labs/lab01/outputs/reference/tables/lab01_comparison.csv) · [Đường reward](labs/lab01/outputs/reference/figures/policy_reward_curve.png)
 
 | Policy | Reward trung bình | Độ lệch chuẩn | Tỷ lệ thành công |
 |---|---:|---:|---:|
@@ -147,7 +105,7 @@ Bảng dưới đánh giá ba policy trên cùng **100 seed khởi tạo CartPol
 | Value Iteration (VI) | 344,32 | 93,30 | 14% |
 | Policy Iteration (PI) | 344,32 | 93,30 | 14% |
 
-Trên cùng mô hình, VI hoàn tất **840 vòng** trong **0,3881 s**, còn PI hoàn tất **7 vòng** trong **5,2211 s**. Mỗi vòng PI có bước giải hệ để đánh giá policy. Trong phép đo riêng bằng `tracemalloc`, bộ nhớ cấp phát đỉnh ghi nhận được là **0,7023 MiB** cho VI và **3,5352 MiB** cho PI. [Bảng đo DP](labs/lab01/outputs/dp_comparison.csv) · [Báo cáo Lab01](labs/lab01/report_lab01.md)
+Trên cùng mô hình, VI hoàn tất **840 vòng** trong **0,3881 s**, còn PI hoàn tất **7 vòng** trong **5,2211 s**. Mỗi vòng PI có bước giải hệ để đánh giá policy. Trong phép đo riêng bằng `tracemalloc`, bộ nhớ cấp phát đỉnh ghi nhận được là **0,7023 MiB** cho VI và **3,5352 MiB** cho PI. [Bảng đo DP](labs/lab01/outputs/reference/tables/dp_comparison.csv) · [Báo cáo Lab01](labs/lab01/report_lab01.md)
 
 ### Lab02–Lab04
 

@@ -12,9 +12,12 @@ __pycache__/
 docs/*.pptx
 
 # Heavy outputs & OS files
-labs/*/outputs/*.mp4
-labs/*/outputs/*.pt
-labs/*/outputs/*.pth
+labs/*/outputs/**/*.mp4
+labs/*/outputs/**/*.pt
+labs/*/outputs/**/*.pth
+# Lab01 keeps the published run in outputs/reference/.
+labs/lab01/outputs/figures/*.png
+labs/lab01/outputs/tables/*.csv
 .DS_Store
 Thumbs.db
 desktop.ini
