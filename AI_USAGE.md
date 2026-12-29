@@ -118,9 +118,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Đã chạy thử lưới nhỏ rồi chạy toàn bộ 64 cell mã bằng nbclient từ kernel mới trong môi trường Conda `rl_labs`. Đã đối chiếu hai tập mẫu nhỏ với mã cũ, kiểm tra đầu vào sai, kiểm tra một bước CartPole thật với mỗi policy và xác nhận bảng policy giữ nguyên sau đánh giá.
 - TVD trung bình 0,2427. VI và PI lần lượt chạy 840 và 7 vòng, cùng reward trung bình 344,32 và tỷ lệ thành công 14% trên 100 episode. Đã xem các hình và kiểm tra 10 tệp trong `outputs/` giữ nguyên từng byte. Thời gian, bộ nhớ và khung mô phỏng ngẫu nhiên có thể khác lần lưu trước. Kết quả dùng lại dải seed 2026–2125.
 
-### Ngày 2026-12-30 — Căn giữa phần Action Space của CartPole
+### Ngày 2026-12-30 — Căn giữa phần Action Space của CartPole và MountainCar
 
 - Theo yêu cầu của thành viên, Codex desktop (GPT-6) căn giữa bảng hành động và dòng kết luận ở mục 2.1.2, giữ nguyên công thức và các chỉnh sửa có sẵn. Đã kiểm tra HTML do nbconvert tạo và đối chiếu notebook trước, sau khi sửa. Chỉ một cell Markdown thay đổi, không chạy lại thực nghiệm.
+
+- Với MountainCar ở mục 2.2.2, thành viên yêu cầu căn giữa bảng và dòng lưu ý theo mẫu CartPole. Codex desktop (GPT-6) đã kiểm tra HTML của cell Markdown này bằng nbconvert, giữ nguyên nội dung lưu ý và các chỉnh sửa cục bộ. Không chạy lại thực nghiệm.
 
 ## Lab 02
 
