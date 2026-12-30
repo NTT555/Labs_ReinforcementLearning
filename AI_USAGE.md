@@ -153,6 +153,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Theo yêu cầu của thành viên, Codex desktop (GPT-6) bỏ năm đoạn hướng dẫn đọc kết quả, giữ tiêu đề “5.1.3. Đồ thị hội tụ”. Các chỉnh sửa cục bộ khác được giữ riêng.
 - Đã kiểm tra cấu trúc notebook và tiêu đề trong HTML do nbconvert tạo. Không chạy lại thí nghiệm vì cả 62 cell mã và output đều giữ nguyên.
 
+### Ngày 2026-12-30 — Chuẩn bị bản Lab01 để xét duyệt
+
+- Thành viên yêu cầu đưa bản hiện tại lên GitHub. Codex desktop (GPT-6) giữ nguyên nội dung notebook trên máy, gồm các chỉnh sửa Markdown và kết quả mới nhất, rồi đồng bộ thời gian và bộ nhớ trong README và báo cáo với bảng đo DP.
+- Đã đối chiếu mã thực thi của 62 cell với bản đã chạy từ kernel mới tại commit `8050bc2`. Kiểm tra cấu trúc notebook, output, liên kết cục bộ, sáu hình và các số đo. Không chạy lại trong lần chuẩn bị PR này. VI và PI lần lượt mất 0,3966 s và 4,9983 s trong lần đo được lưu. Thời gian và bộ nhớ có thể thay đổi khi chạy lại.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.

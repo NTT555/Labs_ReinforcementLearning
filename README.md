@@ -135,7 +135,7 @@ Bảng dưới đánh giá ba policy trên cùng **100 seed khởi tạo CartPol
 | Value Iteration (VI) | 344,32 | 93,30 | 14% |
 | Policy Iteration (PI) | 344,32 | 93,30 | 14% |
 
-Trên cùng mô hình, VI hoàn tất **840 vòng** trong **0,3576 s**, còn PI hoàn tất **7 vòng** trong **4,8789 s**. Mỗi vòng PI có bước giải hệ để đánh giá policy. Trong phép đo riêng bằng `tracemalloc`, bộ nhớ cấp phát đỉnh ghi nhận được là **0,7024 MiB** cho VI và **3,7507 MiB** cho PI. [Bảng đo DP](labs/lab01/outputs/tables/dp_comparison.csv) · [Báo cáo Lab01](labs/lab01/report_lab01.md)
+Trên cùng mô hình, VI hoàn tất **840 vòng** trong **0,3966 s**, còn PI hoàn tất **7 vòng** trong **4,9983 s**. Mỗi vòng PI có bước giải hệ để đánh giá policy. Trong phép đo riêng bằng `tracemalloc`, bộ nhớ cấp phát đỉnh ghi nhận được là **0,7024 MiB** cho VI và **3,6079 MiB** cho PI. [Bảng đo DP](labs/lab01/outputs/tables/dp_comparison.csv) · [Báo cáo Lab01](labs/lab01/report_lab01.md)
 
 ### Lab02–Lab04
 

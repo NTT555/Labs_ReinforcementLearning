@@ -50,8 +50,8 @@ Trạng thái của CartPole là bộ bốn biến ở câu 1. Tập hành độ
 
 | Thuật toán | Số vòng lặp | Thời gian (s) | Bộ nhớ đỉnh do tracemalloc ghi nhận (MiB) |
 |---|---:|---:|---:|
-| Value Iteration (VI) | 840 | 0,3576 | 0,7024 |
-| Policy Iteration (PI) | 7 | 4,8789 | 3,7507 |
+| Value Iteration (VI) | 840 | 0,3966 | 0,7024 |
+| Policy Iteration (PI) | 7 | 4,9983 | 3,6079 |
 
 **16. Phương pháp nào hội tụ nhanh hơn?** PI ổn định policy sau **7 vòng**. VI cần **840 vòng** để chênh lệch cập nhật giá trị nhỏ hơn ngưỡng 10⁻⁶, nhưng hoàn tất nhanh hơn theo thời gian thực. Một vòng PI bao gồm giải hệ phương trình đánh giá policy, còn một vòng VI thực hiện cập nhật Bellman. Hai số vòng lặp vì vậy đại diện cho hai lượng công việc khác nhau. [Bảng đo](outputs/tables/dp_comparison.csv) · [Đồ thị hội tụ](outputs/figures/dp_convergence.png)
 
