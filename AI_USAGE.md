@@ -106,6 +106,63 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Kiểm chứng: đã Restart Kernel → Run All. Cả 61 cell code chạy thành công. Mô hình dùng 600.000 transitions ở seed 42, kiểm chứng trên 600.000 transitions ở seed 43. TVD trung bình là 0,2427. VI và PI đều đạt reward trung bình 344,32 và thành công 14/100 episode trên cùng tập seed 2026–2125.
 - Giới hạn: mới đánh giá một seed xây dựng mô hình. Thời gian và bộ nhớ đỉnh là số đo của lần chạy này.
 
+### Ngày 2026-12-30 — Dọn tệp đầu ra Lab01
+
+- Theo yêu cầu giữ các kết quả quan trọng của Lab01, Codex desktop (GPT-6) bỏ năm ảnh chụp mô phỏng, bảng xem trước 10 chuyển tiếp và tệp giữ chỗ. Đã cập nhật cây thư mục trong README. Không có chỉnh sửa thủ công mới được ghi nhận.
+- Đã đối chiếu với nội dung hiển thị trong notebook và kiểm tra liên kết trong README, báo cáo. Giữ sáu biểu đồ, ba bảng CSV và nhật ký. Không chạy lại notebook trong lần dọn tệp này.
+
+### Ngày 2026-12-30 — Luồng dữ liệu và thiết kế hàm trong Lab01
+
+- Thành viên yêu cầu áp dụng mục 03–05 của `AGENTS.md`. Codex desktop (GPT-6) bổ sung sơ đồ luồng dưới dạng bảng và mô tả đầu vào, phép xử lý, đầu ra của các hàm trong [notebook](labs/lab01/lab01.ipynb). Giữ các chỉnh sửa cục bộ có sẵn của thành viên.
+- AI tách chọn action khỏi chạy episode, dùng chung cách mã hóa observation khi lấy mẫu và tra policy, truyền mô hình và cấu hình qua tham số, gom phần mô phỏng và vẽ biểu đồ Random Agent. Giữ cách đánh số các mục thực nghiệm.
+- Đã chạy thử lưới nhỏ rồi chạy toàn bộ 64 cell mã bằng nbclient từ kernel mới trong môi trường Conda `rl_labs`. Đã đối chiếu hai tập mẫu nhỏ với mã cũ, kiểm tra đầu vào sai, kiểm tra một bước CartPole thật với mỗi policy và xác nhận bảng policy giữ nguyên sau đánh giá.
+- TVD trung bình 0,2427. VI và PI lần lượt chạy 840 và 7 vòng, cùng reward trung bình 344,32 và tỷ lệ thành công 14% trên 100 episode. Đã xem các hình và kiểm tra 10 tệp trong `outputs/` giữ nguyên từng byte. Thời gian, bộ nhớ và khung mô phỏng ngẫu nhiên có thể khác lần lưu trước. Kết quả dùng lại dải seed 2026–2125.
+
+### Ngày 2026-12-30 — Căn giữa phần Action Space của CartPole và MountainCar
+
+- Theo yêu cầu của thành viên, Codex desktop (GPT-6) căn giữa bảng hành động và dòng kết luận ở mục 2.1.2, giữ nguyên công thức và các chỉnh sửa có sẵn. Đã kiểm tra HTML do nbconvert tạo và đối chiếu notebook trước, sau khi sửa. Chỉ một cell Markdown thay đổi, không chạy lại thực nghiệm.
+
+- Với MountainCar ở mục 2.2.2, thành viên yêu cầu căn giữa bảng và dòng lưu ý theo mẫu CartPole. Codex desktop (GPT-6) đã kiểm tra HTML của cell Markdown này bằng nbconvert, giữ nguyên nội dung lưu ý và các chỉnh sửa cục bộ. Không chạy lại thực nghiệm.
+
+### Ngày 2026-12-30 — Đặt tên hàm, sắp xếp notebook và lưu kết quả Lab01
+
+- Thành viên yêu cầu áp dụng các cải tiến đã trao đổi. AI giữ nguyên cấu hình thí nghiệm và tách riêng các chỉnh sửa cục bộ có sẵn của thành viên.
+- Codex desktop (GPT-6) đổi tên bảy hàm và cập nhật nơi gọi, chia notebook thành năm phần, bỏ lần mô phỏng MountainCar lặp lại, rút gọn phép tính Bellman và bước cải thiện policy. Các biểu đồ dùng cửa sổ trung bình trượt tối đa 10 episode. Hình và bảng mới được ghi vào `outputs/figures/` và `outputs/tables/`.
+- Đã thử hai biểu đồ với 1, 5, 10 và 120 episode, kiểm tra đầu vào rỗng và cửa sổ bằng 0. Trên lưới 2 × 3 × 2 × 2 ở seed 42 và 43, mẫu chuyển tiếp, giá trị, policy và lịch sử lặp khớp mã cũ.
+- Đã Restart Kernel → Run All bằng nbclient với kernel `rl_labs` mới, chạy đủ 62 cell mã. Đã xem sáu hình, so sánh ba bảng với bộ tham chiếu. TVD trung bình 0,2427. VI và PI lần lượt hội tụ sau 840 và 7 vòng, cùng reward trung bình 344,32 và tỷ lệ thành công 14% trên 100 episode.
+- Vẫn dùng dải seed đánh giá 2026–2125. Thời gian và bộ nhớ có thể thay đổi giữa các lần chạy.
+
+### Ngày 2026-12-30 — Khôi phục tên `random_agent`
+
+- Theo yêu cầu của thành viên, Codex desktop (GPT-6) đổi lại tên hàm ở định nghĩa, năm nơi gọi và phần mô tả trong Lab01. Giữ nguyên các chỉnh sửa cục bộ của thành viên.
+- Đã Restart Kernel → Run All trên bản sao với kernel `rl_labs` mới. Cả 62 cell mã chạy thành công, sáu hình và hai bảng về rời rạc hóa và đánh giá policy khớp từng byte. VI và PI vẫn cần 840 và 7 vòng. Giữ nguyên tệp đã lưu vì thời gian và bộ nhớ dao động giữa các lần đo.
+
+### Ngày 2026-12-30 — Chỉnh Markdown trong Lab01
+
+- Thành viên yêu cầu làm rõ phần trình bày. Codex desktop (GPT-6) thêm mục lục, nối ví dụ mã trạng thái 5455 với bước thử policy và đặt công thức cạnh các phép tính tương ứng. README và báo cáo dẫn tới các mục trong notebook thay cho nhật ký cục bộ đã thiếu.
+- Giữ riêng các chỉnh sửa có sẵn của thành viên, kể cả trạng thái xóa các tệp cũ. Đã đối chiếu số liệu với output và bảng đã lưu, kiểm tra liên kết, tiêu đề và bảng trong HTML xuất bằng nbconvert.
+- Không chạy lại thí nghiệm trong lần sửa tài liệu này. Đã so sánh đủ 62 cell mã, bao gồm output và số thứ tự thực thi, với bản trước khi sửa.
+
+### Ngày 2026-12-30 — Sơ đồ luồng dữ liệu ở mục 4
+
+- Thành viên chọn sơ đồ và bảng đã đề xuất. Codex desktop (GPT-6) thêm một cell Markdown trước mục 4.1, tách nhánh kiểm chứng seed 43 khỏi mô hình seed 42 dùng cho VI và PI.
+- Đã đối chiếu sơ đồ với cấu hình và các hàm trong notebook, kiểm tra bố cục HTML xuất bằng nbconvert trong Chrome và xác nhận 7 hàng dữ liệu trong bảng. Giữ nguyên mọi cell có sẵn, kể cả 62 cell mã và output. Không chạy lại thí nghiệm vì chỉ sửa Markdown.
+
+### Ngày 2026-12-30 — Rút gọn Markdown Lab01
+
+- Theo yêu cầu của thành viên, Codex desktop (GPT-6) bỏ năm đoạn hướng dẫn đọc kết quả, giữ tiêu đề “5.1.3. Đồ thị hội tụ”. Các chỉnh sửa cục bộ khác được giữ riêng.
+- Đã kiểm tra cấu trúc notebook và tiêu đề trong HTML do nbconvert tạo. Không chạy lại thí nghiệm vì cả 62 cell mã và output đều giữ nguyên.
+
+### Ngày 2026-12-30 — Chuẩn bị bản Lab01 để xét duyệt
+
+- Thành viên yêu cầu đưa bản hiện tại lên GitHub. Codex desktop (GPT-6) giữ nguyên nội dung notebook trên máy, gồm các chỉnh sửa Markdown và kết quả mới nhất, rồi đồng bộ thời gian và bộ nhớ trong README và báo cáo với bảng đo DP.
+- Đã đối chiếu mã thực thi của 62 cell với bản đã chạy từ kernel mới tại commit `8050bc2`. Kiểm tra cấu trúc notebook, output, liên kết cục bộ, sáu hình và các số đo. Không chạy lại trong lần chuẩn bị PR này. VI và PI lần lượt mất 0,3966 s và 4,9983 s trong lần đo được lưu. Thời gian và bộ nhớ có thể thay đổi khi chạy lại.
+
+### Ngày 2026-12-30 — Kiểm tra điều kiện kết thúc episode trong PR #14
+
+- Thành viên bổ sung điều kiện kết thúc ở mục 2.1 và 2.2, rồi yêu cầu đẩy bản mới lên GitHub. Codex desktop (GPT-6) giữ nguyên nội dung và đối chiếu các ngưỡng, giới hạn bước với Gymnasium 1.4.0.
+- Đã xác nhận chỉ hai cell Markdown thay đổi trong notebook. Không chạy lại thí nghiệm vì 62 cell mã và output không đổi.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.

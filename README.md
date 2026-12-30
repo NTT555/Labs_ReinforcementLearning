@@ -40,22 +40,8 @@ rl-labs-workspace/
 │   │   ├── docs/
 │   │   │   └── Lab1.pdf
 │   │   ├── outputs/
-│   │   │   ├── cartpole_bins.png
-│   │   │   ├── cartpole_random_frame.png
-│   │   │   ├── dp_comparison.csv
-│   │   │   ├── dp_convergence.png
-│   │   │   ├── lab01_comparison.csv
-│   │   │   ├── lab01_comparison.png
-│   │   │   ├── mountaincar_demo.png
-│   │   │   ├── mountaincar_random_frame.png
-│   │   │   ├── notebook_output.txt
-│   │   │   ├── pi_final_frame.png
-│   │   │   ├── policy_reward_curve.png
-│   │   │   ├── random_agent_CartPole-v1.png
-│   │   │   ├── random_agent_MountainCar-v0.png
-│   │   │   ├── state_bounds.csv
-│   │   │   ├── transitions_preview.csv
-│   │   │   └── vi_final_frame.png
+│   │   │   ├── figures/          # 6 biểu đồ do notebook tạo
+│   │   │   └── tables/           # 3 bảng CSV do notebook tạo
 │   │   ├── lab01.ipynb
 │   │   ├── report_lab01.md
 │   │   └── requirements.txt
@@ -125,21 +111,23 @@ jupyter notebook "$lab.ipynb"
 
 Chọn kernel **Python (rl_labs)**. Với các phần dùng mạng nơ-ron trong Lab03 và Lab04, kiểm tra PyTorch trong môi trường bằng `python -c "import torch; print(torch.__version__)"`. Nếu môi trường chưa có gói này, cài bằng `python -m pip install torch` cho môi trường dùng ở lab đó. Trong VS Code, mở workspace từ gốc, chọn notebook và kernel tương ứng, rồi kiểm tra thư mục làm việc của kernel bằng `Path.cwd()` sau khi import `Path` từ `pathlib`.
 
-Để kiểm thử, dùng **Restart Kernel → Run All** trong notebook đã chọn. Đối chiếu các cell đã thực thi, số liệu, biểu đồ và câu trả lời trong báo cáo với đề của chính lab đó. Với notebook còn ở dạng khung, chạy thành công cell thiết lập chỉ xác nhận phần thiết lập. Khi cần tái lập kết quả đã lưu, so sánh với bản trong Git vì notebook có thể ghi lại `outputs/`.
+Để kiểm thử, dùng **Restart Kernel → Run All** trong notebook đã chọn. Đối chiếu các cell đã thực thi, số liệu, biểu đồ và câu trả lời trong báo cáo với đề của chính lab đó. Với notebook còn ở dạng khung, chạy thành công cell thiết lập chỉ xác nhận phần thiết lập. Với Lab01, đặt `RENDER_DELAY = 0` nếu chỉ cần xem khung hình cuối của mỗi lần mô phỏng.
+
+Lab01 ghi lại 6 biểu đồ trong [figures/](labs/lab01/outputs/figures/) và 3 bảng CSV trong [tables/](labs/lab01/outputs/tables/) mỗi khi chạy toàn bộ. Khi chạy thử với ít hơn 10 episode, hai biểu đồ reward tự giảm cửa sổ trung bình trượt theo số episode.
 
 ## 7. Ví dụ đầu vào và đầu ra
 
-Trong Lab01, hàm rời rạc hóa CartPole chia mỗi chiều thành 10 bin. Với quan sát `(0.0273956, -0.00611216, 0.03585979, 0.0197368)`, hàm trả về chỉ số bin `(5, 4, 5, 5)` và mã trạng thái `5455`. [Output rời rạc hóa, Cell 76](labs/lab01/outputs/notebook_output.txt)
+Trong Lab01, lưới CartPole có 10 bin trên mỗi chiều. Với quan sát `(0.0273956, -0.00611216, 0.03585979, 0.0197368)`, hàm `discretize_state` trả về mã trạng thái `5455`, tương ứng với bộ chỉ số bin `(5, 4, 5, 5)`. [Notebook, mục 4.1.7](labs/lab01/lab01.ipynb)
 
 ## 8. Kết quả
 
 ### Lab01
 
-Bộ kết quả dưới đây lấy từ lần chạy toàn bộ Lab01 tại commit `10b8da4`. Ở thí nghiệm Random Agent, mỗi môi trường chạy 120 episode với seed 42. Reward trung bình trên CartPole là **22,6833** (độ lệch chuẩn **11,7438**). Cả 120 episode MountainCar đều đạt **−200**. [Thống kê Random Agent](labs/lab01/outputs/notebook_output.txt)
+Lần chạy toàn bộ [notebook Lab01](labs/lab01/lab01.ipynb) ngày 30/12/2026 dùng Python 3.10.22 và Gymnasium 1.4.0. Các chỉ số reward, TVD và số vòng lặp khớp với bộ tham chiếu tại commit `10b8da4`. Ở thí nghiệm Random Agent, mỗi môi trường chạy 120 episode với seed 42. Reward trung bình trên CartPole là **22,6833** (độ lệch chuẩn **11,7438**). Cả 120 episode MountainCar đều đạt **−200**. [Notebook, mục 3.3](labs/lab01/lab01.ipynb)
 
-Mô hình CartPole dùng 30 mẫu cho mỗi cặp trạng thái–hành động, tổng cộng 600.000 transitions. Tập xây dựng dùng seed 42 và tập kiểm chứng dùng seed 43. Trên 600.000 transitions kiểm chứng độc lập, khoảng cách biến phân toàn phần (TVD) trung bình giữa hai phân phối chuyển thực nghiệm là **0,2427**. [Output ước lượng và kiểm chứng](labs/lab01/outputs/notebook_output.txt)
+Mô hình CartPole dùng 30 mẫu cho mỗi cặp trạng thái–hành động, tổng cộng 600.000 transitions. Tập xây dựng dùng seed 42 và tập kiểm chứng dùng seed 43. Trên 600.000 transitions kiểm chứng độc lập, khoảng cách biến phân toàn phần (TVD) trung bình giữa hai phân phối chuyển thực nghiệm là **0,2427**. [Notebook, mục 4.3.1](labs/lab01/lab01.ipynb)
 
-Bảng dưới đánh giá ba policy trên cùng **100 seed khởi tạo CartPole** (2026–2125). Một episode thành công khi giữ thăng bằng đến giới hạn 500 bước. [Bảng đánh giá](labs/lab01/outputs/lab01_comparison.csv) · [Đường reward](labs/lab01/outputs/policy_reward_curve.png)
+Bảng dưới đánh giá ba policy trên cùng **100 seed khởi tạo CartPole** (2026–2125). Một episode thành công khi giữ thăng bằng đến giới hạn 500 bước. [Bảng đánh giá](labs/lab01/outputs/tables/lab01_comparison.csv) · [Đường reward](labs/lab01/outputs/figures/policy_reward_curve.png)
 
 | Policy | Reward trung bình | Độ lệch chuẩn | Tỷ lệ thành công |
 |---|---:|---:|---:|
@@ -147,7 +135,7 @@ Bảng dưới đánh giá ba policy trên cùng **100 seed khởi tạo CartPol
 | Value Iteration (VI) | 344,32 | 93,30 | 14% |
 | Policy Iteration (PI) | 344,32 | 93,30 | 14% |
 
-Trên cùng mô hình, VI hoàn tất **840 vòng** trong **0,3881 s**, còn PI hoàn tất **7 vòng** trong **5,2211 s**. Mỗi vòng PI có bước giải hệ để đánh giá policy. Trong phép đo riêng bằng `tracemalloc`, bộ nhớ cấp phát đỉnh ghi nhận được là **0,7023 MiB** cho VI và **3,5352 MiB** cho PI. [Bảng đo DP](labs/lab01/outputs/dp_comparison.csv) · [Báo cáo Lab01](labs/lab01/report_lab01.md)
+Trên cùng mô hình, VI hoàn tất **840 vòng** trong **0,3966 s**, còn PI hoàn tất **7 vòng** trong **4,9983 s**. Mỗi vòng PI có bước giải hệ để đánh giá policy. Trong phép đo riêng bằng `tracemalloc`, bộ nhớ cấp phát đỉnh ghi nhận được là **0,7024 MiB** cho VI và **3,6079 MiB** cho PI. [Bảng đo DP](labs/lab01/outputs/tables/dp_comparison.csv) · [Báo cáo Lab01](labs/lab01/report_lab01.md)
 
 ### Lab02–Lab04
 

@@ -1,3 +1,0 @@
-﻿Algorithm,Iterations,Time (s),Peak traced (MiB),Converged
-Value Iteration,840,0.3881,0.7023,True
-Policy Iteration,7,5.2211,3.5352,True
