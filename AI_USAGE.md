@@ -158,6 +158,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Thành viên yêu cầu đưa bản hiện tại lên GitHub. Codex desktop (GPT-6) giữ nguyên nội dung notebook trên máy, gồm các chỉnh sửa Markdown và kết quả mới nhất, rồi đồng bộ thời gian và bộ nhớ trong README và báo cáo với bảng đo DP.
 - Đã đối chiếu mã thực thi của 62 cell với bản đã chạy từ kernel mới tại commit `8050bc2`. Kiểm tra cấu trúc notebook, output, liên kết cục bộ, sáu hình và các số đo. Không chạy lại trong lần chuẩn bị PR này. VI và PI lần lượt mất 0,3966 s và 4,9983 s trong lần đo được lưu. Thời gian và bộ nhớ có thể thay đổi khi chạy lại.
 
+### Ngày 2026-12-30 — Kiểm tra điều kiện kết thúc episode trong PR #14
+
+- Thành viên bổ sung điều kiện kết thúc ở mục 2.1 và 2.2, rồi yêu cầu đẩy bản mới lên GitHub. Codex desktop (GPT-6) giữ nguyên nội dung và đối chiếu các ngưỡng, giới hạn bước với Gymnasium 1.4.0.
+- Đã xác nhận chỉ hai cell Markdown thay đổi trong notebook. Không chạy lại thí nghiệm vì 62 cell mã và output không đổi.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
