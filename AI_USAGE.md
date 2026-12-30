@@ -148,6 +148,11 @@ Sao chép mẫu vào mục cần cập nhật; các ô trong ngoặc vuông chư
 - Thành viên chọn sơ đồ và bảng đã đề xuất. Codex desktop (GPT-6) thêm một cell Markdown trước mục 4.1, tách nhánh kiểm chứng seed 43 khỏi mô hình seed 42 dùng cho VI và PI.
 - Đã đối chiếu sơ đồ với cấu hình và các hàm trong notebook, kiểm tra bố cục HTML xuất bằng nbconvert trong Chrome và xác nhận 7 hàng dữ liệu trong bảng. Giữ nguyên mọi cell có sẵn, kể cả 62 cell mã và output. Không chạy lại thí nghiệm vì chỉ sửa Markdown.
 
+### Ngày 2026-12-30 — Rút gọn Markdown Lab01
+
+- Theo yêu cầu của thành viên, Codex desktop (GPT-6) bỏ năm đoạn hướng dẫn đọc kết quả, giữ tiêu đề “5.1.3. Đồ thị hội tụ”. Các chỉnh sửa cục bộ khác được giữ riêng.
+- Đã kiểm tra cấu trúc notebook và tiêu đề trong HTML do nbconvert tạo. Không chạy lại thí nghiệm vì cả 62 cell mã và output đều giữ nguyên.
+
 ## Lab 02
 
 Chưa có bản ghi triển khai thuật toán. Thêm bản ghi theo mẫu khi thực hiện lab.
